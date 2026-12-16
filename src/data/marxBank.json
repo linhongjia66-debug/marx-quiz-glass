@@ -1,0 +1,9133 @@
+{
+  "id": "builtin-marx-310",
+  "name": "马克思主义基本原理",
+  "shortName": "马原",
+  "description": "老师提供题库 · 8 个章节 · 310 题（已剔除不考的多选题）",
+  "builtin": true,
+  "chapters": [
+    {
+      "name": "导论",
+      "subtitle": "马克思主义及其当代价值"
+    },
+    {
+      "name": "第一章",
+      "subtitle": "世界的物质性及发展规律"
+    },
+    {
+      "name": "第二章",
+      "subtitle": "实践与认识及其发展规律"
+    },
+    {
+      "name": "第三章",
+      "subtitle": "人类社会及其发展规律"
+    },
+    {
+      "name": "第四章",
+      "subtitle": "资本主义的本质及规律"
+    },
+    {
+      "name": "第五章",
+      "subtitle": "资本主义的发展及其趋势"
+    },
+    {
+      "name": "第六章",
+      "subtitle": "社会主义的发展及其规律"
+    },
+    {
+      "name": "第七章",
+      "subtitle": "共产主义崇高理想及其最终实现"
+    }
+  ],
+  "questions": [
+    {
+      "id": "marx-1",
+      "origSeq": 1,
+      "chapter": "导论",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "1",
+      "stem": "（）是马克思主义观察、分析和解决问题的根本立足点和出发点。",
+      "options": [
+        {
+          "key": "A",
+          "text": "马克思主义的基本方法"
+        },
+        {
+          "key": "B",
+          "text": "马克思主义的基本观点"
+        },
+        {
+          "key": "C",
+          "text": "马克思主义的基本立场"
+        },
+        {
+          "key": "D",
+          "text": "共产主义必然实现"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-2",
+      "origSeq": 2,
+      "chapter": "导论",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "2",
+      "stem": "恩格斯于1820年11月28日出生在德国巴门市的一个工厂主家庭。他称自己一生所做的事就是“拉第二小提琴”。恩格斯不仅与马克思一起创立马克思主义，参加并指导国际工人运动，而且在传播和发展马克思主义方面作出了杰出的贡献。恩格斯全面阐述马克思主义理论体系的著作是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "《共产党宣言》"
+        },
+        {
+          "key": "B",
+          "text": "《家庭、私有制和国家的起源》"
+        },
+        {
+          "key": "C",
+          "text": "《反杜林论》"
+        },
+        {
+          "key": "D",
+          "text": "《自然辩证法》"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-3",
+      "origSeq": 3,
+      "chapter": "导论",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "3",
+      "stem": "马克思一生中最重要的理论发现是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "无产阶级革命和无产阶级专政学说"
+        },
+        {
+          "key": "B",
+          "text": "社会主义和共产主义学说"
+        },
+        {
+          "key": "C",
+          "text": "唯物史观和剩余价值学说"
+        },
+        {
+          "key": "D",
+          "text": "关于无产阶级政党和无产阶级领袖的学说"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-4",
+      "origSeq": 4,
+      "chapter": "导论",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "4",
+      "stem": "马克思主义的直接理论来源是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "法国唯物主义、英国经验主义、德国理性主义"
+        },
+        {
+          "key": "B",
+          "text": "细胞学说、能量守恒定律、生物进化论"
+        },
+        {
+          "key": "C",
+          "text": "德国古典哲学、英国古典政治经济学、英法空想社会主义"
+        },
+        {
+          "key": "D",
+          "text": "法国历史哲学、英国科学主义、欧洲人文主义"
+        }
+      ],
+      "answer": "C",
+      "note": "与导论多项选择第8题重复（不同题型/章节）",
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-5",
+      "origSeq": 5,
+      "chapter": "导论",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "5",
+      "stem": "马克思、恩格斯始终站在革命斗争的最前沿，他们的一生是为推翻旧世界、建立新世界而不息战斗的一生。马克思、恩格斯领导创建的世界上第一个无产阶级政党是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "国际工人协会"
+        },
+        {
+          "key": "B",
+          "text": "正义者联盟"
+        },
+        {
+          "key": "C",
+          "text": "共产主义者同盟"
+        },
+        {
+          "key": "D",
+          "text": "社会主义工人国际"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-6",
+      "origSeq": 6,
+      "chapter": "导论",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "6",
+      "stem": "1844年8月底，马克思和恩格斯在巴黎会面。这次会面使他们发现彼此的基本观点完全一致，于是开始了在科学理论研究和革命活动中的长期合作。马克思和恩格斯首次系统阐述历史唯物主义基本观点的著作是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "《德意志意识形态》"
+        },
+        {
+          "key": "B",
+          "text": "《神圣家族》"
+        },
+        {
+          "key": "C",
+          "text": "《哲学的贫困》"
+        },
+        {
+          "key": "D",
+          "text": "《共产党宣言》"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-7",
+      "origSeq": 7,
+      "chapter": "导论",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "7",
+      "stem": "马克思主义的一个突出特征和理论优势是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "马克思主义是对自然、社会和人类思维发展本质和规律的正确反映"
+        },
+        {
+          "key": "B",
+          "text": "马克思主义具有辩证唯物主义和历史唯物主义的科学的世界观和方法论基础"
+        },
+        {
+          "key": "C",
+          "text": "马克思主义理论是一个逻辑严密的有机整体"
+        },
+        {
+          "key": "D",
+          "text": "马克思主义的发展具有科学探索性，是一个不断探索和掌握客观规律的过程"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-8",
+      "origSeq": 8,
+      "chapter": "导论",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "8",
+      "stem": "马克思主义的政治立场是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "实现共产主义"
+        },
+        {
+          "key": "B",
+          "text": "消灭剥削，消灭阶级"
+        },
+        {
+          "key": "C",
+          "text": "实现人的自由而全面的发展"
+        },
+        {
+          "key": "D",
+          "text": "人民至上"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-9",
+      "origSeq": 9,
+      "chapter": "导论",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "9",
+      "stem": "马克思主义哲学与唯心主义哲学、旧唯物主义哲学的根本区别在于（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "坚持人的主体地位"
+        },
+        {
+          "key": "B",
+          "text": "坚持用辩证发展的观点去认识世界"
+        },
+        {
+          "key": "C",
+          "text": "坚持物质第一性、意识第二性"
+        },
+        {
+          "key": "D",
+          "text": "坚持从客观的物质实践活动去理解现实世界"
+        }
+      ],
+      "answer": "D",
+      "note": "与第一章单项选择第38题重复（不同题型/章节）",
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-10",
+      "origSeq": 10,
+      "chapter": "导论",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "10",
+      "stem": "马克思指出：“哲学家们只是用不同的方式解释世界，而问题在于改变世界。”从马克思主义的内容来看，马克思主义首要的和基本的观点是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "物质第一性的观点"
+        },
+        {
+          "key": "B",
+          "text": "物质决定意识的观点"
+        },
+        {
+          "key": "C",
+          "text": "人民至上的观点"
+        },
+        {
+          "key": "D",
+          "text": "实践的观点"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-21",
+      "origSeq": 21,
+      "chapter": "导论",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "1",
+      "stem": "有一种观点认为，阶级性与科学性是不相容的，凡是代表某个阶级利益和愿望的社会理论，就不可能是科学的。因为马克思主义具有阶级性，所以是不科学的。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": "马克思主义的科学性与阶级性（革命性）是高度统一的。无产阶级是最先进、最彻底的革命阶级，其根本利益同社会历史发展的客观规律完全一致，因此代表无产阶级和最广大人民利益的马克思主义不仅不排斥科学性，反而以彻底的科学性为内在要求。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-22",
+      "origSeq": 22,
+      "chapter": "导论",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "2",
+      "stem": "马克思主义是19世纪的产物，现在是21世纪了，时代变了，马克思主义已经“过时”了。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": "马克思主义虽诞生于19世纪，但它揭示的是自然、社会和人类思维发展的普遍规律，并非僵化的教条，而是随着实践与时代不断丰富发展的科学理论体系。在21世纪的当代世界与中国实践中，马克思主义依然具有强大的生命力和指导意义，并未“过时”。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-23",
+      "origSeq": 23,
+      "chapter": "导论",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "3",
+      "stem": "指导中国特色社会主义建设的理论基础是马克思、恩格斯创立的马克思主义。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": "表述不完整。指导中国特色社会主义建设的理论基础不仅包括马克思、恩格斯创立的马克思主义基本原理，还包括列宁主义，以及中国共产党在长期实践中不断推进马克思主义中国化时代化形成的毛泽东思想、中国特色社会主义理论体系和习近平新时代中国特色社会主义思想。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-24",
+      "origSeq": 24,
+      "chapter": "导论",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "4",
+      "stem": "马克思主义哲学是马克思、恩格斯将黑格尔的辩证法和费尔巴哈的唯物主义结合在一起的产物。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": "马克思主义哲学并非简单机械地将黑格尔辩证法与费尔巴哈唯物主义拼凑在一起，而是在实践基础上对二者进行了彻底的批判改造与革命性变革——批判吸收了黑格尔辩证法的“合理内核”和费尔巴哈唯物主义的“基本内核”，创立了辩证唯物主义和历史唯物主义。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-25",
+      "origSeq": 25,
+      "chapter": "导论",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "5",
+      "stem": "社会主义从空想到科学在人类思想史上具有划时代的意义。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": "马克思、恩格斯创立了唯物史观和剩余价值学说，揭示了人类社会发展的一般规律和资本主义运行的特殊规律，使社会主义从空想变为科学，为无产阶级和全人类的解放指明了现实道路，在人类思想史上具有划时代的意义。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-26",
+      "origSeq": 26,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "1",
+      "stem": "恩格斯认为，全部哲学，特别是近代哲学的重大的基本问题是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "哲学与人类生存活动之间的内在联系问题"
+        },
+        {
+          "key": "B",
+          "text": "人与周围世界的基本联系问题"
+        },
+        {
+          "key": "C",
+          "text": "思维和存在的关系问题"
+        },
+        {
+          "key": "D",
+          "text": "关于人的本质问题"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-27",
+      "origSeq": 27,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "2",
+      "stem": "唯物主义一元论同唯心主义一元论对立的根本点在于（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "世界发展动力问题"
+        },
+        {
+          "key": "B",
+          "text": "意识本质问题"
+        },
+        {
+          "key": "C",
+          "text": "世界本质问题"
+        },
+        {
+          "key": "D",
+          "text": "实践本质问题"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-28",
+      "origSeq": 28,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "3",
+      "stem": "中国古代哲人荀子说:“天行有常，不为尧存，不为桀亡。”这是一种（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "宿命论观点"
+        },
+        {
+          "key": "B",
+          "text": "唯意志论观点"
+        },
+        {
+          "key": "C",
+          "text": "机械唯物论观点"
+        },
+        {
+          "key": "D",
+          "text": "朴素唯物论观点"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-29",
+      "origSeq": 29,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "4",
+      "stem": "列宁对辩证唯物主义物质范畴的定义是通过（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "物质与意识的关系界定的"
+        },
+        {
+          "key": "B",
+          "text": "个别与一般的关系界定的"
+        },
+        {
+          "key": "C",
+          "text": "哲学与具体科学的关系界定的"
+        },
+        {
+          "key": "D",
+          "text": "认识与实践的关系界定的"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-30",
+      "origSeq": 30,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "5",
+      "stem": "《坛经》中记载:“时有风吹幡动，一僧曰风动，一僧日幡动，议论不已。惠能进曰:不是风动，不是幡动，仁者心动。”这段话表明惠能关于运动的基本观点是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "运动是物质的根本属性"
+        },
+        {
+          "key": "B",
+          "text": "运动与物质是不可分割的"
+        },
+        {
+          "key": "C",
+          "text": "精神运动是物质运动的一种形式"
+        },
+        {
+          "key": "D",
+          "text": "精神是运动的主体"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-31",
+      "origSeq": 31,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "6",
+      "stem": "主张“世界上除了运动着的物质之外，什么也没有”的观点，属于（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "否认人的意识存在的自然唯物主义"
+        },
+        {
+          "key": "B",
+          "text": "主张世界统一于物质的辩证唯物主义"
+        },
+        {
+          "key": "C",
+          "text": "否认时间与空间存在性的唯心主义"
+        },
+        {
+          "key": "D",
+          "text": "把人的意识理解成某种特殊的“精细物质”的机械唯物主义"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-32",
+      "origSeq": 32,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "7",
+      "stem": "“人不能两次踏进同一条河流”和“人一次也不能踏进同一条河流”，这两种说法（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "都是辩证法的观点"
+        },
+        {
+          "key": "B",
+          "text": "都是诡辩论的观点"
+        },
+        {
+          "key": "C",
+          "text": "前者是辩证法的观点，后者是诡辩论的观点"
+        },
+        {
+          "key": "D",
+          "text": "前者是诡辩论的观点，后者是辩证法的观点"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-33",
+      "origSeq": 33,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "8",
+      "stem": "世界上唯一不变的是变。这一论断的含义是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "变是世界的本原"
+        },
+        {
+          "key": "B",
+          "text": "世界上只有变，没有不变"
+        },
+        {
+          "key": "C",
+          "text": "变是绝对的，不变是相对的"
+        },
+        {
+          "key": "D",
+          "text": "变与不变是绝对对立的"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-34",
+      "origSeq": 34,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "9",
+      "stem": "“风定花犹落，鸟鸣山更幽”形象地表达了动和静的辩证关系是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "静不是动，动不是静"
+        },
+        {
+          "key": "B",
+          "text": "静中有动，动中有静"
+        },
+        {
+          "key": "C",
+          "text": "动是必然的，静是偶然的"
+        },
+        {
+          "key": "D",
+          "text": "动是静的原因，静是动的结果"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-35",
+      "origSeq": 35,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "10",
+      "stem": "“坐地日行八万里，巡天遥看一千河”的著名诗句所蕴含的哲理是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "物质运动的客观性和时空的主观性的统一"
+        },
+        {
+          "key": "B",
+          "text": "物质运动的无限性和时空的有限性的统一"
+        },
+        {
+          "key": "C",
+          "text": "物质运动的多样性和静止的单一性的统一"
+        },
+        {
+          "key": "D",
+          "text": "物质运动的绝对性和静止的相对性的统一"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-36",
+      "origSeq": 36,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "11",
+      "stem": "（）是揭示事物产生、发展和衰亡过程中的不同趋势的一对范畴。",
+      "options": [
+        {
+          "key": "A",
+          "text": "必然与偶然"
+        },
+        {
+          "key": "B",
+          "text": "原因与结果"
+        },
+        {
+          "key": "C",
+          "text": "本质与现象"
+        },
+        {
+          "key": "D",
+          "text": "内容与形式"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-37",
+      "origSeq": 37,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "12",
+      "stem": "马克思说:“搬运夫和哲学家之间的原始差别要比家犬和猎犬之间的差别小得多。他们之间的鸿沟是分工造成的。”这表明人的才能（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "与人的先天生理素质没有关联"
+        },
+        {
+          "key": "B",
+          "text": "主要来源于后天的实践"
+        },
+        {
+          "key": "C",
+          "text": "取决于人的主观努力的程度"
+        },
+        {
+          "key": "D",
+          "text": "是由人的社会政治地位决定的"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-38",
+      "origSeq": 38,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "13",
+      "stem": "在人与世界的相互作用中，人与世界同时得到了改变，并获得日益丰富的内容。造成这一变化的基础是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "自然界自身的运动"
+        },
+        {
+          "key": "B",
+          "text": "人的意识的能动作用"
+        },
+        {
+          "key": "C",
+          "text": "人的实践活动"
+        },
+        {
+          "key": "D",
+          "text": "工具的制造与使用"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-39",
+      "origSeq": 39,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "14",
+      "stem": "人工智能的出现对哲学意识论的意义是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "否定了意识对物质的能动性"
+        },
+        {
+          "key": "B",
+          "text": "根本改变了人类意识活动中的主体性"
+        },
+        {
+          "key": "C",
+          "text": "降低了人在意识活动中的主体性"
+        },
+        {
+          "key": "D",
+          "text": "表明意识活动与其他物质形式的同一性"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-40",
+      "origSeq": 40,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "15",
+      "stem": "先有工程设计图，然后施工建成大厦。这一事实说明（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "意识产生物质"
+        },
+        {
+          "key": "B",
+          "text": "意识转化为物质"
+        },
+        {
+          "key": "C",
+          "text": "意识决定物质"
+        },
+        {
+          "key": "D",
+          "text": "意识创造物质"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-41",
+      "origSeq": 41,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "16",
+      "stem": "人的意识不仅反映客观世界，并且创造客观世界。这一命题表明意识对物质具有（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "决定性"
+        },
+        {
+          "key": "B",
+          "text": "预见性"
+        },
+        {
+          "key": "C",
+          "text": "能动性"
+        },
+        {
+          "key": "D",
+          "text": "主动性"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-42",
+      "origSeq": 42,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "17",
+      "stem": "广大农民在致富的过程中深切体会到:“要富口袋，先富脑袋。”这一说法在哲学上的含义是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "精神是第一性的，物质是第二性的"
+        },
+        {
+          "key": "B",
+          "text": "精神的力量可以变成物质的力量"
+        },
+        {
+          "key": "C",
+          "text": "精神的力量可以代替物质的力量"
+        },
+        {
+          "key": "D",
+          "text": "先有精神，后有物质"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-43",
+      "origSeq": 43,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "18",
+      "stem": "物质和意识的对立只有在非常有限的范围内才有绝对的意义，超过这个范围便是相对的了，这个范围是指（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "物质和意识何者为第一性"
+        },
+        {
+          "key": "B",
+          "text": "物质和意识是否具有同一性"
+        },
+        {
+          "key": "C",
+          "text": "物质和意识何者更为重要"
+        },
+        {
+          "key": "D",
+          "text": "物质和意识何者与社会生活的关系更密切"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-44",
+      "origSeq": 44,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "19",
+      "stem": "习近平总书记强调,“历史是最好的教科书”“历史的经验值得注意”“历史的教训更应引以为戒”“中国革命历史是最好的营养剂”。人们能够从历史中汲取经验教训，是因为（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "历史规律和自然规律存在着惊人的相似性"
+        },
+        {
+          "key": "B",
+          "text": "人类历史发展存在着不以人的意志为转移的规律"
+        },
+        {
+          "key": "C",
+          "text": "历史总是在循环往复中不断向前发展"
+        },
+        {
+          "key": "D",
+          "text": "人类已经完全掌握了历史发展的内在规律"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-45",
+      "origSeq": 45,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "20",
+      "stem": "在哲学史中我们可以看到，各种唯心主义派别之间的差异和矛盾，常常有利于唯物主义的发展，这一事实说明（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "矛盾一方克服另一方促使事物发展"
+        },
+        {
+          "key": "B",
+          "text": "矛盾一方的发展可以为另一方的发展提供条件"
+        },
+        {
+          "key": "C",
+          "text": "矛盾双方中每一方的自身矛盾，都可以为另一方的发展所利用"
+        },
+        {
+          "key": "D",
+          "text": "矛盾双方的融洽促使事物发展"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-46",
+      "origSeq": 46,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "21",
+      "stem": "人类生活的现实世界是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "人化自然和人类社会的统一体"
+        },
+        {
+          "key": "B",
+          "text": "客观世界和主观世界的统一体"
+        },
+        {
+          "key": "C",
+          "text": "自在自然和人化自然的统一体"
+        },
+        {
+          "key": "D",
+          "text": "人类实践活动中所形成的人类社会关系的总和"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-47",
+      "origSeq": 47,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "22",
+      "stem": "否认思维和存在的同一性必然导致（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "绝对主义"
+        },
+        {
+          "key": "B",
+          "text": "唯物主义"
+        },
+        {
+          "key": "C",
+          "text": "不可知论"
+        },
+        {
+          "key": "D",
+          "text": "唯心论"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-48",
+      "origSeq": 48,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "23",
+      "stem": "在意识的产生和发展中起决定性作用的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "动物心理的形成"
+        },
+        {
+          "key": "B",
+          "text": "语言的产生"
+        },
+        {
+          "key": "C",
+          "text": "劳动"
+        },
+        {
+          "key": "D",
+          "text": "人脑的进化"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-49",
+      "origSeq": 49,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "24",
+      "stem": "意识是“客观存在的主观映象”是指（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "意识是沟通主观和客观的桥梁"
+        },
+        {
+          "key": "B",
+          "text": "意识是客观精神和主观感觉的产物"
+        },
+        {
+          "key": "C",
+          "text": "意识的形式是客观的，而它的内容是主观的"
+        },
+        {
+          "key": "D",
+          "text": "意识的内容是客观的，而它的形式是主观的"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-50",
+      "origSeq": 50,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "25",
+      "stem": "物质的根本属性是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "运动"
+        },
+        {
+          "key": "B",
+          "text": "层次性"
+        },
+        {
+          "key": "C",
+          "text": "结构性"
+        },
+        {
+          "key": "D",
+          "text": "客观实在性"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-51",
+      "origSeq": 51,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "26",
+      "stem": "有首古诗：“王子去求仙，丹成入九天，洞中方七日，世上已千年”，这是用神话形式说明时间的具体特性是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "客观的"
+        },
+        {
+          "key": "B",
+          "text": "有限的"
+        },
+        {
+          "key": "C",
+          "text": "可知的"
+        },
+        {
+          "key": "D",
+          "text": "相对的"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-52",
+      "origSeq": 52,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "27",
+      "stem": "“哲学家们只是用不同的方式解释世界，问题在于改变世界。”这一观点是说（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "认识的目的在于指导实践"
+        },
+        {
+          "key": "B",
+          "text": "实践是认识的本质"
+        },
+        {
+          "key": "C",
+          "text": "理论没有意义，实践才是最重要的"
+        },
+        {
+          "key": "D",
+          "text": "认识世界没有必要"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-53",
+      "origSeq": 53,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "28",
+      "stem": "唯物辩证法的总特征是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对立统一的观点"
+        },
+        {
+          "key": "B",
+          "text": "共性和个性相统一的观点"
+        },
+        {
+          "key": "C",
+          "text": "联系和发展的观点"
+        },
+        {
+          "key": "D",
+          "text": "运动和静止相统一的观点"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-54",
+      "origSeq": 54,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "29",
+      "stem": "有一首断言缺了钉马掌的钉子会导致战争失败、国家灭亡的童谣：“钉子缺，蹄铁卸；蹄铁卸，战马蹶；战马蹶，骑士绝；骑士绝，战事折；战事折，国家灭。”这首童谣包含着的有价值的哲学道理是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "事物的发展是偶然的"
+        },
+        {
+          "key": "B",
+          "text": "事物是普遍联系的"
+        },
+        {
+          "key": "C",
+          "text": "事物的现象是本质的表现"
+        },
+        {
+          "key": "D",
+          "text": "事物的量变引起质变"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-55",
+      "origSeq": 55,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "30",
+      "stem": "划分唯心主义和唯物主义的标准是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "如何回答人和自然的关系问题"
+        },
+        {
+          "key": "B",
+          "text": "如何看待现实和理想的关系问题"
+        },
+        {
+          "key": "C",
+          "text": "如何回答思维和存在谁是第一性的问题"
+        },
+        {
+          "key": "D",
+          "text": "如何回答物质和运动的关系问题"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-56",
+      "origSeq": 56,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "31",
+      "stem": "中国古代思想家荀子说：“心不使焉，则白黑在前而目不见，雷鼓在侧而耳不闻。”这段话表明人的意识具有（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "客观性"
+        },
+        {
+          "key": "B",
+          "text": "能动性"
+        },
+        {
+          "key": "C",
+          "text": "任意性"
+        },
+        {
+          "key": "D",
+          "text": "对象性"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-57",
+      "origSeq": 57,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "32",
+      "stem": "马克思主义哲学认为，世界在本质上是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "思维和存在的统一"
+        },
+        {
+          "key": "B",
+          "text": "各种实物的总和"
+        },
+        {
+          "key": "C",
+          "text": "主体和客体的统一"
+        },
+        {
+          "key": "D",
+          "text": "多样性的物质统一"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-58",
+      "origSeq": 58,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "33",
+      "stem": "唯物辩证法和形而上学的根本分歧在于是否（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "承认事物是相互联系的"
+        },
+        {
+          "key": "B",
+          "text": "承认事物是运动、变化、发展的"
+        },
+        {
+          "key": "C",
+          "text": "用全面的整体的观点看问题"
+        },
+        {
+          "key": "D",
+          "text": "承认事物的内部矛盾是事物发展的动力和源泉"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-59",
+      "origSeq": 59,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "34",
+      "stem": "一些地方的人们掠夺性地滥挖草原上的甘草，虽获得了一定的经济利益，却破坏了草原植被，造成土地荒漠化，一遇大风，沙尘暴铺天盖地而至，给人们带来了巨大灾难。这种做法（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "只看到物与物之间的联系，没有看到人与人的联系"
+        },
+        {
+          "key": "B",
+          "text": "过分强调事物的绝对运动，否认事物的相对静止"
+        },
+        {
+          "key": "C",
+          "text": "过分强调人的主观能动性，忽视了客观规律"
+        },
+        {
+          "key": "D",
+          "text": "只看到人的活动与经济利益的直接联系，没看到其与生态平衡的间接联系"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-60",
+      "origSeq": 60,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "35",
+      "stem": "有一则箴言：“在溪水和岩石的斗争中，胜利的总是溪水，不是因为力量，而是因为坚持。”“坚持就是胜利”的哲理在于（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "必然性通过偶然性开辟道路"
+        },
+        {
+          "key": "B",
+          "text": "肯定中包含着否定的因素"
+        },
+        {
+          "key": "C",
+          "text": "量变是质变的必要准备"
+        },
+        {
+          "key": "D",
+          "text": "有其因必有其果"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-61",
+      "origSeq": 61,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "36",
+      "stem": "恩格斯说：“鹰比人看得远得多，但是人的眼睛识别的东西远胜于鹰。狗比人具有敏锐得多的嗅觉，但是它连被人当作为各种物的特定标志的不同气味的百分之一也辨别不出来。”人的感官的识别能力高于动物，除了人脑及感官发育得更完美在外，还因为（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "人不仅有感觉还有思维"
+        },
+        {
+          "key": "B",
+          "text": "人不仅有理性还有非理性"
+        },
+        {
+          "key": "C",
+          "text": "人不仅有直觉还有想象"
+        },
+        {
+          "key": "D",
+          "text": "人不仅有生理机能还有心理活动"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-62",
+      "origSeq": 62,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "37",
+      "stem": "在社会主义现代化建设过程中，我们始终坚持以经济建设为中心，同时又注意抓好精神文明建设、民主法制建设和其它工作。这种做法体现了唯物辩证法的（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "矛盾同一性和斗争性相统一的原理"
+        },
+        {
+          "key": "B",
+          "text": "矛盾的普遍性和特殊性相统一的原理"
+        },
+        {
+          "key": "C",
+          "text": "实践和认识相统一的原理"
+        },
+        {
+          "key": "D",
+          "text": "“两点论”和“重点论”相统一的原理"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-63",
+      "origSeq": 63,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "38",
+      "stem": "马克思主义哲学与唯心主义哲学、旧唯物主义哲学的根本区别在于（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "坚持人的主体地位"
+        },
+        {
+          "key": "B",
+          "text": "坚持用辩证发展的观点去认识世界"
+        },
+        {
+          "key": "C",
+          "text": "坚持物质第一性、意识第二性"
+        },
+        {
+          "key": "D",
+          "text": "坚持从客观的物质实践活动去理解现实世界"
+        }
+      ],
+      "answer": "D",
+      "note": "与导论单项选择第9题重复（不同题型/章节）",
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-64",
+      "origSeq": 64,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "39",
+      "stem": ".否定之否定规律在（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "事物经过一次否定后表现出来"
+        },
+        {
+          "key": "B",
+          "text": "事物发展的任何阶段上都表现出来"
+        },
+        {
+          "key": "C",
+          "text": "事物经过量变向质变的转变后表现出来"
+        },
+        {
+          "key": "D",
+          "text": "事物完成一个发展周期才能完整表现出来"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-65",
+      "origSeq": 65,
+      "chapter": "第一章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "40",
+      "stem": "“其实胸中之竹并不是眼中之竹也,因而磨墨展纸,落笔倏作变相,手中之竹又不是胸中之竹也。”郑板桥的这句话蕴含的道理是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "意识活动具有创造性"
+        },
+        {
+          "key": "B",
+          "text": "意识活动具有客观实在性"
+        },
+        {
+          "key": "C",
+          "text": "意识活动具有生动形象性"
+        },
+        {
+          "key": "D",
+          "text": "意识活动具有主观随意性"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-81",
+      "origSeq": 81,
+      "chapter": "第一章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "1",
+      "stem": "唯心主义否认思维和存在的同一性。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-82",
+      "origSeq": 82,
+      "chapter": "第一章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "2",
+      "stem": "脱离物质的运动和脱离运动的物质都是不可想象的，因此，运动就是物质，物质就等同于运动。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-83",
+      "origSeq": 83,
+      "chapter": "第一章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "3",
+      "stem": "全部社会生活在本质上是实践的。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-84",
+      "origSeq": 84,
+      "chapter": "第一章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "4",
+      "stem": "同一性和斗争性是矛盾的两种基本属性，它们都是无条件存在的、绝对的。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-85",
+      "origSeq": 85,
+      "chapter": "第一章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "5",
+      "stem": "掌握适度原则就是任何时候都不要超过事物的度。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-86",
+      "origSeq": 86,
+      "chapter": "第一章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "6",
+      "stem": "正确的意识是对客观事物的正确反映，错误的意识则是人脑主观自生的。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-87",
+      "origSeq": 87,
+      "chapter": "第一章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "7",
+      "stem": "和谐是矛盾的一种特殊表现形式，体现着矛盾双方的相互依存、相互促进、共同发展。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-88",
+      "origSeq": 88,
+      "chapter": "第一章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "8",
+      "stem": "实践是人类能动地改造世界的社会性的物质活动，具有客观实在性、自觉能动性和社会历史性三个基本特征。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-89",
+      "origSeq": 89,
+      "chapter": "第一章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "9",
+      "stem": "否定之否定规律是唯物辩证法的实质和核心，其揭示了事物普遍联系的根本内容和变化发展的内在动力，从根本上回答了事物为什么会发展的问题。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-90",
+      "origSeq": 90,
+      "chapter": "第一章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "10",
+      "stem": "本质与现象是揭示事物内在联系和外在表现的一对范畴。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-91",
+      "origSeq": 91,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "1",
+      "stem": "“只有音乐才能激起人的音乐感；对于没有音乐感的耳朵来说，最美的音乐也毫无意义。”这表明 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "人的认识是主体与客体相互作用的过程和结果"
+        },
+        {
+          "key": "B",
+          "text": "人的感觉能力决定认识的产生和发展"
+        },
+        {
+          "key": "C",
+          "text": "人的认识能力是由人的生理结构决定的"
+        },
+        {
+          "key": "D",
+          "text": "事物因人的感觉而存在"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-92",
+      "origSeq": 92,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "2",
+      "stem": "未来学家尼葛洛庞蒂说：“预测未来的最好办法就是把它创造出来。”从认识与实践的关系看，这句话对我们的启示是 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "认识总是滞后于实践"
+        },
+        {
+          "key": "B",
+          "text": "实践是认识的先导"
+        },
+        {
+          "key": "C",
+          "text": "实践高于认识"
+        },
+        {
+          "key": "D",
+          "text": "实践与认识是合一的"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-93",
+      "origSeq": 93,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "3",
+      "stem": "“知屋漏者在宇下，知政失者在草野。”这一古训蕴含的哲理是 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "人的经验是判断是非得失的根本尺度"
+        },
+        {
+          "key": "B",
+          "text": "直接经验比间接经验更重要"
+        },
+        {
+          "key": "C",
+          "text": "感性认识高于理性认识"
+        },
+        {
+          "key": "D",
+          "text": "人民群众的直接经验即实践是认识的重要基础"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-94",
+      "origSeq": 94,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "4",
+      "stem": "中国工程院院士袁隆平曾结合自己的科研经历，语重心长地对年轻人说：“书本知识虽然重要，电脑技术也很重要，但是书本、电脑里面种不出水稻来，只有在田里才能种出水稻来。”这表明 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "实践是人类认识的基础和来源"
+        },
+        {
+          "key": "B",
+          "text": "实践水平的提高有赖于认识水平的提高"
+        },
+        {
+          "key": "C",
+          "text": "理论对实践的指导作用没有正确与错误之分"
+        },
+        {
+          "key": "D",
+          "text": "由实践到认识的第一次飞跃比认识到实践的第二次飞跃更重要"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-95",
+      "origSeq": 95,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "5",
+      "stem": "法国科学家路易·巴斯德说：“在观察事物之际，机遇偏爱有准备的头脑。”这句话强调了 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "人们对每一件事物都要细心观察"
+        },
+        {
+          "key": "B",
+          "text": "人们在认识事物时要有理性的指导"
+        },
+        {
+          "key": "C",
+          "text": "人们获得感性经验的重要性"
+        },
+        {
+          "key": "D",
+          "text": "人们要充分发挥主观能动性"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-96",
+      "origSeq": 96,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "6",
+      "stem": "马克思说：“蜜蜂建筑蜂房的本领使人间的许多建筑师感到惭愧。但是，最蹩脚的建筑师从一开始就比最灵巧的蜜蜂高明的地方，是他在用蜂蜡建筑蜂房以前，已经在自己的头脑中把它建成了。”这说明 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "实践具有自觉能动性"
+        },
+        {
+          "key": "B",
+          "text": "实践具有客观实在性"
+        },
+        {
+          "key": "C",
+          "text": "实践具有社会历史性"
+        },
+        {
+          "key": "D",
+          "text": "实践具有提前预知性"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-97",
+      "origSeq": 97,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "7",
+      "stem": "( ) 是人类最基本的实践活动，它解决人与自然的矛盾，满足人们的物质生活资料和生产劳动资料的需要。",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会政治实践"
+        },
+        {
+          "key": "B",
+          "text": "物质生产实践"
+        },
+        {
+          "key": "C",
+          "text": "科学文化实践"
+        },
+        {
+          "key": "D",
+          "text": "经济文化实践"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-98",
+      "origSeq": 98,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "8",
+      "stem": "1978年关于真理标准问题的大讨论是一场新的思想解放运动。实践之所以成为检验真理的唯一标准，是由 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "真理的主观性和实践的客观性所要求的"
+        },
+        {
+          "key": "B",
+          "text": "真理的相对性和实践的绝对性所预设的"
+        },
+        {
+          "key": "C",
+          "text": "真理的属性和实践的功能所规定的"
+        },
+        {
+          "key": "D",
+          "text": "真理的本性和实践的特点所决定的"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-99",
+      "origSeq": 99,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "9",
+      "stem": "逐渐“飞入寻常百姓家”的人工智能对人类的社会生活产生了巨大影响，对此，技术乐观派认为人工智能为人类发展更新了“发动机”，悲观派则认为人工智能的发展可能导致“人类的终结”。对人工智能社会效用的评价是 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对客观事物发展规律的真理性评价"
+        },
+        {
+          "key": "B",
+          "text": "对主体需要发展程度的认知性评价"
+        },
+        {
+          "key": "C",
+          "text": "受主体情感、兴趣和爱好影响的主观性评价"
+        },
+        {
+          "key": "D",
+          "text": "对客观事物的属性及其满足主体需要的价值性评价"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-100",
+      "origSeq": 100,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "10",
+      "stem": "辩证唯物主义认为，人们认识一定事物的过程，是一个 ( ) 的过程。",
+      "options": [
+        {
+          "key": "A",
+          "text": "从实践到认识，再从认识到实践"
+        },
+        {
+          "key": "B",
+          "text": "从书本到现实生活"
+        },
+        {
+          "key": "C",
+          "text": "从一人到众人"
+        },
+        {
+          "key": "D",
+          "text": "从道听途说到眼见为实"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-101",
+      "origSeq": 101,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "11",
+      "stem": "理论创新和实践创新的良性互动关系不包括 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "二者相互促进、辩证统一，不断实现更高阶段的创新发展"
+        },
+        {
+          "key": "B",
+          "text": "中国特色社会主义是一个不断创新发展的过程，包含着理论创新与实践创新及其相互关系"
+        },
+        {
+          "key": "C",
+          "text": "二者之间形成相互激发、共同促进的因果关系"
+        },
+        {
+          "key": "D",
+          "text": "理论创新与实践创新具有不同步性，极易产生矛盾关系"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-102",
+      "origSeq": 102,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "12",
+      "stem": "下列选项中，属于最基本的实践形式的是 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "农民科学种田，为人们提供食品"
+        },
+        {
+          "key": "B",
+          "text": "医生治疗人们的疾病"
+        },
+        {
+          "key": "C",
+          "text": "教师向青少年教授自然及科学知识"
+        },
+        {
+          "key": "D",
+          "text": "科学家对大气环境进行检测"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-103",
+      "origSeq": 103,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "13",
+      "stem": "只有通过实践，客观事物才会成为认识的对象，才有对客观事物的反映，这表明。",
+      "options": [
+        {
+          "key": "A",
+          "text": "实践是认识的来源"
+        },
+        {
+          "key": "B",
+          "text": "实践是认识发展的动力"
+        },
+        {
+          "key": "C",
+          "text": "实践是检验认识真理性的唯一标准"
+        },
+        {
+          "key": "D",
+          "text": "实践是认识的目的"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-104",
+      "origSeq": 104,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "14",
+      "stem": "“当一位杰出的老科学家说什么是可能的时候，他差不多总是对的；但当他说什么是不可能的时候，他差不多总是错的。”这一名言的哲学意蕴是 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "在科学研究中，经验是不可靠的"
+        },
+        {
+          "key": "B",
+          "text": "事物的可能性是因人而异的"
+        },
+        {
+          "key": "C",
+          "text": "世界上一切事物只有可能性，没有不可能性"
+        },
+        {
+          "key": "D",
+          "text": "每代人所获得的真理性认识，既有绝对性，又有相对性"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-105",
+      "origSeq": 105,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "15",
+      "stem": "人类认识发展的根本动力在于 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "人类需要和欲望的不断增长"
+        },
+        {
+          "key": "B",
+          "text": "人类社会实践的不断发展"
+        },
+        {
+          "key": "C",
+          "text": "人类认识器官的逐渐发达"
+        },
+        {
+          "key": "D",
+          "text": "人类道德水平的不断提高"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-106",
+      "origSeq": 106,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "16",
+      "stem": "下列思想属于唯物主义反映论的是 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "“生而知之”"
+        },
+        {
+          "key": "B",
+          "text": "“不行而知”"
+        },
+        {
+          "key": "C",
+          "text": "“不虑而知”"
+        },
+        {
+          "key": "D",
+          "text": "“求之而后得”"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-107",
+      "origSeq": 107,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "17",
+      "stem": "非理性因素对人的认识活动和认识能力 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "起消极作用"
+        },
+        {
+          "key": "B",
+          "text": "起积极作用"
+        },
+        {
+          "key": "C",
+          "text": "不起作用"
+        },
+        {
+          "key": "D",
+          "text": "有的起积极作用，有的起消极作用"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-108",
+      "origSeq": 108,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "18",
+      "stem": "“没有革命的理论，就没有革命的行动。”这句话说明 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "理论高于实践活动"
+        },
+        {
+          "key": "B",
+          "text": "科学理论对实践有指导作用"
+        },
+        {
+          "key": "C",
+          "text": "理论是革命工作的出发点"
+        },
+        {
+          "key": "D",
+          "text": "理论对实践起决定作用"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-109",
+      "origSeq": 109,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "19",
+      "stem": "真理的绝对性是指真理主客观统一的（）和发展的（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "不变性、永恒性"
+        },
+        {
+          "key": "B",
+          "text": "确定性、无限性"
+        },
+        {
+          "key": "C",
+          "text": "唯一性、不变性"
+        },
+        {
+          "key": "D",
+          "text": "根本性、无限性"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-110",
+      "origSeq": 110,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "20",
+      "stem": "“有用即真理”是 ( ) 的一个典型。",
+      "options": [
+        {
+          "key": "A",
+          "text": "主观真理论"
+        },
+        {
+          "key": "B",
+          "text": "客观真理论"
+        },
+        {
+          "key": "C",
+          "text": "实践真理论"
+        },
+        {
+          "key": "D",
+          "text": "神启真理论"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-111",
+      "origSeq": 111,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "21",
+      "stem": "“听其言必责其用，观其行必求其功。”这种观点是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "强调认识对实践的作用"
+        },
+        {
+          "key": "B",
+          "text": "强调实践对认识的检验作用"
+        },
+        {
+          "key": "C",
+          "text": "认为认识可以脱离实践"
+        },
+        {
+          "key": "D",
+          "text": "认为实践可以脱离认识"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-112",
+      "origSeq": 112,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "22",
+      "stem": "恩格斯说:“人的智力是按照人如何学会改造自然界而发展的。”这说明( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "自然界是认识发展的动力"
+        },
+        {
+          "key": "B",
+          "text": "实践使人的认识不断发展"
+        },
+        {
+          "key": "C",
+          "text": "人的认识具有主观能动性"
+        },
+        {
+          "key": "D",
+          "text": "人具有认识自然的能力"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-113",
+      "origSeq": 113,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "23",
+      "stem": "“真理和谬误的对立，只是在非常有限的范围内才有意义”是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "形而上学的观点"
+        },
+        {
+          "key": "B",
+          "text": "唯物辩证法的观点"
+        },
+        {
+          "key": "C",
+          "text": "诡辩论的观点"
+        },
+        {
+          "key": "D",
+          "text": "相对主义的观点"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-114",
+      "origSeq": 114,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "24",
+      "stem": "“此亦一是非，彼亦一是非”的命题，其含义是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "强调真理的客观性"
+        },
+        {
+          "key": "B",
+          "text": "强调真理具有客观标准"
+        },
+        {
+          "key": "C",
+          "text": "否认真理的客观性"
+        },
+        {
+          "key": "D",
+          "text": "否认真理具有客观标准"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-115",
+      "origSeq": 115,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "25",
+      "stem": "马克思主义认为，主客体之间的价值关系是指( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "主体对客体的物质欲望和要求"
+        },
+        {
+          "key": "B",
+          "text": "主体对客体的能动反映"
+        },
+        {
+          "key": "C",
+          "text": "主体对客体的改造和变革的结果"
+        },
+        {
+          "key": "D",
+          "text": "客体对于主体的有用性和效益性"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-116",
+      "origSeq": 116,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "26",
+      "stem": "列宁提出的:“从物到感觉和思想”与“从思想和感觉到物”是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "唯物主义认识论与唯心主义认识论的对立"
+        },
+        {
+          "key": "B",
+          "text": "经验论与先验论的对立"
+        },
+        {
+          "key": "C",
+          "text": "反映论与先验论的对立"
+        },
+        {
+          "key": "D",
+          "text": "可知论与不可知论的对立"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-117",
+      "origSeq": 117,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "27",
+      "stem": "马克思主义认为，人类全部社会生活的本质是( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "认识"
+        },
+        {
+          "key": "B",
+          "text": "探索"
+        },
+        {
+          "key": "C",
+          "text": "创造"
+        },
+        {
+          "key": "D",
+          "text": "实践"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-118",
+      "origSeq": 118,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "28",
+      "stem": "真理与价值统一的基础是( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "认识"
+        },
+        {
+          "key": "B",
+          "text": "发明"
+        },
+        {
+          "key": "C",
+          "text": "创新"
+        },
+        {
+          "key": "D",
+          "text": "实践"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-119",
+      "origSeq": 119,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "29",
+      "stem": "马克思指出，哲学家们只是用不同的方式解释世界，而问题在于改变世界的著作是( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "《自然辩证法》"
+        },
+        {
+          "key": "B",
+          "text": "《德意志意识形态》"
+        },
+        {
+          "key": "C",
+          "text": "《关于费尔巴哈的提纲》"
+        },
+        {
+          "key": "D",
+          "text": "《共产党宣言》"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-120",
+      "origSeq": 120,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "30",
+      "stem": "马克思说:“人的思维是否具有客观的真理性，这不是一个理论的问题，而是一个实践的问题。人应该在实践中证明自己思维的真理性，即自己思维的现实性和力量，自己思维的此岸性。”这段话的意思是( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "实践产生了认识的需要"
+        },
+        {
+          "key": "B",
+          "text": "实践为认识提供了可能"
+        },
+        {
+          "key": "C",
+          "text": "实践使认识得以产生和发展"
+        },
+        {
+          "key": "D",
+          "text": "实践是检验认识真理性的唯一标准"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-121",
+      "origSeq": 121,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "31",
+      "stem": "习近平指出:“我们党现阶段提出和实施的理论和路线方针政策，之所以正确，就是因为它们都是以我国现时代的社会存在为基础的。” 这段话说明( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "实践是认识的来源"
+        },
+        {
+          "key": "B",
+          "text": "实践是认识的发展动力"
+        },
+        {
+          "key": "C",
+          "text": "实践是认识的目的"
+        },
+        {
+          "key": "D",
+          "text": "实践是检验真理性的唯一标准"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-122",
+      "origSeq": 122,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "32",
+      "stem": "“从物到感觉和思想”是关于认识本质问题上的( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "唯物主义反映论的认识路线"
+        },
+        {
+          "key": "B",
+          "text": "形而上学直观反映论的认识路线"
+        },
+        {
+          "key": "C",
+          "text": "唯心主义先验论的认识路线"
+        },
+        {
+          "key": "D",
+          "text": "唯心主义经验论的认识路线"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-123",
+      "origSeq": 123,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "33",
+      "stem": "感性认识和理性认识的根本区别是( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "感性认识来源于现实生活，理性认识来源于理性思维"
+        },
+        {
+          "key": "B",
+          "text": "感性认识是正确的，理性认识是错误的"
+        },
+        {
+          "key": "C",
+          "text": "感性认识来源于客观世界，理性认识来源于人的主观思维"
+        },
+        {
+          "key": "D",
+          "text": "感性认识反映事物的现象，理性认识反映事物的本质"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-124",
+      "origSeq": 124,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "34",
+      "stem": "习近平指出:“如果我们能将理论高度与实践尝试有机地结合起来，就能更好地做好领导工作。”这段话说明( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "理性认识依赖感性认识"
+        },
+        {
+          "key": "B",
+          "text": "感性认识有待于上升到理性认识"
+        },
+        {
+          "key": "C",
+          "text": "感性认识上升到理性认识要具备一定条件"
+        },
+        {
+          "key": "D",
+          "text": "感性认识和理性认识是辩证统一关系"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-125",
+      "origSeq": 125,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "35",
+      "stem": "习近平指出:“理论创新只能从问题开始。理论创新的过程就是发现问题.解决问题的过程。”这段话说明( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "投身实践，深入调查，获取十分丰富和合乎实际的感性材料,这是实现由感性认识上升到理性认识的基础。"
+        },
+        {
+          "key": "B",
+          "text": "感性认识是认识过程的初级阶段"
+        },
+        {
+          "key": "C",
+          "text": "感性认识上升到理性认识必须通过理论创新"
+        },
+        {
+          "key": "D",
+          "text": "感性认识和理性认识的统一是认识过程的两个方面"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-126",
+      "origSeq": 126,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "36",
+      "stem": "实践作为检验认识真理性的标准的确定性即绝对性，是指实践作为检验认识真理性标准的( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "客观性"
+        },
+        {
+          "key": "B",
+          "text": "真实性"
+        },
+        {
+          "key": "C",
+          "text": "唯一性"
+        },
+        {
+          "key": "D",
+          "text": "条件性"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-127",
+      "origSeq": 127,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "37",
+      "stem": "习近平指出:“只要我们善于聆听时代声音，勇于坚持真理.修正错误，二十一世纪中国的马克思主义一定能够展现出更强大.更有说服力的真理力量。”这段话说明( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "真理与谬误是对立统一的"
+        },
+        {
+          "key": "B",
+          "text": "真理是在对谬误的不断纠正中实现的"
+        },
+        {
+          "key": "C",
+          "text": "真理与谬误是相互转化的"
+        },
+        {
+          "key": "D",
+          "text": "真理与谬误是人们认识的两种不同结果"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-128",
+      "origSeq": 128,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "38",
+      "stem": "“没有革命的理论，就不会有革命的行动。”这一论断的含义是( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "革命理论比革命行动更重要"
+        },
+        {
+          "key": "B",
+          "text": "革命理论派生出了革命行动"
+        },
+        {
+          "key": "C",
+          "text": "革命理论对革命行动具有指导意义"
+        },
+        {
+          "key": "D",
+          "text": "革命理论最终决定革命运动的成败"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-129",
+      "origSeq": 129,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "39",
+      "stem": "习近平指出:“我国正处于并将长期处于社会主义初级阶段，我们不能做超越阶段的事情，而是要根据现有条件把能做的事情做起来，积小胜为大胜。”这段话说明( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "自由是绝对的"
+        },
+        {
+          "key": "B",
+          "text": "自由是相对的"
+        },
+        {
+          "key": "C",
+          "text": "自由可以忽视历史和具体条件"
+        },
+        {
+          "key": "D",
+          "text": "自由是随心所欲的"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-130",
+      "origSeq": 130,
+      "chapter": "第二章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "40",
+      "stem": "“追求真理比占有真理更宝贵。”这一命题所包含的哲理是( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "认识经历着从感性认识到理性认识的发展"
+        },
+        {
+          "key": "B",
+          "text": "认识的根本任务是通过现象认识本质"
+        },
+        {
+          "key": "C",
+          "text": "认识不能停滞,而应该不断扩展和深化"
+        },
+        {
+          "key": "D",
+          "text": "改造世界比认识世界更重要"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-146",
+      "origSeq": 146,
+      "chapter": "第二章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "1",
+      "stem": "实践是人类能动的改造世界的社会性的物质活动。具有客观实在性、主观性和社会历史性三个基本特征。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-147",
+      "origSeq": 147,
+      "chapter": "第二章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "2",
+      "stem": "实践客体是指实践对象，实践客体与客观存在的事物完全等同。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-148",
+      "origSeq": 148,
+      "chapter": "第二章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "3",
+      "stem": "随着人与世界关系的发展，特别是随着社会分工的进步，人类实践的具体形式日益多样化，大致看来实践的形式可分为四种基本类型：一是物质生产实践，二是社会政治实践，三是科学文化实践，四是虚拟实践。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-149",
+      "origSeq": 149,
+      "chapter": "第二章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "4",
+      "stem": "在认识的本质问题上存在着两条根本对立的认识路线：一条是坚持从物到感觉和思想的唯物主义认识路线，另一条是坚持从思想和感觉到物的唯心主义认识路线。唯心主义认识路线承认认识是人脑对客观世界的反映。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-150",
+      "origSeq": 150,
+      "chapter": "第二章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "5",
+      "stem": "旧唯物主义认识论的基本特点是以感性直观为基础，看到主观和客观之间的矛盾及其相互作用，把认识看作是一个不断发展的过程。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-151",
+      "origSeq": 151,
+      "chapter": "第二章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "6",
+      "stem": "辩证唯物主义认识论具有两个突出特点：一是把实践的观点引入认识论，二是把辩证法应用于反映论考察认识的发展过程。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-152",
+      "origSeq": 152,
+      "chapter": "第二章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "7",
+      "stem": "理性认识依赖于感性认识，感性认识是认识过程的起点，是达到理性认识的必经阶段，没有感性认识就没有理性认识。理性认识对感性认识的这种依赖关系，是认识对实践依赖关系的重要表现。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-153",
+      "origSeq": 153,
+      "chapter": "第二章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "8",
+      "stem": "感性认识和理性认识的辩证统一关系是在实践的基础上形成的。轻视感性认识而片面夸大理性认识的作用，在实际工作中会犯教条主义的错误。轻视理性认识而片面夸大感性认识的作用，导致实践中的经验主义。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-154",
+      "origSeq": 154,
+      "chapter": "第二章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "9",
+      "stem": "马克思主义真理观与旧唯物主义真理观的不同之处就在于，它认为真理与客观事物之间的符合关系是建立在人类能动地改造客观世界的实践基础上的，是通过人的能动的反映活动而实现的，并且必然随着人类实践的发展而拓展和深化。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-155",
+      "origSeq": 155,
+      "chapter": "第二章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "10",
+      "stem": "辩证唯物主义认识论科学地解决了真理标准问题。从根本意义上说，实践是检验真理的唯一标准，此外再也没有别的标准。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-156",
+      "origSeq": 156,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "1",
+      "stem": "先进生产力的集中体现和主要标志是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动者"
+        },
+        {
+          "key": "B",
+          "text": "劳动对象"
+        },
+        {
+          "key": "C",
+          "text": "科学技术"
+        },
+        {
+          "key": "D",
+          "text": "管理方式"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-157",
+      "origSeq": 157,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "2",
+      "stem": "列宁说：“意识到自己的奴隶地位而与之作斗争的奴隶，是革命家。没有意识到自己的奴隶地位而过着默默无言、浑浑噩噩、忍气吞声的奴隶生活的奴隶，是十足的奴隶。对奴隶生活的各种好处津津乐道并对和善的好主人感激不尽以至垂涎欲滴的奴隶是奴才，是无耻之徒。”这三种奴隶的思想意识之所以有如此大的差异，是由于（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "人的社会意识并不是社会存在的反映"
+        },
+        {
+          "key": "B",
+          "text": "人的社会意识与社会存在具有不一致性"
+        },
+        {
+          "key": "C",
+          "text": "人的社会意识中的各种形式之间相互作用"
+        },
+        {
+          "key": "D",
+          "text": "人的社会意识具有历史继承性"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-158",
+      "origSeq": 158,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "3",
+      "stem": "不同时代具有不同的道德观念，永恒不变的道德是不存在的。这说明道德具有（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "传承性"
+        },
+        {
+          "key": "B",
+          "text": "约束性"
+        },
+        {
+          "key": "C",
+          "text": "规范性"
+        },
+        {
+          "key": "D",
+          "text": "历史性"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-159",
+      "origSeq": 159,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "4",
+      "stem": "智能生物识别等人工智能新技术快速走进老百姓的生活。然而，在新技术快速发展应用的同时，也因法律法规相对滞后而引发人们对信息安全和隐私保护的担忧。有专家呼吁，在发展新技术时，要划定法律禁区，制定行业规范，构建一个新技术健康发展的法律法规体系。从社会意识和社会存在的关系看，法律法规（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "总是阻碍新技术的健康发展"
+        },
+        {
+          "key": "B",
+          "text": "只能落后于新技术发展"
+        },
+        {
+          "key": "C",
+          "text": "与新技术发展具有不平衡性"
+        },
+        {
+          "key": "D",
+          "text": "归根到底是新技术发展的内在动力"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-160",
+      "origSeq": 160,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "5",
+      "stem": "坚持以人民为中心，就必须坚持人民主体地位，坚持立党为公、执政为民，践行全心全意为人民服务的根本宗旨，把党的群众路线贯彻到治国理政全部活动之中，把人民对美好生活的向往作为奋斗目标。“坚持以人民为中心”的理论基础是唯物史观关于（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "人民群众是历史的创造者的原理"
+        },
+        {
+          "key": "B",
+          "text": "人的本质是一切社会关系的总和的原理"
+        },
+        {
+          "key": "C",
+          "text": "人民群众的活动受到社会历史条件制约的原理"
+        },
+        {
+          "key": "D",
+          "text": "总体的人在总体的历史过程中的主体地位的原理"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-161",
+      "origSeq": 161,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "6",
+      "stem": "在马克思主义产生之前，（）是一直占统治地位的历史观。",
+      "options": [
+        {
+          "key": "A",
+          "text": "圣人史观"
+        },
+        {
+          "key": "B",
+          "text": "唯物史观"
+        },
+        {
+          "key": "C",
+          "text": "唯心史观"
+        },
+        {
+          "key": "D",
+          "text": "神学史观"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-162",
+      "origSeq": 162,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "7",
+      "stem": "人口因素对社会发展所起作用的性质是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "最主要的决定作用"
+        },
+        {
+          "key": "B",
+          "text": "无足轻重的作用"
+        },
+        {
+          "key": "C",
+          "text": "直接决定人类的社会生活过程"
+        },
+        {
+          "key": "D",
+          "text": "制约和影响作用"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-163",
+      "origSeq": 163,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "8",
+      "stem": "“每一种特殊的、历史的生产方式都有其特殊的、历史的起作用的人口规律”，这种观点是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "唯物史观的观点"
+        },
+        {
+          "key": "B",
+          "text": "唯心史观的观点"
+        },
+        {
+          "key": "C",
+          "text": "社会达尔文主义观点"
+        },
+        {
+          "key": "D",
+          "text": "马尔萨斯人口论观点"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-164",
+      "origSeq": 164,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "9",
+      "stem": "（）与其他社会意识形式不同，它是以更为间接和抽象的方式反映社会存在的意识形式。",
+      "options": [
+        {
+          "key": "A",
+          "text": "哲学"
+        },
+        {
+          "key": "B",
+          "text": "道德"
+        },
+        {
+          "key": "C",
+          "text": "艺术"
+        },
+        {
+          "key": "D",
+          "text": "宗教"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-165",
+      "origSeq": 165,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "10",
+      "stem": "区分不同生产方式、判定不同社会经济结构的客观依据是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "生产工具"
+        },
+        {
+          "key": "B",
+          "text": "生产资料所有制关系"
+        },
+        {
+          "key": "C",
+          "text": "生产中人和人的关系"
+        },
+        {
+          "key": "D",
+          "text": "生产分配关系"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-166",
+      "origSeq": 166,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "11",
+      "stem": "上层建筑的核心是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "政治思想"
+        },
+        {
+          "key": "B",
+          "text": "意识形态"
+        },
+        {
+          "key": "C",
+          "text": "国家政权"
+        },
+        {
+          "key": "D",
+          "text": "军队"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-167",
+      "origSeq": 167,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "12",
+      "stem": "国家的实质是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "阶级调和的机关"
+        },
+        {
+          "key": "B",
+          "text": "为全民服务的机关"
+        },
+        {
+          "key": "C",
+          "text": "正义、公正的社会组织"
+        },
+        {
+          "key": "D",
+          "text": "统治阶级进行阶级统治的暴力机关"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-168",
+      "origSeq": 168,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "13",
+      "stem": "党的十九大指出，中国特色社会主义进入新时代，我国社会主要矛盾已经转化为（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾"
+        },
+        {
+          "key": "B",
+          "text": "人民日益增长的物质文化需要同落后的社会生产之间的矛盾"
+        },
+        {
+          "key": "C",
+          "text": "生产力和生产关系的矛盾"
+        },
+        {
+          "key": "D",
+          "text": "经济基础和上层建筑的矛盾"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-169",
+      "origSeq": 169,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "14",
+      "stem": "被剥削阶级的斗争不同程度地打击了剥削阶级的统治，迫使其作出一些让步和调整，从而推动生产力的发展和社会进步。这体现阶级斗争在社会形态（）过程中的作用。",
+      "options": [
+        {
+          "key": "A",
+          "text": "运动"
+        },
+        {
+          "key": "B",
+          "text": "发展"
+        },
+        {
+          "key": "C",
+          "text": "质变"
+        },
+        {
+          "key": "D",
+          "text": "量变"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-170",
+      "origSeq": 170,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "15",
+      "stem": "就科技革命对社会经济结构变化的作用而言，新的技术革命在推动传统产业现代化的同时，使（）在国民经济中所占的比重日益提高。",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一产业"
+        },
+        {
+          "key": "B",
+          "text": "第二产业"
+        },
+        {
+          "key": "C",
+          "text": "第三产业"
+        },
+        {
+          "key": "D",
+          "text": "建筑业"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-171",
+      "origSeq": 171,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "16",
+      "stem": "下列说法中，体现社会意识反作用的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会主义事业的发展坚定了人们社会主义的信念"
+        },
+        {
+          "key": "B",
+          "text": "“三讲”教育活动推动了社会主义现代化建设事业的发展"
+        },
+        {
+          "key": "C",
+          "text": "在我国的改革开放中有资本主义思想的渗透"
+        },
+        {
+          "key": "D",
+          "text": "传统的轻商观念促进了社会主义商品经济的发展"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-172",
+      "origSeq": 172,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "17",
+      "stem": "生产关系范畴反映的是人与人之间的（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "经济关系"
+        },
+        {
+          "key": "B",
+          "text": "政治关系"
+        },
+        {
+          "key": "C",
+          "text": "思想关系"
+        },
+        {
+          "key": "D",
+          "text": "血缘关系"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-173",
+      "origSeq": 173,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "18",
+      "stem": "（）是社会存在和发展的基础及决定力量。",
+      "options": [
+        {
+          "key": "A",
+          "text": "人口因素"
+        },
+        {
+          "key": "B",
+          "text": "自然地理环境"
+        },
+        {
+          "key": "C",
+          "text": "社会意识"
+        },
+        {
+          "key": "D",
+          "text": "物质生产方式"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-174",
+      "origSeq": 174,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "19",
+      "stem": "历史唯物主义和历史唯心主义在历史创造者问题上的根本对立在于是否承认（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "杰出人物在历史发展中的作用"
+        },
+        {
+          "key": "B",
+          "text": "思想动机在历史发展中的作用"
+        },
+        {
+          "key": "C",
+          "text": "剥削阶级代表人物在历史发展中的作用"
+        },
+        {
+          "key": "D",
+          "text": "人民群众是历史发展的决定力量"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-175",
+      "origSeq": 175,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "20",
+      "stem": "人民群众在社会历史上的作用不包括（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "摆脱一切制约"
+        },
+        {
+          "key": "B",
+          "text": "创造精神财富"
+        },
+        {
+          "key": "C",
+          "text": "创造物质财富"
+        },
+        {
+          "key": "D",
+          "text": "实现社会变革"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-176",
+      "origSeq": 176,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "21",
+      "stem": "社会历史观的基本问题是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "存在与思维的关系问题"
+        },
+        {
+          "key": "B",
+          "text": "社会存在与社会意识的关系问题"
+        },
+        {
+          "key": "C",
+          "text": "物质与意识的关系问题"
+        },
+        {
+          "key": "D",
+          "text": "生产力与生产关系的关系问题"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-177",
+      "origSeq": 177,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "22",
+      "stem": "在对待社会历史发展及其规律问题上，历来存在着两种根本对立的观点。这两种对立的观点是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "唯物主义与唯心主义"
+        },
+        {
+          "key": "B",
+          "text": "原始唯心主义与形而上学唯物主义"
+        },
+        {
+          "key": "C",
+          "text": "唯物史观与唯心史观"
+        },
+        {
+          "key": "D",
+          "text": "唯我论与不可知论"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-178",
+      "origSeq": 178,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "23",
+      "stem": "社会存在和社会意识的关系问题是划分（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "唯物主义和唯心主义的标准"
+        },
+        {
+          "key": "B",
+          "text": "历史唯物主义和历史唯心主义的标准"
+        },
+        {
+          "key": "C",
+          "text": "可知论和不可知论的标准"
+        },
+        {
+          "key": "D",
+          "text": "唯意志论和宿命论的标准"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-179",
+      "origSeq": 179,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "24",
+      "stem": "唯心史观的根本错误在于它片面夸大了（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "人的作用"
+        },
+        {
+          "key": "B",
+          "text": "地理环境的作用"
+        },
+        {
+          "key": "C",
+          "text": "物质生产的作用"
+        },
+        {
+          "key": "D",
+          "text": "英雄人物的意识和意志的作用"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-180",
+      "origSeq": 180,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "25",
+      "stem": "社会意识的本质特点是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "独立于社会存在之外的精神实体"
+        },
+        {
+          "key": "B",
+          "text": "依赖和反映社会存在"
+        },
+        {
+          "key": "C",
+          "text": "全人类的共同意识"
+        },
+        {
+          "key": "D",
+          "text": "社会阶级意识中带有共性的内容"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-181",
+      "origSeq": 181,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "26",
+      "stem": "社会意识对社会存在的反作用的性质取决于（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "观念上层建筑和政治上层建筑的关系"
+        },
+        {
+          "key": "B",
+          "text": "社会的性质和人类解放的程度"
+        },
+        {
+          "key": "C",
+          "text": "剥削阶级与被剥削阶级斗争的状况"
+        },
+        {
+          "key": "D",
+          "text": "它为之服务的经济基础的性质和它所武装的阶级社会势力的性质"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-182",
+      "origSeq": 182,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "27",
+      "stem": "社会意识相对独立性最突出的表现是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会意识对社会存在的能动的反作用"
+        },
+        {
+          "key": "B",
+          "text": "社会意识的发展同社会经济发展水平的不平衡性"
+        },
+        {
+          "key": "C",
+          "text": "社会意识是属于社会生活的精神方面"
+        },
+        {
+          "key": "D",
+          "text": "社会意识诸形式之间的相互作用"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-183",
+      "origSeq": 183,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "28",
+      "stem": "全部人类社会关系中，最基础的关系是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "血缘亲族关系"
+        },
+        {
+          "key": "B",
+          "text": "社会生产关系"
+        },
+        {
+          "key": "C",
+          "text": "政治思想关系"
+        },
+        {
+          "key": "D",
+          "text": "阶级压迫关系"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-184",
+      "origSeq": 184,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "29",
+      "stem": "物质资料的生产方式包括（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动者和劳动工具两个方面"
+        },
+        {
+          "key": "B",
+          "text": "劳动资料和劳动对象两个方面"
+        },
+        {
+          "key": "C",
+          "text": "生产力和生产关系两个方面"
+        },
+        {
+          "key": "D",
+          "text": "生产关系和生资料两个方面"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-185",
+      "origSeq": 185,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "30",
+      "stem": "理解整个人类发展史的钥匙是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "阶级斗争发展史"
+        },
+        {
+          "key": "B",
+          "text": "生产劳动发展史"
+        },
+        {
+          "key": "C",
+          "text": "宗教信仰变迁史"
+        },
+        {
+          "key": "D",
+          "text": "政治制度演变史"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-186",
+      "origSeq": 186,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "31",
+      "stem": "历史唯物主义的生产力范畴是标志人类（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "认识和改造主观世界与客观世界的能力的范畴"
+        },
+        {
+          "key": "B",
+          "text": "改造旧的社会制度、创立新的社会制度的能力的范畴"
+        },
+        {
+          "key": "C",
+          "text": "利用、改造自然，从自然获取物质资料能力的范畴"
+        },
+        {
+          "key": "D",
+          "text": "进行政治斗争、生产斗争和科学实验能力的范畴"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-187",
+      "origSeq": 187,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "32",
+      "stem": "人类社会发展的一般规律是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "生产方式内部的矛盾规律"
+        },
+        {
+          "key": "B",
+          "text": "生产力和生产关系、经济基础和上层建筑之间的矛盾运动规律"
+        },
+        {
+          "key": "C",
+          "text": "社会存在和社会意识的矛盾规律"
+        },
+        {
+          "key": "D",
+          "text": "物质生产和精神生产的矛盾规律"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-188",
+      "origSeq": 188,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "33",
+      "stem": "生产力是指人们（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "改造客观世界的能力"
+        },
+        {
+          "key": "B",
+          "text": "解决生产发展问题的能力"
+        },
+        {
+          "key": "C",
+          "text": "掌握和运用知识的能力"
+        },
+        {
+          "key": "D",
+          "text": "改造和影响自然的能力"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-189",
+      "origSeq": 189,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "34",
+      "stem": "衡量生产力发展水平的客观依据是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动者的素质"
+        },
+        {
+          "key": "B",
+          "text": "生产工具"
+        },
+        {
+          "key": "C",
+          "text": "生产管理的科学化程度"
+        },
+        {
+          "key": "D",
+          "text": "科学技术水平"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-190",
+      "origSeq": 190,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "35",
+      "stem": "人和物的要素之所以能够变成现实的生产力，是因为（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确调整分配关系以及由它决定的消费关系"
+        },
+        {
+          "key": "B",
+          "text": "把科学技术物化在机器工具等生产资料中所产生的必然结果"
+        },
+        {
+          "key": "C",
+          "text": "一定的生产资料所有制形式能够把诸要素结合起来"
+        },
+        {
+          "key": "D",
+          "text": "劳动对象范围不断扩大和生产工具的不断改进"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-191",
+      "origSeq": 191,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "36",
+      "stem": "下面关于生产力决定生产关系，理解不正确的是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "生产力状况决定生产关系的性质"
+        },
+        {
+          "key": "B",
+          "text": "生产关系是为适应生产力发展需要而产生的"
+        },
+        {
+          "key": "C",
+          "text": "生产力的发展决定生产关系的变革"
+        },
+        {
+          "key": "D",
+          "text": "生产关系必须完全适合生产力的发展才能存在"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-192",
+      "origSeq": 192,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "37",
+      "stem": "生产关系包括多项内容，其中起决定作用的是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动者的分工形式"
+        },
+        {
+          "key": "B",
+          "text": "生产资料所有制形式"
+        },
+        {
+          "key": "C",
+          "text": "产品的分配方式"
+        },
+        {
+          "key": "D",
+          "text": "商品的交换方式"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-193",
+      "origSeq": 193,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "38",
+      "stem": "社会历史发展的决定力量是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "地理环境"
+        },
+        {
+          "key": "B",
+          "text": "生产方式"
+        },
+        {
+          "key": "C",
+          "text": "人口因素"
+        },
+        {
+          "key": "D",
+          "text": "社会意识"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-194",
+      "origSeq": 194,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "39",
+      "stem": "恩格斯说：“经济落后的国家在哲学上仍然能演奏第一提琴”，这句话说明（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会意识不是由社会存在决定的"
+        },
+        {
+          "key": "B",
+          "text": "社会意识可以脱离社会存在单独存在"
+        },
+        {
+          "key": "C",
+          "text": "社会意识具有相对独立性"
+        },
+        {
+          "key": "D",
+          "text": "社会存在决定社会意识"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-195",
+      "origSeq": 195,
+      "chapter": "第三章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "40",
+      "stem": "风俗、习惯、乡土观念，它们是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "低水平的社会意识"
+        },
+        {
+          "key": "B",
+          "text": "高水平的社会意识"
+        },
+        {
+          "key": "C",
+          "text": "对社会生活的正确反映"
+        },
+        {
+          "key": "D",
+          "text": "对社会生活的错误反映"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-211",
+      "origSeq": 211,
+      "chapter": "第三章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "1",
+      "stem": "生产力可以跨越发展。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-212",
+      "origSeq": 212,
+      "chapter": "第三章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "2",
+      "stem": "社会意识都属于思想上层建筑。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-213",
+      "origSeq": 213,
+      "chapter": "第三章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "3",
+      "stem": "经济基础是社会发展的最终决定力量。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-214",
+      "origSeq": 214,
+      "chapter": "第三章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "4",
+      "stem": "群众和英雄共同创造历史。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-215",
+      "origSeq": 215,
+      "chapter": "第三章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "5",
+      "stem": "上层建筑对经济基础的反作用，可能是积极的、进步的，也可能是消极的、衰退的。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-216",
+      "origSeq": 216,
+      "chapter": "第三章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "6",
+      "stem": "社会存在是指社会物质生活条件，是社会生活的物质方面，主要包括自然地理环境、人口因素和生产力水平。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-217",
+      "origSeq": 217,
+      "chapter": "第三章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "7",
+      "stem": "社会意识与社会存在的发展具有同步性和平衡性。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-218",
+      "origSeq": 218,
+      "chapter": "第三章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "8",
+      "stem": "经济基础是指由社会一定发展阶段所决定的生产力水平。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-219",
+      "origSeq": 219,
+      "chapter": "第三章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "9",
+      "stem": "普遍交往是世界历史的基本特征。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-220",
+      "origSeq": 220,
+      "chapter": "第三章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "10",
+      "stem": "阶级斗争是阶级社会发展的直接动力。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": "原文档缺题号，按顺序补",
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-221",
+      "origSeq": 221,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "1",
+      "stem": "《资本论》中有这样的表述：“对上衣来说，无论是裁缝自己穿还是他的顾客穿，都是一样的。”这主要是因为无论谁穿，( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "上衣都起着使用价值的作用"
+        },
+        {
+          "key": "B",
+          "text": "上衣都起着价值的作用"
+        },
+        {
+          "key": "C",
+          "text": "上衣都是抽象劳动的结果"
+        },
+        {
+          "key": "D",
+          "text": "上衣都是社会劳动的结果"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-222",
+      "origSeq": 222,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "2",
+      "stem": "作为商品的计算机软件，其价值的物质承担者是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "软件磁盘本身"
+        },
+        {
+          "key": "B",
+          "text": "软件的有用性"
+        },
+        {
+          "key": "C",
+          "text": "购买软件的货币"
+        },
+        {
+          "key": "D",
+          "text": "应用软件的计算机"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-223",
+      "origSeq": 223,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "3",
+      "stem": "在相同的劳动时间里，复杂劳动创造的价值大于简单劳动创造的价值。在以私有制为基础的商品经济条件下，复杂劳动转化为简单劳动是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "商品生产者自觉计算出来的"
+        },
+        {
+          "key": "B",
+          "text": "市场管理部门事先规定的"
+        },
+        {
+          "key": "C",
+          "text": "商品生产者协商出来的"
+        },
+        {
+          "key": "D",
+          "text": "商品交换过程中自发实现的"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-224",
+      "origSeq": 224,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "4",
+      "stem": "商品内在的使用价值和价值的矛盾，其完备的外在表现形式是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "商品与商品的对立"
+        },
+        {
+          "key": "B",
+          "text": "具体劳动与抽象劳动的对立"
+        },
+        {
+          "key": "C",
+          "text": "私人劳动与社会劳动的对立"
+        },
+        {
+          "key": "D",
+          "text": "商品与货币的对立"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-225",
+      "origSeq": 225,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "5",
+      "stem": "在下列经济行为中，属于货币执行流通手段职能的是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "顾客用10元钱可购买5斤苹果"
+        },
+        {
+          "key": "B",
+          "text": "顾客购买5斤苹果，一周后付款10元"
+        },
+        {
+          "key": "C",
+          "text": "顾客用10元钱购买了5斤苹果"
+        },
+        {
+          "key": "D",
+          "text": "顾客向水果店以每斤2元的价格预定5斤苹果"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-226",
+      "origSeq": 226,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "6",
+      "stem": "货币能够执行价值尺度的职能，因为货币( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "有特殊的使用价值"
+        },
+        {
+          "key": "B",
+          "text": "是商品交换的媒介"
+        },
+        {
+          "key": "C",
+          "text": "自身也有价值"
+        },
+        {
+          "key": "D",
+          "text": "可作为支付手段"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-227",
+      "origSeq": 227,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "7",
+      "stem": "在市场上，一台笔记本电脑的标价是5000元，那么此时执行价值尺度职能的货币是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "实在的货币"
+        },
+        {
+          "key": "B",
+          "text": "信用货币"
+        },
+        {
+          "key": "C",
+          "text": "观念上的货币"
+        },
+        {
+          "key": "D",
+          "text": "现金"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-228",
+      "origSeq": 228,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "8",
+      "stem": "某纺织厂因棉花价格上涨而增加了资本的垫支，影响该厂的( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本技术构成"
+        },
+        {
+          "key": "B",
+          "text": "资本价值构成"
+        },
+        {
+          "key": "C",
+          "text": "资本物质构成"
+        },
+        {
+          "key": "D",
+          "text": "资本有机构成"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-229",
+      "origSeq": 229,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "9",
+      "stem": "把生产资本区分为固定资本与流动资本，其依据是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "在生产过程中不同的价值转移方式"
+        },
+        {
+          "key": "B",
+          "text": "在生产过程中不同的物质存在形态"
+        },
+        {
+          "key": "C",
+          "text": "不同部分在剩余价值生产中的不同作用"
+        },
+        {
+          "key": "D",
+          "text": "不同部分的不同运动速度"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-230",
+      "origSeq": 230,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "10",
+      "stem": "在资本主义社会里，资本家雇佣工人进行劳动并支付相应的工资。资本主义工资的本质是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "工人所获得的资本家的预付部分"
+        },
+        {
+          "key": "B",
+          "text": "工人劳动力的价值或价格"
+        },
+        {
+          "key": "C",
+          "text": "工人所创造的剩余价值的一部分"
+        },
+        {
+          "key": "D",
+          "text": "工人全部劳动的报酬"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-231",
+      "origSeq": 231,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "11",
+      "stem": "商品的本质因素是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "使用价值"
+        },
+        {
+          "key": "B",
+          "text": "价值"
+        },
+        {
+          "key": "C",
+          "text": "交换价值"
+        },
+        {
+          "key": "D",
+          "text": "价格"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-232",
+      "origSeq": 232,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "12",
+      "stem": "私有制基础上商品经济的基本矛盾是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "使用价值和价值的矛盾"
+        },
+        {
+          "key": "B",
+          "text": "具体劳动和抽象劳动的矛盾"
+        },
+        {
+          "key": "C",
+          "text": "私人劳动和社会劳动的矛盾"
+        },
+        {
+          "key": "D",
+          "text": "脑力劳动和体力劳动的矛盾"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-233",
+      "origSeq": 233,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "13",
+      "stem": "货币转化为资本的前提是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "商品的不等价交换"
+        },
+        {
+          "key": "B",
+          "text": "小生产者有人身自由"
+        },
+        {
+          "key": "C",
+          "text": "资本的原始累积"
+        },
+        {
+          "key": "D",
+          "text": "劳动力成为商品"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-234",
+      "origSeq": 234,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "14",
+      "stem": "资本主义生产的实质是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会化大生产"
+        },
+        {
+          "key": "B",
+          "text": "国际化大生产"
+        },
+        {
+          "key": "C",
+          "text": "剩余价值生产"
+        },
+        {
+          "key": "D",
+          "text": "现代商品生产"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-235",
+      "origSeq": 235,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "15",
+      "stem": "资本家获得相对剩余价值是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "工作日绝对延长的结果"
+        },
+        {
+          "key": "B",
+          "text": "工人工资低于劳动力价值的结果"
+        },
+        {
+          "key": "C",
+          "text": "劳动力供过于求的结果"
+        },
+        {
+          "key": "D",
+          "text": "技术进步和生产率提高的结果"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-236",
+      "origSeq": 236,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "16",
+      "stem": "价值增殖过程是超过一定点而延长了的价值形成过程，这里的“一定点” 是指( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "必要劳动时间的终点"
+        },
+        {
+          "key": "B",
+          "text": "剩余劳动时间的起点"
+        },
+        {
+          "key": "C",
+          "text": "工人补偿劳动力价值所需要的时间"
+        },
+        {
+          "key": "D",
+          "text": "资本主义生产过程的起点"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-237",
+      "origSeq": 237,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "17",
+      "stem": "加快资本周转，可以增加年剩余价值量和提高年剩余价值率，根本原因是 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "预付的资本总量增加了"
+        },
+        {
+          "key": "B",
+          "text": "实际发挥作用的可变资本增加了"
+        },
+        {
+          "key": "C",
+          "text": "流通对生产的反作用"
+        },
+        {
+          "key": "D",
+          "text": "剩余价值率提高了"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-238",
+      "origSeq": 238,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "18",
+      "stem": "资本主义再生产的特点是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "简单再生产"
+        },
+        {
+          "key": "B",
+          "text": "扩大再生产"
+        },
+        {
+          "key": "C",
+          "text": "物质资料的再生产"
+        },
+        {
+          "key": "D",
+          "text": "生产关系的再生产"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-239",
+      "origSeq": 239,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "19",
+      "stem": "资本集中的方式是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本积聚和资本积累"
+        },
+        {
+          "key": "B",
+          "text": "竞争和剩余价值的资本化"
+        },
+        {
+          "key": "C",
+          "text": "竞争和信用"
+        },
+        {
+          "key": "D",
+          "text": "简单再生产和扩大再生产"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-240",
+      "origSeq": 240,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "20",
+      "stem": "资本主义经济危机的本质特征是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "生产不足"
+        },
+        {
+          "key": "B",
+          "text": "生产相对过剩"
+        },
+        {
+          "key": "C",
+          "text": "消费不足"
+        },
+        {
+          "key": "D",
+          "text": "失业增加"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-241",
+      "origSeq": 241,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "21",
+      "stem": "马克思所说的“商品的惊险的跳跃”是指（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "商品转换成货币"
+        },
+        {
+          "key": "B",
+          "text": "商品的交换"
+        },
+        {
+          "key": "C",
+          "text": "商品价值形式的发展"
+        },
+        {
+          "key": "D",
+          "text": "整个商品世界的分化"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-242",
+      "origSeq": 242,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "22",
+      "stem": "甲国购买乙国的先进技术用黄金支付，这里黄金执行的是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "流通手段职能"
+        },
+        {
+          "key": "B",
+          "text": "价格标准职能"
+        },
+        {
+          "key": "C",
+          "text": "世界货币职能"
+        },
+        {
+          "key": "D",
+          "text": "价值尺度职能"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-243",
+      "origSeq": 243,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "23",
+      "stem": "在货币和资本的关系上，正确的论断是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "货币本身就是资本"
+        },
+        {
+          "key": "B",
+          "text": "任何数量的货币都能成为资本"
+        },
+        {
+          "key": "C",
+          "text": "凡是用来购买生产资料的货币都是资本"
+        },
+        {
+          "key": "D",
+          "text": "只有增值自身价值的货币才是资本"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-244",
+      "origSeq": 244,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "24",
+      "stem": "资本主义生产方式的绝对规律是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "生产剩余价值"
+        },
+        {
+          "key": "B",
+          "text": "扩大再生产"
+        },
+        {
+          "key": "C",
+          "text": "增加社会财富"
+        },
+        {
+          "key": "D",
+          "text": "补偿资本家预付的劳动力价值"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-245",
+      "origSeq": 245,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "25",
+      "stem": "资本主义生产过程是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动过程和价值增值过程的统一"
+        },
+        {
+          "key": "B",
+          "text": "价值形成过程"
+        },
+        {
+          "key": "C",
+          "text": "劳动过程和价值形成过程的统一"
+        },
+        {
+          "key": "D",
+          "text": "劳动力价值的补偿过程"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-246",
+      "origSeq": 246,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "26",
+      "stem": "能正确反映资本家剥削工人程度的是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "剩余价值率"
+        },
+        {
+          "key": "B",
+          "text": "年剩余价值率"
+        },
+        {
+          "key": "C",
+          "text": "利润率"
+        },
+        {
+          "key": "D",
+          "text": "年利润率"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-247",
+      "origSeq": 247,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "27",
+      "stem": "社会再生产的核心问题是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会总产品的价值补偿问题"
+        },
+        {
+          "key": "B",
+          "text": "社会总产品的实物补偿问题"
+        },
+        {
+          "key": "C",
+          "text": "社会总产品的实现问题"
+        },
+        {
+          "key": "D",
+          "text": "社会总产品的流通问题"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-248",
+      "origSeq": 248,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "28",
+      "stem": "资本原始积累过程的实质是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本家依靠自身勤劳积累，兴办资本主义企业"
+        },
+        {
+          "key": "B",
+          "text": "农民自愿出卖劳动力，为资本家生产剩余价值"
+        },
+        {
+          "key": "C",
+          "text": "资本家利用经济手段诱使农民脱离土地，成为雇佣劳动力为资本家创造财富"
+        },
+        {
+          "key": "D",
+          "text": "资本家利用暴力手段使生产者和生产资料相分离，货币资本迅速集中在资本家手中"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-249",
+      "origSeq": 249,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "29",
+      "stem": "马克思指出：“我们从小麦的滋味中根本无法判断它是封建农民生产的，还是资本主义制度下农业工人生产的。”这说明（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "使用价值是历史范畴"
+        },
+        {
+          "key": "B",
+          "text": "物品的使用价值都是劳动者生产出来的"
+        },
+        {
+          "key": "C",
+          "text": "同一物品的使用价值随着生产关系的变化而变化"
+        },
+        {
+          "key": "D",
+          "text": "同一物品的使用价值并不反映生产关系的性质"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-250",
+      "origSeq": 250,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "30",
+      "stem": "马克思指出 :“如果物没有用,那么其中包含的劳动也就没有用,不能算作劳动,因此不形成价值。”这段话说明（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "价值的存在以物的有用性为前提"
+        },
+        {
+          "key": "B",
+          "text": "价值的存在与物的有用性互为前提"
+        },
+        {
+          "key": "C",
+          "text": "只要物是有用的,它就有价值"
+        },
+        {
+          "key": "D",
+          "text": "物越是有用就越有价值"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-251",
+      "origSeq": 251,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "31",
+      "stem": "马克思把商品转化货币称为“惊险的跳跃”。这个跳跃如果不成功，摔坏的不是商品，而是商品的所有者。这是因为只有商品变为货币（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "货币才能转化为资本"
+        },
+        {
+          "key": "B",
+          "text": "价值才能转化为使用价值"
+        },
+        {
+          "key": "C",
+          "text": "抽象劳动才能转化为具体劳动"
+        },
+        {
+          "key": "D",
+          "text": "私人劳动才能转化为社会劳动"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-252",
+      "origSeq": 252,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "32",
+      "stem": "在资本主义价值增殖过程中（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "具体劳动创造出新价值，抽象劳动转移生产资料价值"
+        },
+        {
+          "key": "B",
+          "text": "抽象劳动创造出新的使用价值，具体劳动创造出新价值"
+        },
+        {
+          "key": "C",
+          "text": "具体劳动转移生产资料价值，抽象劳动创造出相当于劳动力价值的新价值"
+        },
+        {
+          "key": "D",
+          "text": "具体劳动转移生产资料价值，抽象劳动创造出大于劳动力价值的新价值"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-253",
+      "origSeq": 253,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "33",
+      "stem": "决定商品价值量的是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "个别劳动时间"
+        },
+        {
+          "key": "B",
+          "text": "社会必要劳动时间"
+        },
+        {
+          "key": "C",
+          "text": "具体劳动"
+        },
+        {
+          "key": "D",
+          "text": "抽象劳动"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-254",
+      "origSeq": 254,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "34",
+      "stem": "剩余价值率反映的是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "不变资本价值的增殖程度"
+        },
+        {
+          "key": "B",
+          "text": "资本家的赚钱程度"
+        },
+        {
+          "key": "C",
+          "text": "固定资本价值的增殖程度"
+        },
+        {
+          "key": "D",
+          "text": "资本家对工人的剥削程度"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-255",
+      "origSeq": 255,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "35",
+      "stem": "在资本主义制度下，工人的工资是（）的价值或价格。",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动"
+        },
+        {
+          "key": "B",
+          "text": "劳动力"
+        },
+        {
+          "key": "C",
+          "text": "商品"
+        },
+        {
+          "key": "D",
+          "text": "产品"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-256",
+      "origSeq": 256,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "36",
+      "stem": "商品的二因素是指（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "价值和使用价值"
+        },
+        {
+          "key": "B",
+          "text": "价值和交换价值"
+        },
+        {
+          "key": "C",
+          "text": "使用价值和交换价值"
+        },
+        {
+          "key": "D",
+          "text": "交换价值和价格"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-257",
+      "origSeq": 257,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "37",
+      "stem": "下述关于商品使用价值的表述中不正确的是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "使用价值是价值的物质承担者"
+        },
+        {
+          "key": "B",
+          "text": "使用价值即劳动产品的有用性"
+        },
+        {
+          "key": "C",
+          "text": "使用价值构成社会财富的物质内容"
+        },
+        {
+          "key": "D",
+          "text": "使用价值反映人与人之间的经济关系"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-258",
+      "origSeq": 258,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "38",
+      "stem": "关于商品的价值错误的说法是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "价值是凝结在商品中的无差别的一般人类劳动"
+        },
+        {
+          "key": "B",
+          "text": "价值是劳动创造的"
+        },
+        {
+          "key": "C",
+          "text": "价值反映的是人与自然的关系"
+        },
+        {
+          "key": "D",
+          "text": "价值是商品所特有的社会属性"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-259",
+      "origSeq": 259,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "39",
+      "stem": "商品的交换价值是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "商品使用价值的表现形式"
+        },
+        {
+          "key": "B",
+          "text": "商品价值的表现形式"
+        },
+        {
+          "key": "C",
+          "text": "商品价值的具体内容"
+        },
+        {
+          "key": "D",
+          "text": "商品使用价值的具体内容"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-260",
+      "origSeq": 260,
+      "chapter": "第四章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "40",
+      "stem": "劳动二重性是指（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "个别劳动和一般劳动"
+        },
+        {
+          "key": "B",
+          "text": "具体劳动和抽象劳动"
+        },
+        {
+          "key": "C",
+          "text": "私人劳动和社会劳动"
+        },
+        {
+          "key": "D",
+          "text": "简单劳动和复杂劳动"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-276",
+      "origSeq": 276,
+      "chapter": "第四章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "1",
+      "stem": "商品的价值有两个源泉，即生产资料和劳动力的价值。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-277",
+      "origSeq": 277,
+      "chapter": "第四章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "2",
+      "stem": "剩余价值的产生，既不在流通领域，又离不开流通领域。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-278",
+      "origSeq": 278,
+      "chapter": "第四章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "3",
+      "stem": "劳动是一切财富和文化的源泉。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-279",
+      "origSeq": 279,
+      "chapter": "第四章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "4",
+      "stem": "劳动力的使用价值是其价值的源泉，并且是大于它自身价值的源泉。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-280",
+      "origSeq": 280,
+      "chapter": "第四章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "5",
+      "stem": "在资本主义社会中，资本家按照等价交换原则购买工人的劳动力。因此资本家和工人之间是一种自由、平等的交换关系。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-281",
+      "origSeq": 281,
+      "chapter": "第四章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "6",
+      "stem": "资本主义上层建筑包括资本主义的政治上层建筑和观念上层建筑，前者集中体现为资本主义政治制度，后者主要体现为资本主义意识形态。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": "原文档缺题号，按顺序补",
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-282",
+      "origSeq": 282,
+      "chapter": "第四章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "7",
+      "stem": "资本主义经济危机具有周期性，这是由资本主义基本矛盾运动的阶段性决定的。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": "原文档缺题号，按顺序补",
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-283",
+      "origSeq": 283,
+      "chapter": "第四章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "8",
+      "stem": "利润转化为平均利润，价值也就转化为生产价格。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": "原文档缺题号，按顺序补",
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-284",
+      "origSeq": 284,
+      "chapter": "第四章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "9",
+      "stem": "只要资本和雇佣劳动的基本经济关系不变，资本主义工资的本质就不会发生根本变化。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": "原文档缺题号，按顺序补",
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-285",
+      "origSeq": 285,
+      "chapter": "第四章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "10",
+      "stem": "在资本主义制度下，工人的工作日包括必要劳动时间和剩余劳动时间两个部分。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": "原文档缺题号，按顺序补",
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-286",
+      "origSeq": 286,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "1",
+      "stem": "一般垄断资本主义阶段大体形成于( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "19 世纪末20世纪初"
+        },
+        {
+          "key": "B",
+          "text": "第二次世界大战以后"
+        },
+        {
+          "key": "C",
+          "text": "18 世纪工业革命以后"
+        },
+        {
+          "key": "D",
+          "text": "16 世纪资产阶级革命以后"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-287",
+      "origSeq": 287,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "2",
+      "stem": "当代资本主义国际垄断组织的主要形式是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "国际卡特尔"
+        },
+        {
+          "key": "B",
+          "text": "混合联合国际"
+        },
+        {
+          "key": "C",
+          "text": "跨国公司"
+        },
+        {
+          "key": "D",
+          "text": "国际康采恩"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-288",
+      "origSeq": 288,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "3",
+      "stem": "垄断价格的出现( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "否定了价值规律"
+        },
+        {
+          "key": "B",
+          "text": "是价值规律在垄断资本主义阶段作用的具体体现"
+        },
+        {
+          "key": "C",
+          "text": "违背了价值规律"
+        },
+        {
+          "key": "D",
+          "text": "使价值规律的作用范围受到严重限制"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-289",
+      "origSeq": 289,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "4",
+      "stem": "垄断资本主义阶段，大量资本输出的原因是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "发展中国家急需大量建设资金"
+        },
+        {
+          "key": "B",
+          "text": "对垄断资本追求高额垄断利润的需求来说资本过剩了"
+        },
+        {
+          "key": "C",
+          "text": "垄断资本主义国内不需要继续投资发展了"
+        },
+        {
+          "key": "D",
+          "text": "垄断资本的利润率太低"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-290",
+      "origSeq": 290,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "5",
+      "stem": "马克思指出，资本主义生产在“发展社会劳动的生产力”的同时，也“不自觉地创造着一种更高级的生产形式的物质条件”。这表明( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本主义生产方式能够无限制地解放和发展社会生产力"
+        },
+        {
+          "key": "B",
+          "text": "资本越发展越有利于巩固资本主义"
+        },
+        {
+          "key": "C",
+          "text": "资本越扩张越不利于创造更多的物质财富"
+        },
+        {
+          "key": "D",
+          "text": "资本主义生产是一种历史的、过渡性的生产形式"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-291",
+      "origSeq": 291,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "6",
+      "stem": "一般而言，经济全球化的主要内容不包括( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "生产全球化"
+        },
+        {
+          "key": "B",
+          "text": "贸易全球化"
+        },
+        {
+          "key": "C",
+          "text": "资本全球化"
+        },
+        {
+          "key": "D",
+          "text": "劳动力流动全球化"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-292",
+      "origSeq": 292,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "7",
+      "stem": "社会主义必然取代资本主义的客观要求是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "生产关系一定要适合生产力状况的经济规律"
+        },
+        {
+          "key": "B",
+          "text": "生产力自身运动的规律决定的"
+        },
+        {
+          "key": "C",
+          "text": "剩余价值规律决定的"
+        },
+        {
+          "key": "D",
+          "text": "价值规律决定的"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-293",
+      "origSeq": 293,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "8",
+      "stem": "从历史发展的角度看，资本主义生产资料所有制是不断演进和变化的。当今资本主义社会居主导地位的资本所有制形式是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "私人资本所有制"
+        },
+        {
+          "key": "B",
+          "text": "私人股份资本所有制"
+        },
+        {
+          "key": "C",
+          "text": "法人资本所有制"
+        },
+        {
+          "key": "D",
+          "text": "垄断资本私人所有制"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-294",
+      "origSeq": 294,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "9",
+      "stem": "以下不属于当代资本主义国家产业结构方面新变化的是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "产业工人的大幅增加"
+        },
+        {
+          "key": "B",
+          "text": "信息产业的兴起"
+        },
+        {
+          "key": "C",
+          "text": "高科技产业的大发展"
+        },
+        {
+          "key": "D",
+          "text": "第三产业迅速崛起"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-295",
+      "origSeq": 295,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "10",
+      "stem": "马克思说，资本主义“不自觉地为一个更高级的生产形式创造物质条件”,它的“历史任务和存在理由”是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "发明创造新科技成果"
+        },
+        {
+          "key": "B",
+          "text": "发展社会劳动生产力"
+        },
+        {
+          "key": "C",
+          "text": "生产先进的机器设备"
+        },
+        {
+          "key": "D",
+          "text": "建立完善的市场经济"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-296",
+      "origSeq": 296,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "11",
+      "stem": "国家垄断资本主义的产生和发展，从根本上说是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "国内市场竞争的结果"
+        },
+        {
+          "key": "B",
+          "text": "国际竞争激烈化的结果"
+        },
+        {
+          "key": "C",
+          "text": "垄断统治加强的结果"
+        },
+        {
+          "key": "D",
+          "text": "社会化和资本主义私人占有制之间矛盾发展的结果"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-297",
+      "origSeq": 297,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "12",
+      "stem": "第二次世界大战后，发达资本主义国家的发展进入国家垄断资本主义的新阶段，这意味着( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "发达资本主义国家的政府担当调控国家宏观经济的重要职能"
+        },
+        {
+          "key": "B",
+          "text": "国家垄断资本掌控经济生活"
+        },
+        {
+          "key": "C",
+          "text": "所有重要的经济部门实行国有化"
+        },
+        {
+          "key": "D",
+          "text": "国家垄断重于私人垄断"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-298",
+      "origSeq": 298,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "13",
+      "stem": "某资本家投资100万元创办企业从事生产，60万元用于固定资本，以购买机器设备等，40万元用于流动资本，以购买原材料和劳动力等(其中购买劳动力支付了10万元)。一轮生产结束后，该企业的总资本达到了120万元。那么该企业的剩余价值率为( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "20%"
+        },
+        {
+          "key": "B",
+          "text": "50%"
+        },
+        {
+          "key": "C",
+          "text": "200%"
+        },
+        {
+          "key": "D",
+          "text": "100%"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-299",
+      "origSeq": 299,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "14",
+      "stem": "金融资本是由( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "产业资本和商业资本融合或混合生长而成的"
+        },
+        {
+          "key": "B",
+          "text": "银行资本和工业资本融合或混合生长而成的"
+        },
+        {
+          "key": "C",
+          "text": "工业垄断资本和银行垄断资本融合在一起而形成的"
+        },
+        {
+          "key": "D",
+          "text": "垄断银行资本和银行资本融合或混合生长而成的"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-300",
+      "origSeq": 300,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "15",
+      "stem": "( )在客观上为先进的科学技术的产生和利用提供了基础和空间。",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本主义"
+        },
+        {
+          "key": "B",
+          "text": "手工劳动"
+        },
+        {
+          "key": "C",
+          "text": "社会分工"
+        },
+        {
+          "key": "D",
+          "text": "社会化大生产"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-301",
+      "origSeq": 301,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "16",
+      "stem": "在垄断资本主义的各个基本经济特征中最根本的特征是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "国家垄断同盟的形成"
+        },
+        {
+          "key": "B",
+          "text": "资本输出具有重要的意义"
+        },
+        {
+          "key": "C",
+          "text": "垄断在经济生活中占统治地位"
+        },
+        {
+          "key": "D",
+          "text": "瓜分世界领土，形成殖民体系"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-302",
+      "origSeq": 302,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "17",
+      "stem": "资本主义由自由竞争阶段进入垄断阶段，最根本的标志在于( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "垄断代替自由竞争在经济生活中占统治地位"
+        },
+        {
+          "key": "B",
+          "text": "资本输出代替商品输出在经济生活中占统治地位"
+        },
+        {
+          "key": "C",
+          "text": "银行资本代替工业资本在经济生活中占统治地位"
+        },
+        {
+          "key": "D",
+          "text": "国家垄断代替私人垄断在经济生活中占统治地位"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-303",
+      "origSeq": 303,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "18",
+      "stem": "与第二次世界大战前的资本主义相比，当代资本主义在许多方面已经并正在发生着深刻的变化。正确分析这些变化发生的原因，有利于我们科学而全面地认识当代资本主义社会。导致当代资本主义变化发生的根本推动力量是 ( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "改良主义政党对资本主义制度的改革"
+        },
+        {
+          "key": "B",
+          "text": "工人阶级争取自身权利的斗争"
+        },
+        {
+          "key": "C",
+          "text": "社会主义制度的优越性对资本主义的影响"
+        },
+        {
+          "key": "D",
+          "text": "科学技术革命和生产力的发展"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-304",
+      "origSeq": 304,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "19",
+      "stem": "国家垄断资本主义的发展( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "改变了经济的资本主义性质"
+        },
+        {
+          "key": "B",
+          "text": "符合垄断资本家的整体利益"
+        },
+        {
+          "key": "C",
+          "text": "代表了个别资本家的利益"
+        },
+        {
+          "key": "D",
+          "text": "消灭了私人垄断资本主义的基础"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-305",
+      "origSeq": 305,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "20",
+      "stem": "国家垄断资本主义发展的基础是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "国有垄断资本"
+        },
+        {
+          "key": "B",
+          "text": "资产阶级国家"
+        },
+        {
+          "key": "C",
+          "text": "私人垄断资本"
+        },
+        {
+          "key": "D",
+          "text": "资本输出"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-306",
+      "origSeq": 306,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "21",
+      "stem": "自由竞争资本主义向垄断资本主义过渡的根源在于（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本积累的一般规律"
+        },
+        {
+          "key": "B",
+          "text": "资本有机构成不断提高"
+        },
+        {
+          "key": "C",
+          "text": "资本主义的基本矛盾"
+        },
+        {
+          "key": "D",
+          "text": "竞争的结果"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-307",
+      "origSeq": 307,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "22",
+      "stem": "主要资本主义国家相继由自由竞争阶段发展到垄断阶段的时期是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "18 世纪末期"
+        },
+        {
+          "key": "B",
+          "text": "19 世纪中期"
+        },
+        {
+          "key": "C",
+          "text": "19 世纪末 20 世纪初"
+        },
+        {
+          "key": "D",
+          "text": "第二次世界大战后"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-308",
+      "origSeq": 308,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "23",
+      "stem": "垄断利润是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本家获得的超额利润"
+        },
+        {
+          "key": "B",
+          "text": "垄断组织获得的平均利润"
+        },
+        {
+          "key": "C",
+          "text": "垄断组织获得的一般利润"
+        },
+        {
+          "key": "D",
+          "text": "垄断组织获得的超过平均利润的高额利润"
+        }
+      ],
+      "answer": "D",
+      "note": "与第五章多项选择第15题重复（不同题型/章节）",
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-309",
+      "origSeq": 309,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "24",
+      "stem": "垄断价格形成后，价值规律改变了（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "内容变化"
+        },
+        {
+          "key": "B",
+          "text": "作用性质"
+        },
+        {
+          "key": "C",
+          "text": "作用形式"
+        },
+        {
+          "key": "D",
+          "text": "作用力度"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-310",
+      "origSeq": 310,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "25",
+      "stem": "国家垄断资本主义是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "国家政权与私人垄断资本相结合的垄断资本主义"
+        },
+        {
+          "key": "B",
+          "text": "国家政权与私人垄断资本相分离的垄断资本主义"
+        },
+        {
+          "key": "C",
+          "text": "消除了生产无政府状态的垄断资本主义"
+        },
+        {
+          "key": "D",
+          "text": "解决了资本主义基本矛盾的垄断资本主义"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-311",
+      "origSeq": 311,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "26",
+      "stem": "国家垄断资本主义是垄断资本主义的新发展，它对资本主义经济的发展产生了积极的作用。可以说，它的出现（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "在一定程度上促进了社会生产力的发展"
+        },
+        {
+          "key": "B",
+          "text": "消除了资本主义的基本矛盾"
+        },
+        {
+          "key": "C",
+          "text": "从根本上解决了社会问题"
+        },
+        {
+          "key": "D",
+          "text": "使经济危机的出现频率降低"
+        }
+      ],
+      "answer": "A",
+      "note": "原文档未给答案",
+      "aiRef": "原文档未给答案（参考选 A）。教材指出，国家垄断资本主义突破了私人垄断资本的局限性，在一定程度上促进了社会生产力的发展；但它没有改变资本主义本质，无法消除资本主义基本矛盾，也不能从根本上解决社会问题。",
+      "missingAnswer": true
+    },
+    {
+      "id": "marx-312",
+      "origSeq": 312,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "27",
+      "stem": "中国自2001年加入世界贸易组织以来，积极践行自由贸易理念，大幅开放市场，深度参与全球分工，展现了大国担当。加入世界贸易组织是我国深度参与经济全球化的里程碑。在经济全球化进程中，社会分工得以在更大的范围内进行，其前提是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "生产规模的扩大，企业内部积累赶不上再生产资金的需求"
+        },
+        {
+          "key": "B",
+          "text": "银行垄断资本与工业垄断资本的融合"
+        },
+        {
+          "key": "C",
+          "text": "国家政权与私人垄断资本的融合"
+        },
+        {
+          "key": "D",
+          "text": "生产集中与资本集中"
+        }
+      ],
+      "answer": "D",
+      "note": "原文档未给答案",
+      "aiRef": "原文档未给答案（暂参考选 D，强烈建议考前向老师核对原题）。本题原表四个选项与教材中“垄断形成/资本社会化扩张前提（生产集中与资本集中）”的表述更接近，而常规“经济全球化分工前提”选项常涉及科技进步与跨国公司，建议以老师核对口径为准。",
+      "missingAnswer": true
+    },
+    {
+      "id": "marx-313",
+      "origSeq": 313,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "28",
+      "stem": "垄断利润的实现主要是通过（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "平均利润"
+        },
+        {
+          "key": "B",
+          "text": "剩余价值"
+        },
+        {
+          "key": "C",
+          "text": "垄断价格"
+        },
+        {
+          "key": "D",
+          "text": "成本价格"
+        }
+      ],
+      "answer": "C",
+      "note": "原文档未给答案",
+      "aiRef": "原文档未给答案（参考选 C）。教材原文明确指出：垄断利润主要是通过垄断组织制定的垄断价格来实现的。",
+      "missingAnswer": true
+    },
+    {
+      "id": "marx-314",
+      "origSeq": 314,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "29",
+      "stem": "资本输出的实质是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "发达国家帮助发展中国家发展经济的手段"
+        },
+        {
+          "key": "B",
+          "text": "发达国家带动其商品输出的手段"
+        },
+        {
+          "key": "C",
+          "text": "发达国与发展中国家的一种互助互利关系"
+        },
+        {
+          "key": "D",
+          "text": "金融资本掠夺、剥削和奴役其它国家和人民的重要手段"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-315",
+      "origSeq": 315,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "30",
+      "stem": "面对不同国家在生产方式、发展水平、文化背景等方面的差异，要引领经济全球化发展的理念是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "文明交流"
+        },
+        {
+          "key": "B",
+          "text": "文明互鉴"
+        },
+        {
+          "key": "C",
+          "text": "文明共存"
+        },
+        {
+          "key": "D",
+          "text": "构建人类命运共同体"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-316",
+      "origSeq": 316,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "31",
+      "stem": "当代资本主义发生新变化的根本推动力量是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "科学技术革命和生产力的发展"
+        },
+        {
+          "key": "B",
+          "text": "工人阶级争取自身权利和利益的斗争"
+        },
+        {
+          "key": "C",
+          "text": "社会主义制度初步显示的优越性的影响"
+        },
+        {
+          "key": "D",
+          "text": "改良主义政党的改革"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-317",
+      "origSeq": 317,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "32",
+      "stem": "资本主义基本矛盾“包含着现代的一切冲突的萌芽”，资本主义生产方式越是占统治地位，越是发展，“社会的生产和资本主义占有的不相容性，也熙然越加鲜明地表现出来”。这表明（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本主义能够自己发展到社会主义"
+        },
+        {
+          "key": "B",
+          "text": "资本主义的发展氛围自由竞争和垄断两个阶段"
+        },
+        {
+          "key": "C",
+          "text": "国家垄断资本主义是资本主义的最高形式"
+        },
+        {
+          "key": "D",
+          "text": "资本主义的内在矛盾决定了资本主义必然被社会主义所代替"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-318",
+      "origSeq": 318,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "33",
+      "stem": "各种垄断组织虽然形式不同，但本质都是为了（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "避免两败俱伤"
+        },
+        {
+          "key": "B",
+          "text": "联合起来共同发展"
+        },
+        {
+          "key": "C",
+          "text": "相互之间竞争"
+        },
+        {
+          "key": "D",
+          "text": "获取高额垄断利润"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-319",
+      "origSeq": 319,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "34",
+      "stem": "垄断资本主义国家事实上的主宰者是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "银行资本家"
+        },
+        {
+          "key": "B",
+          "text": "工业资本家"
+        },
+        {
+          "key": "C",
+          "text": "金融寡头"
+        },
+        {
+          "key": "D",
+          "text": "商业资本家"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-320",
+      "origSeq": 320,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "35",
+      "stem": "国家垄断资本主义对资本主义基本矛盾（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "可以完全克服"
+        },
+        {
+          "key": "B",
+          "text": "不可能克服"
+        },
+        {
+          "key": "C",
+          "text": "有可能克服"
+        },
+        {
+          "key": "D",
+          "text": "可以克服其大部分"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-321",
+      "origSeq": 321,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "36",
+      "stem": "资产阶级国家参与社会再生产的目的是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "实现供求总量平衡，调整优化经济结构"
+        },
+        {
+          "key": "B",
+          "text": "合理配置资源，提高社会生产力"
+        },
+        {
+          "key": "C",
+          "text": "实现充分就业"
+        },
+        {
+          "key": "D",
+          "text": "保证垄断资产阶级获得高额垄断利润"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-322",
+      "origSeq": 322,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "37",
+      "stem": "金融寡头在经济上的统治主要是通过（）实现的",
+      "options": [
+        {
+          "key": "A",
+          "text": "参与制"
+        },
+        {
+          "key": "B",
+          "text": "个人联合"
+        },
+        {
+          "key": "C",
+          "text": "建立政策研究咨询机构对政府施加影响"
+        },
+        {
+          "key": "D",
+          "text": "掌握舆论工具控制新闻媒介"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-323",
+      "origSeq": 323,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "38",
+      "stem": "为了获得高额垄断利润，垄断组织在采购原材料时多采取（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "垄断高价"
+        },
+        {
+          "key": "B",
+          "text": "垄断低价"
+        },
+        {
+          "key": "C",
+          "text": "自由价格"
+        },
+        {
+          "key": "D",
+          "text": "市场价格"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-324",
+      "origSeq": 324,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "39",
+      "stem": "垄断资本条件下垄断企业竞争的目的是为了（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "获得平均利润"
+        },
+        {
+          "key": "B",
+          "text": "获得超额利润"
+        },
+        {
+          "key": "C",
+          "text": "获得高额垄断利润"
+        },
+        {
+          "key": "D",
+          "text": "消灭中小企业"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-325",
+      "origSeq": 325,
+      "chapter": "第五章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "40",
+      "stem": "当代西方发达国家经济社会制度的性质是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "私人垄断资本主义"
+        },
+        {
+          "key": "B",
+          "text": "自由竞争资本主义"
+        },
+        {
+          "key": "C",
+          "text": "国家垄断资本主义"
+        },
+        {
+          "key": "D",
+          "text": "后资本主义"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-341",
+      "origSeq": 341,
+      "chapter": "第五章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "1",
+      "stem": "经济全球化是不可逆转的客观历史进程。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": "原文档缺题号，按顺序补",
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-342",
+      "origSeq": 342,
+      "chapter": "第五章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "2",
+      "stem": "垄断价格是垄断资本家凭借垄断地位制定的，因而否定了价值规律。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-343",
+      "origSeq": 343,
+      "chapter": "第五章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "3",
+      "stem": "生产资料所有制的变化是当代资本主义新变化之一。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-344",
+      "origSeq": 344,
+      "chapter": "第五章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "4",
+      "stem": "资本主义垄断的出现消除了竞争。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-345",
+      "origSeq": 345,
+      "chapter": "第五章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "5",
+      "stem": "当代资本主义发生的变化说明资本主义生产关系的性质已经发生根本变化。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-346",
+      "origSeq": 346,
+      "chapter": "第五章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "6",
+      "stem": "资本主义的发展经历了两个阶段：自由竞争资本主义和垄断资本主义。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-347",
+      "origSeq": 347,
+      "chapter": "第五章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "7",
+      "stem": "金融资本是由工业垄断资本和银行垄断资本融合在一起而形成的一种垄断资本。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-348",
+      "origSeq": 348,
+      "chapter": "第五章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "8",
+      "stem": "国家垄断资本主义的产生，是垄断资本主义生产关系在自身范围内的部分质变，标志着资本主义发展进入了新的阶段。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-349",
+      "origSeq": 349,
+      "chapter": "第五章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "9",
+      "stem": "垄断资本向世界范围的扩展是通过跨国公司这一国际垄断组织形式实现的。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-350",
+      "origSeq": 350,
+      "chapter": "第五章",
+      "type": "judge",
+      "typeLabel": "判断题",
+      "numInType": "10",
+      "stem": "第二次世界大战后资本主义发生的变化是在资本主义制度基本框架内的变化，并不意味着资本主义生产关系的根本性质发生了变化。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-351",
+      "origSeq": 351,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "1",
+      "stem": "恩格斯指出：“德国的理论上的社会主义永远不会忘记，它是依靠圣西门、傅立叶和欧文这三位思想家而确立起来的。”这段话说明马克思和恩格斯关于社会主义基本原则的某些观点直接来源于（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "16-17世纪的早期空想社会主义"
+        },
+        {
+          "key": "B",
+          "text": "18世纪的空想平均共产主义"
+        },
+        {
+          "key": "C",
+          "text": "19世纪初期批判的空想社会主义"
+        },
+        {
+          "key": "D",
+          "text": "德国古典哲学"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-352",
+      "origSeq": 352,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "2",
+      "stem": "十月革命之前，列宁总结当时变化了的新情况，得出“社会主义可能首先在少数甚至在单独一个资本主义国家内获得胜利”的结论。列宁得出这个结论的理论依据是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本主义经济和政治发展不平衡规律"
+        },
+        {
+          "key": "B",
+          "text": "资本主义国家的不断衰落"
+        },
+        {
+          "key": "C",
+          "text": "科学社会主义理论的广泛传播"
+        },
+        {
+          "key": "D",
+          "text": "无产阶级力量的不断壮大"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-353",
+      "origSeq": 353,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "3",
+      "stem": "邓小平指出：“社会主义究竟是个什么样子，苏联搞了很多年，也并没有完全搞清楚，可能列宁的思路比较好，搞了个新经济政策，但是后来苏联的模式僵化了。”列宁的新经济政策关于社会主义的思路之所以“比较好”是因为( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "提出了比较系统的社会主义建设纲领"
+        },
+        {
+          "key": "B",
+          "text": "根据俄国的实际情况来探索社会主义建设的道路"
+        },
+        {
+          "key": "C",
+          "text": "为俄国找到一种比较成熟的社会主义发展模式"
+        },
+        {
+          "key": "D",
+          "text": "按照马克思、恩格斯关于未来的设想来建设社会主义"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-354",
+      "origSeq": 354,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "4",
+      "stem": "列宁说：“如果社会主义在经济上尚未成熟，任何起义也创造不出社会主义来。”这就是说（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会主义革命只能在经济发达的国家发生和取得胜利"
+        },
+        {
+          "key": "B",
+          "text": "社会主义革命需要一定的物质前提"
+        },
+        {
+          "key": "C",
+          "text": "只能靠经济力量去实现社会主义"
+        },
+        {
+          "key": "D",
+          "text": "社会主义革命能够在资本主义内部自发产生"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-355",
+      "origSeq": 355,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "5",
+      "stem": "无产阶级夺取政权的第一次伟大尝试是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "1848年革命"
+        },
+        {
+          "key": "B",
+          "text": "成立第二国际"
+        },
+        {
+          "key": "C",
+          "text": "巴黎公社革命"
+        },
+        {
+          "key": "D",
+          "text": "十月革命"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-356",
+      "origSeq": 356,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "6",
+      "stem": "人类历史上最广泛、最彻底、最深切的革命是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本主义革命"
+        },
+        {
+          "key": "B",
+          "text": "文艺复兴"
+        },
+        {
+          "key": "C",
+          "text": "无产阶级革命"
+        },
+        {
+          "key": "D",
+          "text": "启蒙运动"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-357",
+      "origSeq": 357,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "7",
+      "stem": "下列不属于战时共产主义在经济上的主要特征的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "取消商品货币关系，生产和流通由国家政权统一集中管理"
+        },
+        {
+          "key": "B",
+          "text": "生产资料和粮食等主要生活资料由国家统一调配"
+        },
+        {
+          "key": "C",
+          "text": "对各种资源和产品进行实物分配、计划配给"
+        },
+        {
+          "key": "D",
+          "text": "对各种资源和产品实行完全平均政策"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-358",
+      "origSeq": 358,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "8",
+      "stem": "马克思主义政党是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "在工人运动中自发产生的"
+        },
+        {
+          "key": "B",
+          "text": "全体无产阶级组成的政党"
+        },
+        {
+          "key": "C",
+          "text": "科学社会主义与工人运动相结合的产物"
+        },
+        {
+          "key": "D",
+          "text": "马克思主义者的群众组织"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-359",
+      "origSeq": 359,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "9",
+      "stem": "马克思主义政党的组织原则是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "民主集中制"
+        },
+        {
+          "key": "B",
+          "text": "群体监督制"
+        },
+        {
+          "key": "C",
+          "text": "集体领导制"
+        },
+        {
+          "key": "D",
+          "text": "个人负责制"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-360",
+      "origSeq": 360,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "10",
+      "stem": "（）是马克思主义政党的本质属性，是马克思主义政党的生命所系、力量所在。",
+      "options": [
+        {
+          "key": "A",
+          "text": "先进性"
+        },
+        {
+          "key": "B",
+          "text": "无产阶级专政"
+        },
+        {
+          "key": "C",
+          "text": "工农联盟"
+        },
+        {
+          "key": "D",
+          "text": "无产阶级先锋队"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-361",
+      "origSeq": 361,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "11",
+      "stem": "科学社会主义创立的理论基础是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "英国古典政治经济学"
+        },
+        {
+          "key": "B",
+          "text": "德国古典哲学"
+        },
+        {
+          "key": "C",
+          "text": "唯物史观和剩余价值学说"
+        },
+        {
+          "key": "D",
+          "text": "空想社会主义学说"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-362",
+      "origSeq": 362,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "12",
+      "stem": "社会主义由空想到科学的标志是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "《共产党宣言》的发表"
+        },
+        {
+          "key": "B",
+          "text": "“共产主义者同盟”的建立"
+        },
+        {
+          "key": "C",
+          "text": "空想社会主义理想的破灭"
+        },
+        {
+          "key": "D",
+          "text": "无产阶级革命的胜利"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-363",
+      "origSeq": 363,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "13",
+      "stem": "社会主义国家的改革，其性质应该是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会主义基本制度的变革"
+        },
+        {
+          "key": "B",
+          "text": "社会主义制度的自我完善和发展"
+        },
+        {
+          "key": "C",
+          "text": "社会主义原有体制的修补"
+        },
+        {
+          "key": "D",
+          "text": "社会主义经济运行方式的改变"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-364",
+      "origSeq": 364,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "14",
+      "stem": "社会主义建设过程是一个相当长的历史阶段，这是由（）决定的。",
+      "options": [
+        {
+          "key": "A",
+          "text": "国际环境的严峻挑战"
+        },
+        {
+          "key": "B",
+          "text": "历史文化传统的差异性"
+        },
+        {
+          "key": "C",
+          "text": "社会生产力发展水平的客观规律"
+        },
+        {
+          "key": "D",
+          "text": "社会主义发展道路的多样性"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-365",
+      "origSeq": 365,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "15",
+      "stem": "美苏冷战全面展开的标志是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "马歇尔计划"
+        },
+        {
+          "key": "B",
+          "text": "杜鲁门主义"
+        },
+        {
+          "key": "C",
+          "text": "两大阵营的形成"
+        },
+        {
+          "key": "D",
+          "text": "丘吉尔的铁幕演说"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-366",
+      "origSeq": 366,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "16",
+      "stem": "列宁对社会主义革命学说的重大贡献是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "提出了新经济政策"
+        },
+        {
+          "key": "B",
+          "text": "提出了战时共产主义政策"
+        },
+        {
+          "key": "C",
+          "text": "提出了社会主义革命将首先在一国或数国取得胜利的理论"
+        },
+        {
+          "key": "D",
+          "text": "提出了利用国家资本主义过渡到社会主义的理论"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-367",
+      "origSeq": 367,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "17",
+      "stem": "科学社会主义的核心内容是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "无产阶级专政和社会主义民主"
+        },
+        {
+          "key": "B",
+          "text": "国家政权"
+        },
+        {
+          "key": "C",
+          "text": "生产资料公有制"
+        },
+        {
+          "key": "D",
+          "text": "唯物史观"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-368",
+      "origSeq": 368,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "18",
+      "stem": "社会主义优越性的根本表现是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "扩大改革开放，成为社会的主人"
+        },
+        {
+          "key": "B",
+          "text": "不断发展生产，增加社会财富"
+        },
+        {
+          "key": "C",
+          "text": "公有制为主体和共同富裕"
+        },
+        {
+          "key": "D",
+          "text": "实行按劳分配，改善人民生活"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-369",
+      "origSeq": 369,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "19",
+      "stem": "无产阶级革命取得胜利的根本保证是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "无产阶级政党的正确领导"
+        },
+        {
+          "key": "B",
+          "text": "建立革命的统一战线"
+        },
+        {
+          "key": "C",
+          "text": "人民群众革命积极性的极大提高"
+        },
+        {
+          "key": "D",
+          "text": "国家政权问题"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-370",
+      "origSeq": 370,
+      "chapter": "第六章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "20",
+      "stem": "空想社会主义的开山之作是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "《乌托邦》"
+        },
+        {
+          "key": "B",
+          "text": "《太阳城》"
+        },
+        {
+          "key": "C",
+          "text": "《自然法典》"
+        },
+        {
+          "key": "D",
+          "text": "《论法制或法律的原则》"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-386",
+      "origSeq": 386,
+      "chapter": "第六章",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "1",
+      "stem": "18世纪的空想平均共产主义是科学社会主义的直接思想来源。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": "科学社会主义的直接思想来源是19世纪初期以圣西门、傅立叶、欧文为代表的批判的空想社会主义，而不是18世纪的空想平均共产主义。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-387",
+      "origSeq": 387,
+      "chapter": "第六章",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "2",
+      "stem": "苏联模式在当时促进了社会主义制度的巩固和发展。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": "苏联模式在特定历史条件下集中力量推进工业化建设和国防建设，在较短时间内使苏联跃升为世界工业强国，在反法西斯战争胜利和社会主义制度初期巩固发展中发挥了重要作用（尽管后期弊端逐渐显现）。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-388",
+      "origSeq": 388,
+      "chapter": "第六章",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "3",
+      "stem": "十月革命实现了社会主义从一国到多国的伟大飞跃。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": "十月革命建立起世界上第一个社会主义国家，实现了社会主义从理想到现实、从理论到实践的伟大飞跃；而社会主义“从一国到多国”的飞跃是在第二次世界大战后一批欧亚社会主义国家建立时实现的。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-389",
+      "origSeq": 389,
+      "chapter": "第六章",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "4",
+      "stem": "社会主义代替资本主义是历史的必然，因此就不可能有反复。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": "社会主义代替资本主义是人类社会发展的历史总趋势，但任何新制度取代旧制度都要经历长期、复杂、曲折的过程。受国内外各种因素影响，社会主义发展过程中出现局部曲折和反复是难以避免的，并非一帆风顺。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-390",
+      "origSeq": 390,
+      "chapter": "第六章",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "5",
+      "stem": "20世纪80年代末期和90年代初期，东欧剧变、苏联解体并不表明社会主义的失败。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": "东欧剧变、苏联解体只是高度集中的苏联模式受挫和特定历史条件下的严重曲折，而不是科学社会主义本身的失败。中国特色社会主义的蓬勃发展充分证明了社会主义依然具有强大生机与活力。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-391",
+      "origSeq": 391,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "1",
+      "stem": "人类历史发展的必然趋势，马克思主义最崇高的社会理想是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "实现共产主义"
+        },
+        {
+          "key": "B",
+          "text": "共同富裕"
+        },
+        {
+          "key": "C",
+          "text": "和谐"
+        },
+        {
+          "key": "D",
+          "text": "物质极大丰富"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-392",
+      "origSeq": 392,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "2",
+      "stem": "共产主义社会的物质基础是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "比资本主义社会高的社会生产力"
+        },
+        {
+          "key": "B",
+          "text": "与发达资本主义国家相同的社会生产力"
+        },
+        {
+          "key": "C",
+          "text": "远远高于以往一切社会的高度发达的社会生产力"
+        },
+        {
+          "key": "D",
+          "text": "高新技术发达的生产力"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-393",
+      "origSeq": 393,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "3",
+      "stem": "在展望未来社会的问题上，马克思主义与空想社会主义的根本区别是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "展望的内容是否正确"
+        },
+        {
+          "key": "B",
+          "text": "展望的目的和动机是否正确"
+        },
+        {
+          "key": "C",
+          "text": "有没有预见性"
+        },
+        {
+          "key": "D",
+          "text": "立场、观点和方法是否科学"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-394",
+      "origSeq": 394,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "4",
+      "stem": "共产主义理想之所以是能够实现的社会理想，是因为它是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "具有客观可能性的"
+        },
+        {
+          "key": "B",
+          "text": "人类向往的美好境界"
+        },
+        {
+          "key": "C",
+          "text": "具有客观必然性的"
+        },
+        {
+          "key": "D",
+          "text": "人类不断追求的目标"
+        }
+      ],
+      "answer": "C",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-395",
+      "origSeq": 395,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "5",
+      "stem": "在论述资本主义灭亡和共产主义胜利必然性以及这种必然性实现的时间和条件时，马克思先后提出了“两个必然”和“两个决不会”的思想，这两个思想之间的关系是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "相互矛盾的"
+        },
+        {
+          "key": "B",
+          "text": "后者否定前者"
+        },
+        {
+          "key": "C",
+          "text": "各自独立的"
+        },
+        {
+          "key": "D",
+          "text": "有内在联系，前者讲客观必然性，后者讲必然性实现的时间和条件"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-396",
+      "origSeq": 396,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "6",
+      "stem": "中华民族走向共产主义的必由之路是建设（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "发达的社会主义"
+        },
+        {
+          "key": "B",
+          "text": "真正的社会主义"
+        },
+        {
+          "key": "C",
+          "text": "民主的社会主义"
+        },
+        {
+          "key": "D",
+          "text": "中国特色社会主义"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-397",
+      "origSeq": 397,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "7",
+      "stem": "采用“通过批判旧世界来发现新世界”方法的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "空想社会主义"
+        },
+        {
+          "key": "B",
+          "text": "马克思主义"
+        },
+        {
+          "key": "C",
+          "text": "唯物主义"
+        },
+        {
+          "key": "D",
+          "text": "唯心主义"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-398",
+      "origSeq": 398,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "8",
+      "stem": "在人的发展和社会发展的关系问题上，马克思主义认为（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "前者是个人理想，后者是社会的目标"
+        },
+        {
+          "key": "B",
+          "text": "前者体现了个人价值，后者体现了社会价值"
+        },
+        {
+          "key": "C",
+          "text": "前者和后者是彼此独立的历史发展过程"
+        },
+        {
+          "key": "D",
+          "text": "前者和后者互为前提和基础"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-399",
+      "origSeq": 399,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "9",
+      "stem": "我们是最低纲领与最高纲领的统一论者。党的最高纲领是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "实现共产主义"
+        },
+        {
+          "key": "B",
+          "text": "构建和谐社会"
+        },
+        {
+          "key": "C",
+          "text": "实现“天下为公”"
+        },
+        {
+          "key": "D",
+          "text": "实现大同世界"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-400",
+      "origSeq": 400,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "10",
+      "stem": "实现了人的“自由个性”的发展，是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本主义社会以前的人的生存状态"
+        },
+        {
+          "key": "B",
+          "text": "资本主义社会之中的人的生存状态"
+        },
+        {
+          "key": "C",
+          "text": "社会主义社会之中的人的生存"
+        },
+        {
+          "key": "D",
+          "text": "共产主义社会之中的人的生存状态"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-401",
+      "origSeq": 401,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "11",
+      "stem": "马克思根据人的发展状况，把人类历史划分为三大形态，它们是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "自然经济社会、商品经济社会、市场经济社会"
+        },
+        {
+          "key": "B",
+          "text": "原始公有制社会、私有制社会、共产主义公有制社会"
+        },
+        {
+          "key": "C",
+          "text": "农业社会、工业社会、信息社会"
+        },
+        {
+          "key": "D",
+          "text": "人的依赖性社会、物的依赖性社会、人的自由全面发展社会"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-402",
+      "origSeq": 402,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "12",
+      "stem": "1894年1月3日，意大利人卡内帕给恩格斯写信，请求他为即将在日内瓦出版的《新纪元》周刊的创刊号题词，而且要求尽量用简短的字句来表述未来的社会主义纪元的基本思想，以区别于伟大诗人但丁对旧纪元所作的“一些人统治，另一些人受苦难”的界定。恩格斯回答说，这就是：“代替那存在着阶级和阶级对立的资产阶级旧社会的，将是这样一个联合体，在那里，每个人的自由发展是一切人的自由发展的条件。”这段话表明，马克思主义追求的根本价值目标是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "实现人的自由而全面的发展"
+        },
+        {
+          "key": "B",
+          "text": "实现人类永恒不变的普适价值"
+        },
+        {
+          "key": "C",
+          "text": "建立一个四海之内皆兄弟的大同世界"
+        },
+        {
+          "key": "D",
+          "text": "建立一个自由、平等、博爱的理性王国"
+        }
+      ],
+      "answer": "A",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-403",
+      "origSeq": 403,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "13",
+      "stem": "共产主义社会制度具有巨大优越性的根本保证是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "人的精神境界的极大提高"
+        },
+        {
+          "key": "B",
+          "text": "创造出前所未有的高水平的劳动生产率"
+        },
+        {
+          "key": "C",
+          "text": "社会制度的和谐完善"
+        },
+        {
+          "key": "D",
+          "text": "科学技术的不断进步和创新"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-404",
+      "origSeq": 404,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "14",
+      "stem": "资本主义社会为自身被新的社会制度所取代准备的物质条件是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "充足的消费品"
+        },
+        {
+          "key": "B",
+          "text": "社会化大生产"
+        },
+        {
+          "key": "C",
+          "text": "丰富的生产资料"
+        },
+        {
+          "key": "D",
+          "text": "市场经济体制"
+        }
+      ],
+      "answer": "B",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-405",
+      "origSeq": 405,
+      "chapter": "第七章",
+      "type": "single",
+      "typeLabel": "单项选择题",
+      "numInType": "15",
+      "stem": "恩格斯指出，国家不是“被废除”的，而是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "统治阶级自动废除的"
+        },
+        {
+          "key": "B",
+          "text": "突然消失的"
+        },
+        {
+          "key": "C",
+          "text": "被统治阶级推翻的"
+        },
+        {
+          "key": "D",
+          "text": "自行消亡的"
+        }
+      ],
+      "answer": "D",
+      "note": null,
+      "aiRef": null,
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-416",
+      "origSeq": 416,
+      "chapter": "第七章",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "1",
+      "stem": "空想社会主义的意义是同历史的发展成反比的。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": "这是《共产党宣言》中的著名论断。随着无产阶级作为独立政治力量登上历史舞台、阶级斗争不断发展以及科学社会主义的创立，空想社会主义脱离实际斗争的局限性日益暴露，其历史进步意义同历史的发展成反比。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-417",
+      "origSeq": 417,
+      "chapter": "第七章",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "2",
+      "stem": "自由王国是在必然王国中自由时间积累的结果。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "√",
+      "note": null,
+      "aiRef": "马克思指出，自由王国是在必然王国的基础上建立起来的。随着社会生产力高度发展和劳动时间缩短，人们在必然王国中不断积累自由时间、提升全面发展能力，最终才能实现从必然王国向自由王国的飞跃。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-418",
+      "origSeq": 418,
+      "chapter": "第七章",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "3",
+      "stem": "社会主义的目标是社会的发展。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": "表述不准确。根据马克思主义原理，社会主义和共产主义的根本价值目标是实现“人的自由而全面的发展”，社会发展归根结底是为了人的发展。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-419",
+      "origSeq": 419,
+      "chapter": "第七章",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "4",
+      "stem": "到共产主义社会，国家将消亡，社会组织管理机构也将随之消亡。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": "到共产主义社会，作为阶级统治工具的国家将随着阶级消灭而自行消亡，但为了协调社会生产与公共生活，非政治性的社会组织和管理机构并不会消亡，而是会继续存在并发挥公共管理职能。",
+      "missingAnswer": false
+    },
+    {
+      "id": "marx-420",
+      "origSeq": 420,
+      "chapter": "第七章",
+      "type": "disc",
+      "typeLabel": "辨析题",
+      "numInType": "5",
+      "stem": "机器人代替人的劳动是共产主义社会基本特征。",
+      "options": [
+        {
+          "key": "√",
+          "text": "正确"
+        },
+        {
+          "key": "×",
+          "text": "错误"
+        }
+      ],
+      "answer": "×",
+      "note": null,
+      "aiRef": "机器人在生产中的广泛应用是生产力高度发展的表现，但并非共产主义社会的基本特征。共产主义社会的基本特征是：物质财富极大丰富、消费资料按需分配；社会关系高度和谐、人们精神境界极大提高；实现每个人自由而全面的发展。",
+      "missingAnswer": false
+    }
+  ]
+}
