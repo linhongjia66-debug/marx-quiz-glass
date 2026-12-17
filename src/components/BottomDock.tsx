@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronLeft, ChevronRight, PenLine, Shuffle, Star } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, ClipboardCheck, PenLine, Shuffle, Star } from 'lucide-react';
 import type { OrderMode, ScopeFilter, StudyMode } from '../types';
 import { GlassSurface } from './GlassSurface';
 
@@ -8,6 +8,8 @@ interface BottomDockProps {
   scope: ScopeFilter;
   orderMode: OrderMode;
   wrongCount: number;
+  roundDoneCount: number;
+  isLastQuestion: boolean;
   isStarred: boolean;
   noteOpen: boolean;
   hasNote: boolean;
@@ -16,6 +18,7 @@ interface BottomDockProps {
   refractionEnabled: boolean;
   onPrev: () => void;
   onNext: () => void;
+  onFinishRound: () => void;
   onToggleStar: () => void;
   onToggleNote: () => void;
   onToggleWrongScope: () => void;
@@ -27,6 +30,8 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   scope,
   orderMode,
   wrongCount,
+  roundDoneCount,
+  isLastQuestion,
   isStarred,
   noteOpen,
   hasNote,
@@ -35,11 +40,14 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   refractionEnabled,
   onPrev,
   onNext,
+  onFinishRound,
   onToggleStar,
   onToggleNote,
   onToggleWrongScope,
   onToggleOrder,
 }) => {
+  const showFinishPrimary = isLastQuestion && studyMode !== 'memorize' && roundDoneCount > 0;
+
   return (
     <footer className="dock-wrap">
       <GlassSurface
@@ -100,17 +108,41 @@ export const BottomDock: React.FC<BottomDockProps> = ({
           <span className="dock-badge tabular">{wrongCount}</span>
         </button>
 
-        <button
-          type="button"
-          className="dock-btn primary"
-          onClick={onNext}
-          disabled={!canNext}
-          style={{ opacity: canNext ? 1 : 0.35 }}
-          title="下一题 (→)"
-        >
-          <span>下一题</span>
-          <ChevronRight size={15} />
-        </button>
+        {roundDoneCount > 0 && !showFinishPrimary && studyMode !== 'memorize' && (
+          <button
+            type="button"
+            className="dock-btn"
+            onClick={onFinishRound}
+            title="结束本轮并查看做题回顾"
+          >
+            <ClipboardCheck size={14} />
+            <span className="dock-label-desktop">回顾</span>
+          </button>
+        )}
+
+        {showFinishPrimary ? (
+          <button
+            type="button"
+            className="dock-btn primary"
+            onClick={onFinishRound}
+            title="查看本轮做题回顾"
+          >
+            <Check size={15} strokeWidth={2.5} />
+            <span>完成本轮</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="dock-btn primary"
+            onClick={onNext}
+            disabled={!canNext}
+            style={{ opacity: canNext ? 1 : 0.35 }}
+            title="下一题 (→)"
+          >
+            <span>下一题</span>
+            <ChevronRight size={15} />
+          </button>
+        )}
       </GlassSurface>
 
       <div className="shortcut-hint">

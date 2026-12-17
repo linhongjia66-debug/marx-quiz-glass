@@ -73,3 +73,19 @@ export interface BackupPayload {
   progressByBank: Record<string, BankProgress>;
   customBanks: QuestionBank[];
 }
+
+export type RoundOutcome = 'correct' | 'wrong' | 'mastered' | 'review';
+
+export interface RoundResultItem {
+  questionId: string;
+  outcome: RoundOutcome;
+  selected?: string;
+  at: number;
+}
+
+export interface RoundSession {
+  startedAt: number;
+  finishedAt?: number;
+  results: Record<string, RoundResultItem>;
+}
+
