@@ -45,6 +45,7 @@ export interface AnswerRecord {
   selected: string;
   correct: boolean;
   updatedAt: number;
+  ungraded?: boolean;
 }
 
 export interface BankProgress {

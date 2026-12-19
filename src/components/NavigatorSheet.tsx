@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Search, Shuffle, X } from 'lucide-react';
+import { ListOrdered, Search, Shuffle, X } from 'lucide-react';
 import type { BankProgress, OrderMode, Question, QuestionBank, QuestionType, ScopeFilter } from '../types';
 
 interface NavigatorSheetProps {
@@ -130,7 +130,7 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
                 style={{ padding: '4px 10px', fontSize: 11.5 }}
                 onClick={() => onChangeOrder(orderMode === 'random' ? 'sequential' : 'random')}
               >
-                <Shuffle size={12} />
+                {orderMode === 'random' ? <Shuffle size={12} /> : <ListOrdered size={12} />}
                 <span>{orderMode === 'random' ? '已开启乱序' : '顺序出题'}</span>
               </button>
             </div>

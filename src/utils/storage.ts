@@ -42,11 +42,12 @@ export function loadSettings(): AppSettings {
   };
 }
 
-export function saveSettings(settings: AppSettings) {
+export function saveSettings(settings: AppSettings): boolean {
   try {
     localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+    return true;
   } catch {
-    // Handle quota exceeded (e.g. oversized custom wallpaper) gracefully
+    return false;
   }
 }
 
@@ -54,11 +55,12 @@ export function loadAllProgress(): Record<string, BankProgress> {
   return safeParse<Record<string, BankProgress>>(localStorage.getItem(STORAGE_KEYS.PROGRESS), {});
 }
 
-export function saveAllProgress(all: Record<string, BankProgress>) {
+export function saveAllProgress(all: Record<string, BankProgress>): boolean {
   try {
     localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(all));
+    return true;
   } catch {
-    // ignore storage quota errors
+    return false;
   }
 }
 
@@ -66,11 +68,12 @@ export function loadCustomBanks(): QuestionBank[] {
   return safeParse<QuestionBank[]>(localStorage.getItem(STORAGE_KEYS.CUSTOM_BANKS), []);
 }
 
-export function saveCustomBanks(banks: QuestionBank[]) {
+export function saveCustomBanks(banks: QuestionBank[]): boolean {
   try {
     localStorage.setItem(STORAGE_KEYS.CUSTOM_BANKS, JSON.stringify(banks));
+    return true;
   } catch {
-    // ignore storage quota errors
+    return false;
   }
 }
 
@@ -78,11 +81,12 @@ export function loadActiveBankId(fallbackId: string): string {
   return localStorage.getItem(STORAGE_KEYS.ACTIVE_BANK) || fallbackId;
 }
 
-export function saveActiveBankId(id: string) {
+export function saveActiveBankId(id: string): boolean {
   try {
     localStorage.setItem(STORAGE_KEYS.ACTIVE_BANK, id);
+    return true;
   } catch {
-    // ignore
+    return false;
   }
 }
 

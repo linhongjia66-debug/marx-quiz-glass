@@ -1,5 +1,14 @@
 import React from 'react';
-import { Check, ChevronLeft, ChevronRight, ClipboardCheck, PenLine, Shuffle, Star } from 'lucide-react';
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardCheck,
+  ListOrdered,
+  PenLine,
+  Shuffle,
+  Star,
+} from 'lucide-react';
 import type { OrderMode, ScopeFilter, StudyMode } from '../types';
 import { GlassSurface } from './GlassSurface';
 
@@ -80,11 +89,14 @@ export const BottomDock: React.FC<BottomDockProps> = ({
 
         <button
           type="button"
-          className={`dock-btn ${noteOpen || hasNote ? 'active' : ''}`}
+          className={`dock-btn ${noteOpen ? 'active' : ''}`}
           onClick={onToggleNote}
-          title="随堂笔记 (N)"
+          title={noteOpen ? '收起随堂笔记 (N)' : '打开随堂笔记 (N)'}
         >
-          <PenLine size={14} />
+          <span className="dock-icon-wrap">
+            <PenLine size={14} />
+            {hasNote && !noteOpen && <span className="dock-note-dot" aria-hidden="true" />}
+          </span>
           <span className="dock-label-desktop">笔记</span>
         </button>
 
@@ -94,7 +106,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
           onClick={onToggleOrder}
           title="切换顺序 / 随机乱序"
         >
-          <Shuffle size={14} />
+          {orderMode === 'random' ? <Shuffle size={14} /> : <ListOrdered size={14} />}
           <span className="dock-label-desktop">{orderMode === 'random' ? '乱序' : '顺序'}</span>
         </button>
 
@@ -148,8 +160,11 @@ export const BottomDock: React.FC<BottomDockProps> = ({
       <div className="shortcut-hint">
         {studyMode === 'flashcard'
           ? '闪卡手势：点击或按 Space 翻转 · 左滑 / ← 加入错题再复习 · 右滑 / → 标为已掌握'
-          : '快捷键：1-4 / A-D 选答案 · ← → 切题 · S 收藏 · N 记笔记'}
+          : studyMode === 'memorize'
+            ? '背题模式：← → 切题 · S 收藏 · N 展开/收起笔记'
+            : '快捷键：1-4 / A-D 选答案 · ← → 切题 · S 收藏 · N 记笔记'}
       </div>
     </footer>
   );
 };
+

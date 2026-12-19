@@ -19,9 +19,9 @@ interface BankAndSettingsModalProps {
   settings: AppSettings;
   onClose: () => void;
   onSelectBank: (id: string) => void;
-  onAddCustomBank: (bank: QuestionBank) => void;
+  onAddCustomBank: (bank: QuestionBank) => boolean;
   onDeleteCustomBank: (id: string) => void;
-  onUpdateSettings: (patch: Partial<AppSettings>) => void;
+  onUpdateSettings: (patch: Partial<AppSettings>) => boolean;
   onExportBackup: () => void;
   onImportBackup: (file: File) => void;
   onResetCurrentProgress: () => void;
@@ -66,8 +66,9 @@ export const BankAndSettingsModal: React.FC<BankAndSettingsModalProps> = ({
     setImporting(true);
     try {
       const bank = await importBankFromFile(file, { excludeMulti });
-      onAddCustomBank(bank);
-      onToast(`已导入「${bank.name}」（共 ${bank.questions.length} 题）`);
+      if (onAddCustomBank(bank)) {
+        onToast(`已导入「${bank.name}」（共 ${bank.questions.length} 题）`);
+      }
     } catch (err) {
       onToast(err instanceof Error ? err.message : '题库解析失败，请检查文件格式');
     } finally {
@@ -82,22 +83,66 @@ export const BankAndSettingsModal: React.FC<BankAndSettingsModalProps> = ({
     onImportBackup(file);
   };
 
-  const handleBgUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const compressWallpaper = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxEdge = 1600;
+          let { width, height } = img;
+          if (width > maxEdge || height > maxEdge) {
+            const ratio = Math.min(maxEdge / width, maxEdge / height);
+            width = Math.max(1, Math.round(width * ratio));
+            height = Math.max(1, Math.round(height * ratio));
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            reject(new Error('浏览器不支持画布压缩'));
+            return;
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+          let dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          if (dataUrl.length > 900_000) {
+            dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+          }
+          resolve(dataUrl);
+        } catch (err) {
+          reject(err);
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('图片读取失败，请更换其他图片'));
+      };
+      img.src = url;
+    });
+
+  const handleBgUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (file.size > 3.5 * 1024 * 1024) {
-      onToast('图片超过 3.5MB，请选一张更轻量的壁纸以便本地保存');
+    if (file.size > 12 * 1024 * 1024) {
+      onToast('图片超过 12MB，请选择更轻量的壁纸');
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onUpdateSettings({ customBg: reader.result });
-        onToast('已更换自定义背景壁纸');
+    try {
+      const compressed = await compressWallpaper(file);
+      if (compressed.length > 1_200_000) {
+        onToast('压缩后体积仍偏大，请换一张分辨率更低的图片');
+        return;
       }
-    };
-    reader.readAsDataURL(file);
+      if (onUpdateSettings({ customBg: compressed })) {
+        onToast('已更换自定义背景壁纸（已自动压缩适配本地存储）');
+      }
+    } catch (err) {
+      onToast(err instanceof Error ? err.message : '自定义壁纸处理失败');
+    }
   };
 
   return (

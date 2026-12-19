@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertCircle, Check, RotateCw, Undo2 } from 'lucide-react';
+import { AlertCircle, Check, ChevronUp, PenLine, RotateCw, Undo2 } from 'lucide-react';
 import type { Question } from '../types';
+import { formatAnswerWithOptions, getDisplayOptions } from '../utils/options';
 import { GlassSurface } from './GlassSurface';
 
 interface FlashcardStageProps {
@@ -8,12 +9,15 @@ interface FlashcardStageProps {
   index: number;
   total: number;
   isMastered: boolean;
+  shuffleOptions: boolean;
+  shortcutsEnabled: boolean;
   refractionEnabled: boolean;
   noteText: string;
   noteOpen: boolean;
   onSwipeRight: () => void; // Mastered
   onSwipeLeft: () => void; // Needs review -> add to wrong book
   onUpdateNote: (val: string) => void;
+  onToggleNote: () => void;
 }
 
 const SWIPE_THRESHOLD = 92;
@@ -23,12 +27,15 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
   index,
   total,
   isMastered,
+  shuffleOptions,
+  shortcutsEnabled,
   refractionEnabled,
   noteText,
   noteOpen,
   onSwipeRight,
   onSwipeLeft,
   onUpdateNote,
+  onToggleNote,
 }) => {
   const [flipped, setFlipped] = useState(false);
   const [drag, setDrag] = useState({ x: 0, y: 0, active: false });
@@ -38,15 +45,11 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
   const movedRef = useRef(false);
   const flyTimerRef = useRef<number | null>(null);
 
-  // Reset flip & swipe state when switching question
   useEffect(() => {
-    setFlipped(false);
-    setDrag({ x: 0, y: 0, active: false });
-    setFlyOut(null);
     return () => {
       if (flyTimerRef.current) window.clearTimeout(flyTimerRef.current);
     };
-  }, [question.id]);
+  }, []);
 
   const commitSwipe = useCallback(
     (dir: 'left' | 'right') => {
@@ -61,8 +64,9 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
     [flyOut, onSwipeLeft, onSwipeRight]
   );
 
-  // Keyboard shortcuts specifically for flashcard mode
+  // Keyboard shortcuts specifically for flashcard mode (disabled while overlays are open)
   useEffect(() => {
+    if (!shortcutsEnabled) return;
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
@@ -79,7 +83,7 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [commitSwipe]);
+  }, [commitSwipe, shortcutsEnabled]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (flyOut) return;
@@ -128,17 +132,15 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
     }
   };
 
+  const displayOptions = useMemo(
+    () => getDisplayOptions(question, shuffleOptions),
+    [question, shuffleOptions]
+  );
+
   const correctAnswerDisplay = useMemo(() => {
     if (!question.answer) return '原文档未给答案（请向老师核对）';
-    if (question.type === 'judge' || question.type === 'disc') {
-      return question.answer === '√' ? '√ 正确' : '× 错误';
-    }
-    const keys = question.answer.split('');
-    const matched = question.options
-      .filter((o) => keys.includes(o.key))
-      .map((o) => `${o.key}. ${o.text}`);
-    return matched.length > 0 ? matched.join(' / ') : question.answer;
-  }, [question]);
+    return formatAnswerWithOptions(question, question.answer, shuffleOptions);
+  }, [question, shuffleOptions]);
 
   const progress = Math.min(1, Math.abs(drag.x) / SWIPE_THRESHOLD);
   const rightStampOpacity = flyOut === 'right' ? 1 : drag.x > 14 ? Math.min(1, (drag.x - 14) / 76) : 0;
@@ -207,8 +209,8 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
               variant="card"
               radius={32}
               bezel={28}
-              refractionEnabled={refractionEnabled && !drag.active}
-              className="flash-face"
+              refractionEnabled={refractionEnabled && !drag.active && !flipped}
+              className="flash-face flash-face-front"
             >
               <div>
                 <div className="card-meta-row" style={{ marginBottom: 14 }}>
@@ -242,9 +244,9 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
 
                 {question.type !== 'judge' && question.type !== 'disc' && (
                   <div className="flash-options-preview">
-                    {question.options.map((opt) => (
+                    {displayOptions.map(({ option: opt, displayBadge }) => (
                       <div key={opt.key} className="flash-opt-line">
-                        <span className="flash-opt-line-key tabular">{opt.key}.</span>
+                        <span className="flash-opt-line-key tabular">{displayBadge}.</span>
                         <span>{opt.text}</span>
                       </div>
                     ))}
@@ -305,20 +307,47 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
                   </div>
                 )}
 
-                {(noteOpen || noteText) && (
+                {noteOpen ? (
                   <div className="note-box">
                     <div className="note-box-label">
                       <span>个人笔记 / 记忆口诀</span>
+                      <button
+                        type="button"
+                        className="note-collapse-btn"
+                        onClick={onToggleNote}
+                        title="收起笔记 (N / Esc)"
+                      >
+                        <ChevronUp size={13} />
+                        <span>收起</span>
+                      </button>
                     </div>
                     <textarea
                       className="note-textarea"
                       rows={2}
                       value={noteText}
                       onChange={(e) => onUpdateNote(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          e.stopPropagation();
+                          e.currentTarget.blur();
+                          onToggleNote();
+                        }
+                      }}
                       placeholder="写下你的记忆口诀..."
                     />
                   </div>
-                )}
+                ) : noteText ? (
+                  <button
+                    type="button"
+                    className="note-preview-bar"
+                    onClick={onToggleNote}
+                    title="点击展开编辑个人笔记 (N)"
+                  >
+                    <PenLine size={12} style={{ flexShrink: 0, opacity: 0.7 }} />
+                    <span className="note-preview-text">{noteText}</span>
+                    <span className="note-preview-action">编辑</span>
+                  </button>
+                ) : null}
               </div>
 
               <div className="flash-hint-footer">
@@ -366,3 +395,4 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
     </div>
   );
 };
+

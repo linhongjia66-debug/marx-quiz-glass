@@ -24,6 +24,7 @@ import {
   saveCustomBanks,
   saveSettings,
 } from './utils/storage';
+import { getDisplayOptions } from './utils/options';
 import { TopBar } from './components/TopBar';
 import { QuestionCard } from './components/QuestionCard';
 import { FlashcardStage } from './components/FlashcardStage';
@@ -34,6 +35,13 @@ import { BankAndSettingsModal } from './components/BankAndSettingsModal';
 import { GlassSurface } from './components/GlassSurface';
 
 const BUILTIN_MARX_BANK = marxBankRaw as QuestionBank;
+
+const TYPE_SHORT_LABEL: Record<QuestionType, string> = {
+  single: '单选',
+  multi: '多选',
+  judge: '判断',
+  disc: '辨析',
+};
 
 function seededShuffle<T>(items: T[], seed: number): T[] {
   const arr = [...items];
@@ -50,6 +58,23 @@ function createFreshRound(): RoundSession {
   return { startedAt: Date.now(), results: {} };
 }
 
+function createFreshRoundMap(): Record<'practice' | 'flashcard', RoundSession> {
+  return {
+    practice: createFreshRound(),
+    flashcard: createFreshRound(),
+  };
+}
+
+function findInitialIndex(
+  bank: QuestionBank,
+  prog: BankProgress | undefined
+): number {
+  const lastId = prog?.lastQuestionId;
+  if (!lastId) return 0;
+  const idx = bank.questions.findIndex((q) => q.id === lastId);
+  return idx >= 0 ? idx : 0;
+}
+
 export function App() {
   const [customBanks, setCustomBanks] = useState<QuestionBank[]>(() => loadCustomBanks());
   const [activeBankId, setActiveBankId] = useState<string>(() =>
@@ -62,18 +87,28 @@ export function App() {
 
   const [studyMode, setStudyMode] = useState<StudyMode>('practice');
   const [scope, setScope] = useState<ScopeFilter>('all');
+  const [scopeSnapshotIds, setScopeSnapshotIds] = useState<string[] | null>(null);
   const [chapterFilter, setChapterFilter] = useState<string>('全部章节');
   const [typeFilter, setTypeFilter] = useState<'all' | QuestionType>('all');
   const [orderMode, setOrderMode] = useState<OrderMode>('sequential');
   const [shuffleSeed, setShuffleSeed] = useState<number>(() => Date.now());
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Round Review state
-  const [roundSession, setRoundSession] = useState<RoundSession>(() => createFreshRound());
+  // Per-mode round review state so switching modes preserves progress
+  const [roundSessions, setRoundSessions] = useState<Record<'practice' | 'flashcard', RoundSession>>(
+    () => createFreshRoundMap()
+  );
   const [showSummary, setShowSummary] = useState<boolean>(false);
   const [roundRetryIds, setRoundRetryIds] = useState<string[] | null>(null);
 
-  const [currentIdx, setCurrentIdx] = useState<number>(0);
+  const [currentIdx, setCurrentIdx] = useState<number>(() => {
+    const banks = [BUILTIN_MARX_BANK, ...loadCustomBanks()];
+    const bankId = loadActiveBankId(BUILTIN_MARX_BANK.id);
+    const bank = banks.find((b) => b.id === bankId) || BUILTIN_MARX_BANK;
+    const allProg = loadAllProgress();
+    return findInitialIndex(bank, allProg[bank.id]);
+  });
+
   const [noteOpen, setNoteOpen] = useState<boolean>(false);
   const [navOpen, setNavOpen] = useState<boolean>(false);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
@@ -93,6 +128,10 @@ export function App() {
     [progressByBank, activeBank.id]
   );
 
+  const activeSessionKey: 'practice' | 'flashcard' =
+    studyMode === 'flashcard' ? 'flashcard' : 'practice';
+  const roundSession = roundSessions[activeSessionKey];
+
   const showToast = useCallback((msg: string) => {
     setToast(msg);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
@@ -103,10 +142,25 @@ export function App() {
     document.body.dataset.theme = settings.theme;
   }, [settings.theme]);
 
-  useEffect(() => saveSettings(settings), [settings]);
-  useEffect(() => saveAllProgress(progressByBank), [progressByBank]);
-  useEffect(() => saveCustomBanks(customBanks), [customBanks]);
-  useEffect(() => saveActiveBankId(activeBankId), [activeBankId]);
+  useEffect(() => {
+    saveSettings(settings);
+  }, [settings]);
+  useEffect(() => {
+    saveAllProgress(progressByBank);
+  }, [progressByBank]);
+  useEffect(() => {
+    saveCustomBanks(customBanks);
+  }, [customBanks]);
+  useEffect(() => {
+    saveActiveBankId(activeBankId);
+  }, [activeBankId]);
+
+  useEffect(() => {
+    return () => {
+      if (autoNextTimerRef.current) window.clearTimeout(autoNextTimerRef.current);
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   const updateCurrentProgress = useCallback(
     (updater: (prev: BankProgress) => BankProgress) => {
@@ -118,6 +172,14 @@ export function App() {
     [activeBank.id]
   );
 
+  const isDefaultSequentialQueue =
+    !roundRetryIds &&
+    scope === 'all' &&
+    chapterFilter === '全部章节' &&
+    typeFilter === 'all' &&
+    !searchQuery &&
+    orderMode === 'sequential';
+
   const filteredQuestions = useMemo<Question[]>(() => {
     if (roundRetryIds && roundRetryIds.length > 0) {
       const idMap = new Map(activeBank.questions.map((q) => [q.id, q]));
@@ -127,8 +189,8 @@ export function App() {
       return orderMode === 'random' ? seededShuffle(retryList, shuffleSeed) : retryList;
     }
 
-    const wrongSet = new Set(progress.wrongIds);
-    const starSet = new Set(progress.starredIds);
+    const wrongSet = new Set(scope === 'wrong' && scopeSnapshotIds ? scopeSnapshotIds : progress.wrongIds);
+    const starSet = new Set(scope === 'starred' && scopeSnapshotIds ? scopeSnapshotIds : progress.starredIds);
     const qLower = searchQuery.trim().toLowerCase();
 
     const list = activeBank.questions.filter((q) => {
@@ -148,6 +210,7 @@ export function App() {
   }, [
     roundRetryIds,
     activeBank.questions,
+    scopeSnapshotIds,
     progress.wrongIds,
     progress.starredIds,
     scope,
@@ -158,40 +221,29 @@ export function App() {
     shuffleSeed,
   ]);
 
-  // Reset round session and index when queue definition changes
-  useEffect(() => {
-    if (autoNextTimerRef.current) window.clearTimeout(autoNextTimerRef.current);
-    setShowSummary(false);
-    setRoundSession(createFreshRound());
-
-    if (
-      !roundRetryIds &&
-      scope === 'all' &&
-      chapterFilter === '全部章节' &&
-      typeFilter === 'all' &&
-      !searchQuery &&
-      orderMode === 'sequential'
-    ) {
-      const lastId = progress.lastQuestionId;
-      if (lastId) {
-        const idx = filteredQuestions.findIndex((q) => q.id === lastId);
-        if (idx >= 0) {
-          setCurrentIdx(idx);
-          return;
-        }
-      }
-    }
-    setCurrentIdx(0);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeBank.id, scope, chapterFilter, typeFilter, orderMode, shuffleSeed, searchQuery, roundRetryIds]);
-
   const safeIndex =
     filteredQuestions.length === 0 ? 0 : Math.min(currentIdx, filteredQuestions.length - 1);
   const currentQuestion: Question | undefined = filteredQuestions[safeIndex];
   const isLastQuestion =
     filteredQuestions.length > 0 && safeIndex === filteredQuestions.length - 1;
 
-  // Count how many questions in the current queue have been answered in THIS round
+  const persistSequentialBreakpoint = useCallback(
+    (q: Question | undefined) => {
+      if (!isDefaultSequentialQueue || !q) return;
+      if (progress.lastQuestionId === q.id) return;
+      updateCurrentProgress((prev) => ({ ...prev, lastQuestionId: q.id }));
+    },
+    [isDefaultSequentialQueue, progress.lastQuestionId, updateCurrentProgress]
+  );
+
+  const resetQueueSession = useCallback((nextIdx = 0) => {
+    if (autoNextTimerRef.current) window.clearTimeout(autoNextTimerRef.current);
+    setShowSummary(false);
+    setNoteOpen(false);
+    setRoundSessions(createFreshRoundMap());
+    setCurrentIdx(nextIdx);
+  }, []);
+
   const roundDoneCount = useMemo(() => {
     let count = 0;
     for (const q of filteredQuestions) {
@@ -216,101 +268,124 @@ export function App() {
     else if (scope === 'starred') parts.push('收藏夹');
     else parts.push(chapterFilter === '全部章节' ? activeBank.shortName : chapterFilter);
     if (typeFilter !== 'all') {
-      const map: Record<QuestionType, string> = {
-        single: '单选',
-        multi: '多选',
-        judge: '判断',
-        disc: '辨析',
-      };
-      parts.push(map[typeFilter]);
+      parts.push(TYPE_SHORT_LABEL[typeFilter]);
     }
     if (orderMode === 'random') parts.push('乱序');
     return parts.join(' · ');
   }, [activeBank.shortName, chapterFilter, orderMode, roundRetryIds, scope, typeFilter]);
 
-  useEffect(() => {
-    if (!currentQuestion) return;
-    if (progress.lastQuestionId === currentQuestion.id) return;
-    updateCurrentProgress((prev) => ({ ...prev, lastQuestionId: currentQuestion.id }));
-  }, [currentQuestion, progress.lastQuestionId, updateCurrentProgress]);
+  const topBarLabel = useMemo(() => {
+    if (roundRetryIds) return '本轮错题重练';
+    const parts: string[] = [];
+    if (scope === 'wrong') parts.push('错题本');
+    else if (scope === 'starred') parts.push('收藏夹');
+    else parts.push(chapterFilter === '全部章节' ? activeBank.shortName : chapterFilter);
+    if (typeFilter !== 'all') parts.push(TYPE_SHORT_LABEL[typeFilter]);
+    if (searchQuery.trim()) parts.push(`搜「${searchQuery.trim().slice(0, 6)}」`);
+    return parts.join(' · ');
+  }, [activeBank.shortName, chapterFilter, roundRetryIds, scope, searchQuery, typeFilter]);
 
   const openRoundSummary = useCallback(() => {
     if (autoNextTimerRef.current) window.clearTimeout(autoNextTimerRef.current);
     setNoteOpen(false);
-    setRoundSession((prev) => ({ ...prev, finishedAt: Date.now() }));
+    const now = Date.now();
+    setRoundSessions((prev) => ({
+      ...prev,
+      [activeSessionKey]: { ...prev[activeSessionKey], finishedAt: now },
+    }));
     setShowSummary(true);
-  }, []);
+  }, [activeSessionKey]);
+
+  const goToIndex = useCallback(
+    (idx: number) => {
+      if (autoNextTimerRef.current) window.clearTimeout(autoNextTimerRef.current);
+      setNoteOpen(false);
+      const clamped = Math.max(0, Math.min(Math.max(0, filteredQuestions.length - 1), idx));
+      setCurrentIdx(clamped);
+      persistSequentialBreakpoint(filteredQuestions[clamped]);
+    },
+    [filteredQuestions, persistSequentialBreakpoint]
+  );
 
   const goPrev = useCallback(() => {
-    if (autoNextTimerRef.current) window.clearTimeout(autoNextTimerRef.current);
-    setNoteOpen(false);
-    setCurrentIdx((i) => Math.max(0, i - 1));
-  }, []);
+    goToIndex(safeIndex - 1);
+  }, [goToIndex, safeIndex]);
 
   const goNext = useCallback(() => {
-    if (autoNextTimerRef.current) window.clearTimeout(autoNextTimerRef.current);
-    setNoteOpen(false);
-    setCurrentIdx((i) => Math.min(Math.max(0, filteredQuestions.length - 1), i + 1));
-  }, [filteredQuestions.length]);
+    goToIndex(safeIndex + 1);
+  }, [goToIndex, safeIndex]);
 
   const handleSelectAnswer = useCallback(
-    (selected: string, correct: boolean) => {
+    (selected: string, correct: boolean, ungraded = false) => {
       if (!currentQuestion) return;
       const qid = currentQuestion.id;
       const now = Date.now();
 
-      // Record into current round session
-      setRoundSession((prev) => ({
-        ...prev,
-        results: {
-          ...prev.results,
-          [qid]: {
-            questionId: qid,
-            outcome: correct ? 'correct' : 'wrong',
-            selected,
-            at: now,
+      if (!ungraded) {
+        setRoundSessions((prev) => ({
+          ...prev,
+          practice: {
+            ...prev.practice,
+            results: {
+              ...prev.practice.results,
+              [qid]: {
+                questionId: qid,
+                outcome: correct ? 'correct' : 'wrong',
+                selected,
+                at: now,
+              },
+            },
           },
-        },
-      }));
+        }));
+      }
 
-      // Record into persistent bank progress
       updateCurrentProgress((prev) => {
         const wrongSet = new Set(prev.wrongIds);
         const masteredSet = new Set(prev.masteredIds);
-        if (!correct) {
-          wrongSet.add(qid);
-          masteredSet.delete(qid);
-        } else {
-          if (settings.removeWrongOnCorrect) wrongSet.delete(qid);
-          masteredSet.add(qid);
+        if (!ungraded) {
+          if (!correct) {
+            wrongSet.add(qid);
+            masteredSet.delete(qid);
+          } else {
+            if (settings.removeWrongOnCorrect) wrongSet.delete(qid);
+            masteredSet.add(qid);
+          }
         }
         return {
           ...prev,
           answers: {
             ...prev.answers,
-            [qid]: { selected, correct, updatedAt: now },
+            [qid]: { selected, correct, updatedAt: now, ...(ungraded ? { ungraded: true } : {}) },
           },
           wrongIds: Array.from(wrongSet),
           masteredIds: Array.from(masteredSet),
         };
       });
 
-      if (correct && settings.autoNextOnCorrect) {
+      if (!ungraded && correct && settings.autoNextOnCorrect) {
         if (autoNextTimerRef.current) window.clearTimeout(autoNextTimerRef.current);
+        const nextIdx = safeIndex + 1;
+        const nextQ = filteredQuestions[nextIdx];
+        const isFinal = safeIndex >= filteredQuestions.length - 1;
         autoNextTimerRef.current = window.setTimeout(() => {
           setNoteOpen(false);
-          if (safeIndex >= filteredQuestions.length - 1) {
-            setRoundSession((prev) => ({ ...prev, finishedAt: Date.now() }));
+          if (isFinal) {
+            setRoundSessions((prev) => ({
+              ...prev,
+              practice: { ...prev.practice, finishedAt: Date.now() },
+            }));
             setShowSummary(true);
           } else {
-            setCurrentIdx((i) => Math.min(filteredQuestions.length - 1, i + 1));
+            setCurrentIdx(nextIdx);
+            persistSequentialBreakpoint(nextQ);
           }
         }, 520);
       }
     },
     [
       currentQuestion,
-      filteredQuestions.length,
+      filteredQuestions,
+      persistSequentialBreakpoint,
       safeIndex,
       settings.autoNextOnCorrect,
       settings.removeWrongOnCorrect,
@@ -321,10 +396,13 @@ export function App() {
   const handleResetAnswer = useCallback(() => {
     if (!currentQuestion) return;
     const qid = currentQuestion.id;
-    setRoundSession((prev) => {
-      const nextResults = { ...prev.results };
+    setRoundSessions((prev) => {
+      const nextResults = { ...prev.practice.results };
       delete nextResults[qid];
-      return { ...prev, results: nextResults };
+      return {
+        ...prev,
+        practice: { ...prev.practice, results: nextResults },
+      };
     });
     updateCurrentProgress((prev) => {
       const nextAnswers = { ...prev.answers };
@@ -371,12 +449,15 @@ export function App() {
     const now = Date.now();
     const isFinalCard = safeIndex >= filteredQuestions.length - 1;
 
-    setRoundSession((prev) => ({
+    setRoundSessions((prev) => ({
       ...prev,
-      finishedAt: isFinalCard ? now : prev.finishedAt,
-      results: {
-        ...prev.results,
-        [qid]: { questionId: qid, outcome: 'mastered', at: now },
+      flashcard: {
+        ...prev.flashcard,
+        finishedAt: isFinalCard ? now : prev.flashcard.finishedAt,
+        results: {
+          ...prev.flashcard.results,
+          [qid]: { questionId: qid, outcome: 'mastered', at: now },
+        },
       },
     }));
 
@@ -393,12 +474,15 @@ export function App() {
     if (isFinalCard) {
       setShowSummary(true);
     } else {
-      setCurrentIdx((i) => Math.min(filteredQuestions.length - 1, i + 1));
+      const nextIdx = Math.min(filteredQuestions.length - 1, safeIndex + 1);
+      setCurrentIdx(nextIdx);
+      persistSequentialBreakpoint(filteredQuestions[nextIdx]);
       showToast('已标为掌握 ✓');
     }
   }, [
     currentQuestion,
-    filteredQuestions.length,
+    filteredQuestions,
+    persistSequentialBreakpoint,
     safeIndex,
     settings.removeWrongOnCorrect,
     showToast,
@@ -411,12 +495,15 @@ export function App() {
     const now = Date.now();
     const isFinalCard = safeIndex >= filteredQuestions.length - 1;
 
-    setRoundSession((prev) => ({
+    setRoundSessions((prev) => ({
       ...prev,
-      finishedAt: isFinalCard ? now : prev.finishedAt,
-      results: {
-        ...prev.results,
-        [qid]: { questionId: qid, outcome: 'review', at: now },
+      flashcard: {
+        ...prev.flashcard,
+        finishedAt: isFinalCard ? now : prev.flashcard.finishedAt,
+        results: {
+          ...prev.flashcard.results,
+          [qid]: { questionId: qid, outcome: 'review', at: now },
+        },
       },
     }));
 
@@ -431,34 +518,34 @@ export function App() {
     if (isFinalCard) {
       setShowSummary(true);
     } else {
-      setCurrentIdx((i) => Math.min(filteredQuestions.length - 1, i + 1));
+      const nextIdx = Math.min(filteredQuestions.length - 1, safeIndex + 1);
+      setCurrentIdx(nextIdx);
+      persistSequentialBreakpoint(filteredQuestions[nextIdx]);
       showToast('已加入错题本，稍后重点复习');
     }
   }, [
     currentQuestion,
-    filteredQuestions.length,
+    filteredQuestions,
+    persistSequentialBreakpoint,
     safeIndex,
     showToast,
     updateCurrentProgress,
   ]);
 
-  // Round review actions
   const handleRetryRoundWrong = useCallback(
     (wrongIds: string[]) => {
       if (wrongIds.length === 0) return;
-      // Clear previous answers for those wrong questions so user can freshly re-answer them
       updateCurrentProgress((prev) => {
         const nextAnswers = { ...prev.answers };
         for (const id of wrongIds) delete nextAnswers[id];
         return { ...prev, answers: nextAnswers };
       });
       setRoundRetryIds(wrongIds);
-      setRoundSession(createFreshRound());
-      setShowSummary(false);
-      setCurrentIdx(0);
+      setScopeSnapshotIds(null);
+      resetQueueSession(0);
       showToast(`已开启本轮错题重练（共 ${wrongIds.length} 题）`);
     },
-    [showToast, updateCurrentProgress]
+    [resetQueueSession, showToast, updateCurrentProgress]
   );
 
   const handleRestartRound = useCallback(() => {
@@ -470,29 +557,56 @@ export function App() {
         return { ...prev, answers: nextAnswers };
       });
     }
-    setRoundSession(createFreshRound());
-    setShowSummary(false);
-    setCurrentIdx(0);
+    if (scope === 'wrong') {
+      setScopeSnapshotIds([...progress.wrongIds]);
+    } else if (scope === 'starred') {
+      setScopeSnapshotIds([...progress.starredIds]);
+    }
+    resetQueueSession(0);
     showToast('已开启新一轮练习');
-  }, [filteredQuestions, showToast, studyMode, updateCurrentProgress]);
+  }, [
+    filteredQuestions,
+    progress.starredIds,
+    progress.wrongIds,
+    resetQueueSession,
+    scope,
+    showToast,
+    studyMode,
+    updateCurrentProgress,
+  ]);
 
   const handleNextChapter = useCallback(() => {
     if (!nextChapterName) return;
     setRoundRetryIds(null);
     setChapterFilter(nextChapterName);
-    setShowSummary(false);
-    setCurrentIdx(0);
+    resetQueueSession(0);
     showToast(`已切换到 ${nextChapterName}`);
-  }, [nextChapterName, showToast]);
+  }, [nextChapterName, resetQueueSession, showToast]);
 
   const handleJumpFromSummary = useCallback(
     (questionId: string) => {
       const idx = filteredQuestions.findIndex((q) => q.id === questionId);
-      if (idx >= 0) setCurrentIdx(idx);
+      if (idx >= 0) {
+        setCurrentIdx(idx);
+        persistSequentialBreakpoint(filteredQuestions[idx]);
+      }
       setShowSummary(false);
     },
-    [filteredQuestions]
+    [filteredQuestions, persistSequentialBreakpoint]
   );
+
+  // Close open modals on Escape
+  useEffect(() => {
+    if (!navOpen && !settingsOpen) return;
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (settingsOpen) setSettingsOpen(false);
+        else if (navOpen) setNavOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [navOpen, settingsOpen]);
 
   // Global keyboard shortcuts
   useEffect(() => {
@@ -531,10 +645,14 @@ export function App() {
           A: 0, B: 1, C: 2, D: 3, E: 4,
         };
         if (e.key in idxMap) {
-          const opt = currentQuestion.options[idxMap[e.key]];
-          if (opt) {
-            const correct = currentQuestion.answer ? opt.key === currentQuestion.answer : true;
-            handleSelectAnswer(opt.key, correct);
+          const displayOpts = getDisplayOptions(currentQuestion, settings.shuffleOptions);
+          const item = displayOpts[idxMap[e.key]];
+          if (item) {
+            if (!currentQuestion.answer) {
+              handleSelectAnswer(item.option.key, false, true);
+            } else {
+              handleSelectAnswer(item.option.key, item.option.key === currentQuestion.answer, false);
+            }
           }
         }
       }
@@ -552,43 +670,97 @@ export function App() {
     openRoundSummary,
     progress.answers,
     roundDoneCount,
+    settings.shuffleOptions,
     settingsOpen,
     showSummary,
     studyMode,
   ]);
 
-  const handleToggleOrder = () => {
-    if (orderMode === 'sequential') {
+  const applyScope = (nextScope: ScopeFilter, resetSubFilters = false) => {
+    setRoundRetryIds(null);
+    setScope(nextScope);
+    if (nextScope === 'wrong') {
+      setScopeSnapshotIds([...progress.wrongIds]);
+    } else if (nextScope === 'starred') {
+      setScopeSnapshotIds([...progress.starredIds]);
+    } else {
+      setScopeSnapshotIds(null);
+    }
+
+    const nextChapter = resetSubFilters ? '全部章节' : chapterFilter;
+    const nextType = resetSubFilters ? 'all' : typeFilter;
+    if (resetSubFilters) {
+      setChapterFilter('全部章节');
+      setTypeFilter('all');
+    }
+
+    const willBeDefaultSeq =
+      nextScope === 'all' &&
+      nextChapter === '全部章节' &&
+      nextType === 'all' &&
+      !searchQuery &&
+      orderMode === 'sequential';
+    resetQueueSession(willBeDefaultSeq ? findInitialIndex(activeBank, progress) : 0);
+  };
+
+  const applyOrderMode = (nextOrder: OrderMode) => {
+    if (nextOrder === 'random') {
       setShuffleSeed(Date.now());
       setOrderMode('random');
+      resetQueueSession(0);
       showToast('已切换随机乱序出题');
     } else {
       setOrderMode('sequential');
+      const willBeDefaultSeq =
+        !roundRetryIds &&
+        scope === 'all' &&
+        chapterFilter === '全部章节' &&
+        typeFilter === 'all' &&
+        !searchQuery;
+      resetQueueSession(willBeDefaultSeq ? findInitialIndex(activeBank, progress) : 0);
       showToast('已恢复按题库顺序出题');
     }
   };
 
+  const handleToggleOrder = () => {
+    applyOrderMode(orderMode === 'sequential' ? 'random' : 'sequential');
+  };
+
   const handleToggleWrongScope = () => {
-    setRoundRetryIds(null);
-    setShowSummary(false);
     if (scope === 'wrong') {
-      setScope('all');
+      applyScope('all', false);
     } else {
-      setScope('wrong');
-      setChapterFilter('全部章节');
-      setTypeFilter('all');
+      applyScope('wrong', true);
     }
+  };
+
+  const handleUpdateSettings = (patch: Partial<AppSettings>): boolean => {
+    const next = { ...settings, ...patch };
+    if (!saveSettings(next)) {
+      showToast('浏览器本地存储空间不足，该设置未能保存（建议清除或更换更小壁纸）');
+      return false;
+    }
+    setSettings(next);
+    return true;
   };
 
   const handleImportBackup = async (file: File) => {
     try {
       const payload = parseBackupJson(await file.text());
+      const nextBanks = [BUILTIN_MARX_BANK, ...payload.customBanks];
+      const nextBank = nextBanks.find((b) => b.id === payload.activeBankId) || BUILTIN_MARX_BANK;
       setSettings(payload.settings);
       setProgressByBank(payload.progressByBank);
       setCustomBanks(payload.customBanks);
       setActiveBankId(payload.activeBankId);
       setRoundRetryIds(null);
-      setShowSummary(false);
+      setScope('all');
+      setScopeSnapshotIds(null);
+      setChapterFilter('全部章节');
+      setTypeFilter('all');
+      setSearchQuery('');
+      setOrderMode('sequential');
+      resetQueueSession(findInitialIndex(nextBank, payload.progressByBank[nextBank.id]));
       showToast('已恢复备份进度与笔记');
     } catch (err) {
       showToast(err instanceof Error ? err.message : '恢复备份失败');
@@ -598,9 +770,10 @@ export function App() {
   const handleResetProgress = () => {
     updateCurrentProgress(() => createEmptyProgress());
     setRoundRetryIds(null);
-    setRoundSession(createFreshRound());
-    setShowSummary(false);
-    setCurrentIdx(0);
+    if (scope === 'wrong' || scope === 'starred') {
+      setScopeSnapshotIds([]);
+    }
+    resetQueueSession(0);
     showToast('已清空当前题库的答题记录与错题本');
   };
 
@@ -645,24 +818,16 @@ export function App() {
       <div className="app-shell">
         <TopBar
           bankShortName={activeBank.shortName}
-          chapterLabel={
-            roundRetryIds
-              ? '本轮错题重练'
-              : scope === 'wrong'
-                ? '错题本'
-                : scope === 'starred'
-                  ? '收藏夹'
-                  : chapterFilter
-          }
+          chapterLabel={topBarLabel}
           currentIndex={safeIndex}
           totalCount={filteredQuestions.length}
           studyMode={studyMode}
           refractionEnabled={settings.refractionEnabled}
           onChangeMode={(m) => {
+            if (autoNextTimerRef.current) window.clearTimeout(autoNextTimerRef.current);
             setStudyMode(m);
             setShowSummary(false);
             setNoteOpen(false);
-            setRoundSession(createFreshRound());
           }}
           onOpenNavigator={() => setNavOpen(true)}
           onOpenSettings={() => setSettingsOpen(true)}
@@ -678,6 +843,7 @@ export function App() {
               starredIds={progress.starredIds}
               notes={progress.notes}
               nextChapterName={nextChapterName}
+              shuffleOptions={settings.shuffleOptions}
               refractionEnabled={settings.refractionEnabled}
               onRetryRoundWrong={handleRetryRoundWrong}
               onRestartRound={handleRestartRound}
@@ -713,9 +879,13 @@ export function App() {
                 onClick={() => {
                   setRoundRetryIds(null);
                   setScope('all');
+                  setScopeSnapshotIds(null);
                   setChapterFilter('全部章节');
                   setTypeFilter('all');
                   setSearchQuery('');
+                  resetQueueSession(
+                    orderMode === 'sequential' ? findInitialIndex(activeBank, progress) : 0
+                  );
                 }}
               >
                 返回全部题目
@@ -723,16 +893,20 @@ export function App() {
             </GlassSurface>
           ) : studyMode === 'flashcard' ? (
             <FlashcardStage
+              key={currentQuestion.id}
               question={currentQuestion}
               index={safeIndex}
               total={filteredQuestions.length}
               isMastered={progress.masteredIds.includes(currentQuestion.id)}
+              shuffleOptions={settings.shuffleOptions}
+              shortcutsEnabled={!navOpen && !settingsOpen && !showSummary}
               refractionEnabled={settings.refractionEnabled}
               noteText={progress.notes[currentQuestion.id] || ''}
               noteOpen={noteOpen}
               onSwipeRight={handleFlashcardMaster}
               onSwipeLeft={handleFlashcardReview}
               onUpdateNote={handleUpdateNote}
+              onToggleNote={() => setNoteOpen((o) => !o)}
             />
           ) : (
             <QuestionCard
@@ -740,6 +914,9 @@ export function App() {
               index={safeIndex}
               total={filteredQuestions.length}
               scope={scope}
+              isRemovedFromWrong={
+                scope === 'wrong' && !progress.wrongIds.includes(currentQuestion.id)
+              }
               memorizeMode={studyMode === 'memorize'}
               shuffleOptions={settings.shuffleOptions}
               refractionEnabled={settings.refractionEnabled}
@@ -749,6 +926,7 @@ export function App() {
               onSelectAnswer={handleSelectAnswer}
               onResetAnswer={handleResetAnswer}
               onUpdateNote={handleUpdateNote}
+              onToggleNote={() => setNoteOpen((o) => !o)}
             />
           )}
         </main>
@@ -791,30 +969,44 @@ export function App() {
         filteredQuestions={filteredQuestions}
         currentQuestionId={currentQuestion?.id}
         onClose={() => setNavOpen(false)}
-        onChangeScope={(s) => {
-          setRoundRetryIds(null);
-          setScope(s);
-        }}
+        onChangeScope={(s) => applyScope(s, false)}
         onChangeChapter={(ch) => {
           setRoundRetryIds(null);
           setChapterFilter(ch);
+          const willBeDefaultSeq =
+            scope === 'all' &&
+            ch === '全部章节' &&
+            typeFilter === 'all' &&
+            !searchQuery &&
+            orderMode === 'sequential';
+          resetQueueSession(willBeDefaultSeq ? findInitialIndex(activeBank, progress) : 0);
         }}
         onChangeType={(t) => {
           setRoundRetryIds(null);
           setTypeFilter(t);
+          const willBeDefaultSeq =
+            scope === 'all' &&
+            chapterFilter === '全部章节' &&
+            t === 'all' &&
+            !searchQuery &&
+            orderMode === 'sequential';
+          resetQueueSession(willBeDefaultSeq ? findInitialIndex(activeBank, progress) : 0);
         }}
-        onChangeOrder={(o) => {
-          if (o === 'random') setShuffleSeed(Date.now());
-          setOrderMode(o);
-        }}
+        onChangeOrder={applyOrderMode}
         onChangeSearch={(q) => {
           setRoundRetryIds(null);
           setSearchQuery(q);
+          const willBeDefaultSeq =
+            scope === 'all' &&
+            chapterFilter === '全部章节' &&
+            typeFilter === 'all' &&
+            !q &&
+            orderMode === 'sequential';
+          resetQueueSession(willBeDefaultSeq ? findInitialIndex(activeBank, progress) : 0);
         }}
         onJumpToIndex={(idx) => {
           setShowSummary(false);
-          setNoteOpen(false);
-          setCurrentIdx(idx);
+          goToIndex(idx);
         }}
       />
 
@@ -826,27 +1018,54 @@ export function App() {
         settings={settings}
         onClose={() => setSettingsOpen(false)}
         onSelectBank={(id) => {
+          const nextBank = banks.find((b) => b.id === id) || BUILTIN_MARX_BANK;
           setActiveBankId(id);
           setRoundRetryIds(null);
           setScope('all');
+          setScopeSnapshotIds(null);
           setChapterFilter('全部章节');
           setTypeFilter('all');
           setSearchQuery('');
+          resetQueueSession(
+            orderMode === 'sequential' ? findInitialIndex(nextBank, progressByBank[nextBank.id]) : 0
+          );
         }}
         onAddCustomBank={(bank) => {
-          setCustomBanks((prev) => [...prev, bank]);
+          const nextCustom = [...customBanks, bank];
+          if (!saveCustomBanks(nextCustom)) {
+            showToast('题库体积超出本地存储限制，请先删除不需要的自定义题库或壁纸');
+            return false;
+          }
+          setCustomBanks(nextCustom);
           setActiveBankId(bank.id);
           setRoundRetryIds(null);
           setScope('all');
+          setScopeSnapshotIds(null);
           setChapterFilter('全部章节');
           setTypeFilter('all');
+          setSearchQuery('');
+          resetQueueSession(0);
+          return true;
         }}
         onDeleteCustomBank={(id) => {
           setCustomBanks((prev) => prev.filter((b) => b.id !== id));
-          if (activeBankId === id) setActiveBankId(BUILTIN_MARX_BANK.id);
+          if (activeBankId === id) {
+            setActiveBankId(BUILTIN_MARX_BANK.id);
+            setRoundRetryIds(null);
+            setScope('all');
+            setScopeSnapshotIds(null);
+            setChapterFilter('全部章节');
+            setTypeFilter('all');
+            setSearchQuery('');
+            resetQueueSession(
+              orderMode === 'sequential'
+                ? findInitialIndex(BUILTIN_MARX_BANK, progressByBank[BUILTIN_MARX_BANK.id])
+                : 0
+            );
+          }
           showToast('已删除自定义题库');
         }}
-        onUpdateSettings={(patch) => setSettings((s) => ({ ...s, ...patch }))}
+        onUpdateSettings={handleUpdateSettings}
         onExportBackup={() => {
           exportBackupFile({
             version: 1,

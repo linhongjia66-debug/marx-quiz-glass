@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Question, RoundSession, StudyMode } from '../types';
+import { formatAnswerWithOptions } from '../utils/options';
 import { GlassSurface } from './GlassSurface';
 
 interface RoundSummaryCardProps {
@@ -20,6 +21,7 @@ interface RoundSummaryCardProps {
   starredIds: string[];
   notes: Record<string, string>;
   nextChapterName: string | null;
+  shuffleOptions: boolean;
   refractionEnabled: boolean;
   onRetryRoundWrong: (wrongIds: string[]) => void;
   onRestartRound: () => void;
@@ -37,16 +39,6 @@ function formatDuration(ms: number): string {
   return `${mins}分${secs > 0 ? `${secs}秒` : ''}`;
 }
 
-function formatAnswerText(q: Question, rawKey?: string): string {
-  if (!rawKey) return '未作答';
-  if (q.type === 'judge' || q.type === 'disc') {
-    return rawKey === '√' ? '√ 正确' : rawKey === '×' ? '× 错误' : rawKey;
-  }
-  const keys = rawKey.split('');
-  const matched = q.options.filter((o) => keys.includes(o.key)).map((o) => `${o.key}. ${o.text}`);
-  return matched.length > 0 ? matched.join(' / ') : rawKey;
-}
-
 export const RoundSummaryCard: React.FC<RoundSummaryCardProps> = ({
   roundTitle,
   studyMode,
@@ -55,6 +47,7 @@ export const RoundSummaryCard: React.FC<RoundSummaryCardProps> = ({
   starredIds,
   notes,
   nextChapterName,
+  shuffleOptions,
   refractionEnabled,
   onRetryRoundWrong,
   onRestartRound,
@@ -104,7 +97,8 @@ export const RoundSummaryCard: React.FC<RoundSummaryCardProps> = ({
           ? Array.from(byType.values())
           : [];
 
-    const elapsedMs = (session.finishedAt || Date.now()) - session.startedAt;
+    const latestAt = doneItems.reduce((max, item) => Math.max(max, item.at), session.startedAt);
+    const elapsedMs = Math.max(0, (session.finishedAt ?? latestAt) - session.startedAt);
 
     return {
       totalInRound,
@@ -320,14 +314,14 @@ export const RoundSummaryCard: React.FC<RoundSummaryCardProps> = ({
                     {!isFlashcard && item.selected && !item.isGood && (
                       <div className="summary-ans-line err">
                         <span className="summary-ans-tag">你的选择</span>
-                        <span>{formatAnswerText(q, item.selected)}</span>
+                        <span>{formatAnswerWithOptions(q, item.selected, shuffleOptions)}</span>
                       </div>
                     )}
                     <div className="summary-ans-line ok">
                       <span className="summary-ans-tag">
                         {q.missingAnswer ? '参考答案' : '正确答案'}
                       </span>
-                      <span>{formatAnswerText(q, q.answer)}</span>
+                      <span>{formatAnswerWithOptions(q, q.answer, shuffleOptions)}</span>
                     </div>
                   </div>
 

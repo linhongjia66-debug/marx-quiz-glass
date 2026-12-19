@@ -10,6 +10,9 @@ function normalizeText(v: unknown): string {
   return String(v).trim();
 }
 
+const JUDGE_NEG_EXACT = /^(×|错|错误|不对|不正确|否|F|FALSE|0|NO|N|╳|✕|✗|✘)$/i;
+const JUDGE_POS_EXACT = /^(√|对|正确|是|T|TRUE|1|YES|Y|✓|✔)$/i;
+
 function detectType(rawType: string, answer: string, options: QuestionOption[]): { type: QuestionType; label: string } {
   const t = rawType.replace(/\s+/g, '');
   if (t.includes('多选') || t.includes('不定项')) return { type: 'multi', label: rawType || '多项选择题' };
@@ -17,11 +20,15 @@ function detectType(rawType: string, answer: string, options: QuestionOption[]):
   if (t.includes('判断') || t.includes('是非')) return { type: 'judge', label: '判断题' };
   if (t.includes('单选')) return { type: 'single', label: '单项选择题' };
 
-  const cleanAns = answer.replace(/[^A-Ea-e√×对错TFtf]/g, '').toUpperCase();
-  if (cleanAns === '√' || cleanAns === '×' || cleanAns === '对' || cleanAns === '错' || cleanAns === 'T' || cleanAns === 'F') {
+  const compactAns = answer.replace(/\s+/g, '');
+  if (
+    options.length === 0 &&
+    (JUDGE_NEG_EXACT.test(compactAns) || JUDGE_POS_EXACT.test(compactAns))
+  ) {
     return { type: 'judge', label: '判断题' };
   }
-  if (options.length >= 2 && cleanAns.length > 1) {
+  const cleanChoiceAns = compactAns.replace(/[^A-Ea-e]/g, '').toUpperCase();
+  if (options.length >= 2 && cleanChoiceAns.length > 1) {
     return { type: 'multi', label: '多项选择题' };
   }
   return { type: 'single', label: '单项选择题' };
@@ -31,8 +38,19 @@ function normalizeAnswer(raw: string, type: QuestionType): string {
   const s = raw.trim();
   if (!s) return '';
   if (type === 'judge' || type === 'disc') {
-    if (/[√对正确Tt1]/.test(s)) return '√';
-    if (/[×错错误Ff0]/.test(s)) return '×';
+    const compact = s.replace(/\s+/g, '');
+    if (
+      JUDGE_NEG_EXACT.test(compact) ||
+      /[×╳✕✗✘错否]|不对|不正确|false/i.test(compact)
+    ) {
+      return '×';
+    }
+    if (
+      JUDGE_POS_EXACT.test(compact) ||
+      /[√✓✔对正]|true/i.test(compact)
+    ) {
+      return '√';
+    }
     return s;
   }
   return s
