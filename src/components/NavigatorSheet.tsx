@@ -1,18 +1,21 @@
 import React, { useMemo } from 'react';
-import { ListOrdered, Search, Shuffle, X } from 'lucide-react';
+import { Brain, ListOrdered, Search, Shuffle, X } from 'lucide-react';
 import type { BankProgress, OrderMode, Question, QuestionBank, QuestionType, ScopeFilter } from '../types';
+import { type MemoryOverviewStats, formatTimeUntil } from '../utils/memoryEngine';
 
 interface NavigatorSheetProps {
   open: boolean;
   bank: QuestionBank;
   progress: BankProgress;
+  memoryOverview: MemoryOverviewStats;
+  clockNow: number;
   scope: ScopeFilter;
   chapterFilter: string;
   typeFilter: 'all' | QuestionType;
   orderMode: OrderMode;
   searchQuery: string;
   filteredQuestions: Question[];
-  currentQuestionId?: string;
+  currentIndex: number;
   onClose: () => void;
   onChangeScope: (s: ScopeFilter) => void;
   onChangeChapter: (ch: string) => void;
@@ -34,13 +37,15 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
   open,
   bank,
   progress,
+  memoryOverview,
+  clockNow,
   scope,
   chapterFilter,
   typeFilter,
   orderMode,
   searchQuery,
   filteredQuestions,
-  currentQuestionId,
+  currentIndex,
   onClose,
   onChangeScope,
   onChangeChapter,
@@ -82,6 +87,11 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
 
   if (!open) return null;
 
+  const total = Math.max(1, memoryOverview.total);
+  const masteredPct = (memoryOverview.mastered / total) * 100;
+  const learningPct = (memoryOverview.learning / total) * 100;
+  const duePct = (memoryOverview.due / total) * 100;
+
   return (
     <div className="overlay-mask" onClick={onClose}>
       <div className="glass-sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="章节筛选与题号矩阵">
@@ -90,7 +100,7 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
           <div>
             <h2 className="sheet-title">{bank.name}</h2>
             <div className="sheet-sub tabular">
-              已练 {totalDone} / {bank.questions.length} 题 · 错题 {progress.wrongIds.length} · 收藏 {progress.starredIds.length}
+              已练 {totalDone} / {bank.questions.length} 题 · 待复习 {memoryOverview.due} · 错题 {progress.wrongIds.length} · 收藏 {progress.starredIds.length}
             </div>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="关闭">
@@ -120,6 +130,34 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
             )}
           </div>
 
+          {/* Memory Curve Overview */}
+          <div className="memory-overview-card">
+            <div className="memory-overview-head">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
+                <Brain size={13} />
+                <span>遗忘曲线记忆进度</span>
+              </span>
+              <span className="tabular" style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>
+                {memoryOverview.due > 0
+                  ? `${memoryOverview.due} 题待复习`
+                  : memoryOverview.nextDueAt
+                    ? `下次到期 ${formatTimeUntil(memoryOverview.nextDueAt, clockNow)}`
+                    : `未学 ${memoryOverview.unseen} 题`}
+              </span>
+            </div>
+            <div className="memory-bar-track" aria-hidden="true">
+              {masteredPct > 0 && <div className="memory-bar-seg mastered" style={{ width: `${masteredPct}%` }} />}
+              {learningPct > 0 && <div className="memory-bar-seg learning" style={{ width: `${learningPct}%` }} />}
+              {duePct > 0 && <div className="memory-bar-seg due" style={{ width: `${duePct}%` }} />}
+            </div>
+            <div className="memory-legend-row tabular">
+              <span><i className="mem-dot mastered" />已牢记 {memoryOverview.mastered}</span>
+              <span><i className="mem-dot learning" />巩固中 {memoryOverview.learning}</span>
+              <span><i className="mem-dot due" />待复习 {memoryOverview.due}</span>
+              <span><i className="mem-dot unseen" />未学习 {memoryOverview.unseen}</span>
+            </div>
+          </div>
+
           {/* Scope & Order */}
           <div>
             <div className="sheet-section-label">
@@ -137,24 +175,34 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
             <div className="chip-row">
               <button
                 type="button"
+                className={`chip ${scope === 'smart' ? 'active' : ''}`}
+                onClick={() => onChangeScope('smart')}
+              >
+                <Brain size={12} />
+                <span>
+                  智能记忆 ({memoryOverview.due > 0 ? `待复习 ${memoryOverview.due}` : `新题 ${memoryOverview.unseen}`})
+                </span>
+              </button>
+              <button
+                type="button"
                 className={`chip ${scope === 'all' ? 'active' : ''}`}
                 onClick={() => onChangeScope('all')}
               >
-                全部题目 ({bank.questions.length})
+                <span>全部题目 ({bank.questions.length})</span>
               </button>
               <button
                 type="button"
                 className={`chip ${scope === 'wrong' ? 'active' : ''}`}
                 onClick={() => onChangeScope('wrong')}
               >
-                错题本 ({progress.wrongIds.length})
+                <span>错题本 ({progress.wrongIds.length})</span>
               </button>
               <button
                 type="button"
                 className={`chip ${scope === 'starred' ? 'active' : ''}`}
                 onClick={() => onChangeScope('starred')}
               >
-                收藏夹 ({progress.starredIds.length})
+                <span>收藏夹 ({progress.starredIds.length})</span>
               </button>
             </div>
           </div>
@@ -177,7 +225,7 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
                     className={`chip ${typeFilter === t ? 'active' : ''}`}
                     onClick={() => onChangeType(t)}
                   >
-                    {TYPE_LABELS[t]} ({cnt})
+                    <span>{TYPE_LABELS[t]} ({cnt})</span>
                   </button>
                 );
               })}
@@ -238,7 +286,7 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
           {/* Question Number Matrix */}
           <div>
             <div className="sheet-section-label">
-              <span>当前筛选题号矩阵</span>
+              <span>{scope === 'smart' ? '本轮智能记忆队列' : '当前筛选题号矩阵'}</span>
               <span className="tabular">共 {filteredQuestions.length} 题</span>
             </div>
             {filteredQuestions.length === 0 ? (
@@ -249,9 +297,10 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
               <div className="matrix-grid">
                 {filteredQuestions.map((q, idx) => {
                   const rec = progress.answers[q.id];
-                  const isCur = q.id === currentQuestionId;
-                  const isWrong = wrongSet.has(q.id) || (rec && !rec.correct);
-                  const isCorrect = !isWrong && ((rec && rec.correct) || progress.masteredIds.includes(q.id));
+                  const isCur = idx === currentIndex;
+                  const isWrong = wrongSet.has(q.id) || (rec && !rec.correct && !rec.ungraded);
+                  const isCorrect =
+                    !isWrong && ((rec && rec.correct) || progress.masteredIds.includes(q.id));
                   let cls = 'matrix-cell tabular';
                   if (isCur) cls += ' current';
                   else if (isWrong) cls += ' wrong';
@@ -259,7 +308,7 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
 
                   return (
                     <button
-                      key={q.id}
+                      key={`${q.id}-${idx}`}
                       type="button"
                       className={cls}
                       onClick={() => {

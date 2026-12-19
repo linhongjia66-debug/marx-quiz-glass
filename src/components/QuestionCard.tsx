@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { AlertCircle, Check, ChevronUp, PenLine, RotateCcw, X } from 'lucide-react';
-import type { AnswerRecord, Question, ScopeFilter } from '../types';
+import { AlertCircle, Check, ChevronUp, HelpCircle, PenLine, RotateCcw, X } from 'lucide-react';
+import type { AnswerRecord, MemoryState, Question, ScopeFilter } from '../types';
 import { getDisplayOptions } from '../utils/options';
 import { GlassSurface } from './GlassSurface';
+import { MemoryBadge } from './MemoryBadge';
 
 interface QuestionCardProps {
   question: Question;
@@ -10,6 +11,9 @@ interface QuestionCardProps {
   total: number;
   scope: ScopeFilter;
   isRemovedFromWrong?: boolean;
+  isRelearn?: boolean;
+  memoryState?: MemoryState;
+  clockNow: number;
   memorizeMode: boolean;
   shuffleOptions: boolean;
   refractionEnabled: boolean;
@@ -18,6 +22,7 @@ interface QuestionCardProps {
   noteOpen: boolean;
   onSelectAnswer: (selected: string, correct: boolean, ungraded?: boolean) => void;
   onResetAnswer: () => void;
+  onMarkHard?: () => void;
   onUpdateNote: (val: string) => void;
   onToggleNote: () => void;
 }
@@ -28,6 +33,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   total,
   scope,
   isRemovedFromWrong = false,
+  isRelearn = false,
+  memoryState,
+  clockNow,
   memorizeMode,
   shuffleOptions,
   refractionEnabled,
@@ -36,6 +44,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   noteOpen,
   onSelectAnswer,
   onResetAnswer,
+  onMarkHard,
   onUpdateNote,
   onToggleNote,
 }) => {
@@ -109,6 +118,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         <div className="meta-badges">
           <span className="badge-solid">{question.chapter}</span>
           <span className="badge-soft">{question.typeLabel}</span>
+          <MemoryBadge state={memoryState} now={clockNow} relearn={isRelearn} />
           {scope === 'wrong' &&
             (isRemovedFromWrong ? (
               <span className="badge-scope-ok">已移出错题本</span>
@@ -118,21 +128,23 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           {scope === 'starred' && <span className="badge-soft">收藏夹</span>}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          {record && record.correct && !record.ungraded && !memorizeMode && onMarkHard && (
+            <button
+              type="button"
+              onClick={onMarkHard}
+              title="蒙对或有点模糊？标记缩短复习间隔"
+              className="meta-inline-btn"
+            >
+              <HelpCircle size={12} />
+              <span>模糊</span>
+            </button>
+          )}
           {record && !memorizeMode && (
             <button
               type="button"
               onClick={onResetAnswer}
               title="重做本题"
-              style={{
-                border: 'none',
-                background: 'transparent',
-                color: 'var(--ink-muted)',
-                fontSize: 12,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 4,
-                cursor: 'pointer',
-              }}
+              className="meta-inline-btn"
             >
               <RotateCcw size={12} />
               <span>重做</span>

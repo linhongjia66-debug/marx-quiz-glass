@@ -427,6 +427,63 @@ export const BankAndSettingsModal: React.FC<BankAndSettingsModalProps> = ({
                   </button>
                 </div>
               </div>
+
+              <div>
+                <div className="sheet-section-label">
+                  <span>智能记忆算法（仿不背单词遗忘曲线）</span>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}>
+                    <div>
+                      <div className="setting-title">遗忘曲线复习节奏</div>
+                      <div className="setting-desc">
+                        {settings.memoryPace === 'cram'
+                          ? '考前冲刺：3h → 12h → 1天 → 2天，适合考前一周密集突击'
+                          : '常规备考：12h → 1天 → 3天 → 7天 → 15天，适合日常稳步记忆'}
+                      </div>
+                    </div>
+                    <div className="chip-row">
+                      <button
+                        type="button"
+                        className={`chip ${settings.memoryPace === 'standard' ? 'active' : ''}`}
+                        onClick={() => onUpdateSettings({ memoryPace: 'standard' })}
+                      >
+                        <span>常规备考</span>
+                        <span style={{ opacity: 0.65, fontSize: 11 }}>稳步巩固</span>
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip ${settings.memoryPace === 'cram' ? 'active' : ''}`}
+                        onClick={() => onUpdateSettings({ memoryPace: 'cram' })}
+                      >
+                        <span>考前冲刺</span>
+                        <span style={{ opacity: 0.65, fontSize: 11 }}>密集高频</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}>
+                    <div>
+                      <div className="setting-title">每轮智能记忆新题上限</div>
+                      <div className="setting-desc">
+                        智能队列会优先安排到期复习题，再穿插新题；没记住或模糊的题会在本轮自动回炉巩固
+                      </div>
+                    </div>
+                    <div className="chip-row">
+                      {[10, 20, 30, 50].map((n) => (
+                        <button
+                          key={n}
+                          type="button"
+                          className={`chip ${settings.dailyNewLimit === n ? 'active' : ''}`}
+                          onClick={() => onUpdateSettings({ dailyNewLimit: n })}
+                        >
+                          <span className="tabular">{n} 题/轮</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
             </>
           )}
         </div>

@@ -37,9 +37,23 @@ export interface QuestionBank {
 }
 
 export type StudyMode = 'practice' | 'flashcard' | 'memorize';
-export type ScopeFilter = 'all' | 'wrong' | 'starred';
+export type ScopeFilter = 'all' | 'smart' | 'wrong' | 'starred';
 export type OrderMode = 'sequential' | 'random';
 export type ThemePreset = 'slate' | 'pearl' | 'graphite' | 'obsidian';
+
+export type RecallRating = 'again' | 'hard' | 'good';
+export type MemoryPace = 'standard' | 'cram';
+
+export interface MemoryState {
+  level: number;          // 0 = reset/learning, 1..5+ mastery stage
+  stability: number;      // memory stability in hours (time until ~90% retention)
+  ease: number;           // ease factor (1.3 ~ 3.0)
+  reps: number;           // cumulative successful recalls
+  lapses: number;         // cumulative forgotten count
+  streak: number;         // current consecutive recalls
+  dueAt: number;          // next scheduled review timestamp (ms)
+  lastReviewedAt: number; // last review timestamp (ms)
+}
 
 export interface AnswerRecord {
   selected: string;
@@ -54,6 +68,7 @@ export interface BankProgress {
   starredIds: string[];
   masteredIds: string[];
   notes: Record<string, string>;
+  memory?: Record<string, MemoryState>;
   lastQuestionId?: string;
 }
 
@@ -64,6 +79,8 @@ export interface AppSettings {
   shuffleOptions: boolean;
   removeWrongOnCorrect: boolean;
   refractionEnabled: boolean;
+  memoryPace: MemoryPace;
+  dailyNewLimit: number;
 }
 
 export interface BackupPayload {
@@ -75,7 +92,7 @@ export interface BackupPayload {
   customBanks: QuestionBank[];
 }
 
-export type RoundOutcome = 'correct' | 'wrong' | 'mastered' | 'review';
+export type RoundOutcome = 'correct' | 'wrong' | 'mastered' | 'hard' | 'review';
 
 export interface RoundResultItem {
   questionId: string;

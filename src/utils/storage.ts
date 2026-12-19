@@ -14,6 +14,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   shuffleOptions: false,
   removeWrongOnCorrect: true,
   refractionEnabled: true,
+  memoryPace: 'standard',
+  dailyNewLimit: 20,
 };
 
 export function createEmptyProgress(): BankProgress {
@@ -23,6 +25,7 @@ export function createEmptyProgress(): BankProgress {
     starredIds: [],
     masteredIds: [],
     notes: {},
+    memory: {},
   };
 }
 

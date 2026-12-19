@@ -1,21 +1,26 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertCircle, Check, ChevronUp, PenLine, RotateCw, Undo2 } from 'lucide-react';
-import type { Question } from '../types';
+import { AlertCircle, Check, ChevronUp, HelpCircle, PenLine, RotateCw, Undo2 } from 'lucide-react';
+import type { MemoryPace, MemoryState, Question, RecallRating } from '../types';
 import { formatAnswerWithOptions, getDisplayOptions } from '../utils/options';
+import { previewNextReviewLabel } from '../utils/memoryEngine';
 import { GlassSurface } from './GlassSurface';
+import { MemoryBadge } from './MemoryBadge';
 
 interface FlashcardStageProps {
   question: Question;
   index: number;
   total: number;
-  isMastered: boolean;
+  memoryState?: MemoryState;
+  memoryPace: MemoryPace;
+  clockNow: number;
+  isRelearn?: boolean;
+  inSmartScope?: boolean;
   shuffleOptions: boolean;
   shortcutsEnabled: boolean;
   refractionEnabled: boolean;
   noteText: string;
   noteOpen: boolean;
-  onSwipeRight: () => void; // Mastered
-  onSwipeLeft: () => void; // Needs review -> add to wrong book
+  onRate: (rating: RecallRating) => void;
   onUpdateNote: (val: string) => void;
   onToggleNote: () => void;
 }
@@ -26,20 +31,23 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
   question,
   index,
   total,
-  isMastered,
+  memoryState,
+  memoryPace,
+  clockNow,
+  isRelearn = false,
+  inSmartScope = false,
   shuffleOptions,
   shortcutsEnabled,
   refractionEnabled,
   noteText,
   noteOpen,
-  onSwipeRight,
-  onSwipeLeft,
+  onRate,
   onUpdateNote,
   onToggleNote,
 }) => {
   const [flipped, setFlipped] = useState(false);
   const [drag, setDrag] = useState({ x: 0, y: 0, active: false });
-  const [flyOut, setFlyOut] = useState<'left' | 'right' | null>(null);
+  const [flyOut, setFlyOut] = useState<'left' | 'right' | 'up' | null>(null);
 
   const startRef = useRef<{ x: number; y: number; time: number; pointerId: number } | null>(null);
   const movedRef = useRef(false);
@@ -51,17 +59,17 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
     };
   }, []);
 
-  const commitSwipe = useCallback(
-    (dir: 'left' | 'right') => {
+  const commitRating = useCallback(
+    (rating: RecallRating) => {
       if (flyOut) return;
+      const dir = rating === 'good' ? 'right' : rating === 'again' ? 'left' : 'up';
       setFlyOut(dir);
       setDrag({ x: 0, y: 0, active: false });
       flyTimerRef.current = window.setTimeout(() => {
-        if (dir === 'right') onSwipeRight();
-        else onSwipeLeft();
-      }, 220);
+        onRate(rating);
+      }, 210);
     },
-    [flyOut, onSwipeLeft, onSwipeRight]
+    [flyOut, onRate]
   );
 
   // Keyboard shortcuts specifically for flashcard mode (disabled while overlays are open)
@@ -73,17 +81,20 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
       if (e.code === 'Space') {
         e.preventDefault();
         setFlipped((f) => !f);
-      } else if (e.key === 'ArrowRight') {
+      } else if (e.key === 'ArrowRight' || e.key === '3') {
         e.preventDefault();
-        commitSwipe('right');
-      } else if (e.key === 'ArrowLeft') {
+        commitRating('good');
+      } else if (e.key === 'ArrowLeft' || e.key === '1') {
         e.preventDefault();
-        commitSwipe('left');
+        commitRating('again');
+      } else if (e.key === '2') {
+        e.preventDefault();
+        commitRating('hard');
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [commitSwipe, shortcutsEnabled]);
+  }, [commitRating, shortcutsEnabled]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (flyOut) return;
@@ -124,9 +135,9 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
     }
 
     if (dx > SWIPE_THRESHOLD || (dx > 45 && velocity > 0.48)) {
-      commitSwipe('right');
+      commitRating('good');
     } else if (dx < -SWIPE_THRESHOLD || (dx < -45 && velocity > 0.48)) {
-      commitSwipe('left');
+      commitRating('again');
     } else {
       setDrag({ x: 0, y: 0, active: false });
     }
@@ -142,6 +153,19 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
     return formatAnswerWithOptions(question, question.answer, shuffleOptions);
   }, [question, shuffleOptions]);
 
+  const againSub = useMemo(
+    () => previewNextReviewLabel(memoryState, 'again', memoryPace, clockNow, inSmartScope),
+    [clockNow, inSmartScope, memoryPace, memoryState]
+  );
+  const hardSub = useMemo(
+    () => previewNextReviewLabel(memoryState, 'hard', memoryPace, clockNow, inSmartScope),
+    [clockNow, inSmartScope, memoryPace, memoryState]
+  );
+  const goodSub = useMemo(
+    () => previewNextReviewLabel(memoryState, 'good', memoryPace, clockNow, inSmartScope),
+    [clockNow, inSmartScope, memoryPace, memoryState]
+  );
+
   const progress = Math.min(1, Math.abs(drag.x) / SWIPE_THRESHOLD);
   const rightStampOpacity = flyOut === 'right' ? 1 : drag.x > 14 ? Math.min(1, (drag.x - 14) / 76) : 0;
   const leftStampOpacity = flyOut === 'left' ? 1 : drag.x < -14 ? Math.min(1, (-drag.x - 14) / 76) : 0;
@@ -154,11 +178,14 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
   } else if (flyOut === 'left') {
     wrapperTransform = 'translate3d(-460px, -24px, 0) rotate(-18deg)';
     wrapperOpacity = 0;
+  } else if (flyOut === 'up') {
+    wrapperTransform = 'translate3d(0, -80px, 0) scale(0.94)';
+    wrapperOpacity = 0;
   }
 
   const wrapperTransition = drag.active
     ? 'none'
-    : 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease';
+    : 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease';
 
   const ghost1Scale = 1 + progress * 0.025;
   const ghost1Y = -10 - progress * 6;
@@ -199,7 +226,7 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
           {leftStampOpacity > 0.02 && (
             <div className="swipe-stamp left" style={{ opacity: leftStampOpacity }}>
               <Undo2 size={14} strokeWidth={2.5} />
-              <span>再复习</span>
+              <span>没记住</span>
             </div>
           )}
 
@@ -217,14 +244,7 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
                   <div className="meta-badges">
                     <span className="badge-solid">{question.chapter}</span>
                     <span className="badge-soft">{question.typeLabel}</span>
-                    {isMastered && (
-                      <span
-                        className="badge-soft"
-                        style={{ background: 'var(--ok-bg)', color: 'var(--ok)' }}
-                      >
-                        已掌握
-                      </span>
-                    )}
+                    <MemoryBadge state={memoryState} now={clockNow} relearn={isRelearn} />
                   </div>
                   <span className="meta-seq tabular">
                     闪卡 {index + 1} / {total}
@@ -255,12 +275,12 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
               </div>
 
               <div className="flash-hint-footer">
-                <span>← 左滑再复习</span>
+                <span>← 左滑没记住</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 500 }}>
                   <RotateCw size={12} />
                   点击卡片翻转
                 </span>
-                <span>右滑已掌握 →</span>
+                <span>右滑牢记 →</span>
               </div>
             </GlassSurface>
 
@@ -279,6 +299,7 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
                     <span className="badge-soft">
                       {question.chapter} · {question.typeLabel}
                     </span>
+                    <MemoryBadge state={memoryState} now={clockNow} relearn={isRelearn} />
                   </div>
                   <span className="meta-seq tabular">#{String(question.origSeq).padStart(3, '0')}</span>
                 </div>
@@ -363,36 +384,57 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
         </div>
       </div>
 
-      {/* Tactile Swipe Buttons (click or drag freely) */}
+      {/* BuBeiDanCi-style 3-Tier Recall Rating + Flip Controls */}
       <div className="swipe-controls-row">
         <button
           type="button"
-          className="swipe-action-btn review"
-          onClick={() => commitSwipe('left')}
+          className="swipe-action-btn review rating-pill"
+          onClick={() => commitRating('again')}
+          title="没记住 (1 / ←)"
         >
-          <Undo2 size={14} />
-          <span>没记住</span>
+          <span className="rating-pill-main">
+            <Undo2 size={14} />
+            <span>没记住</span>
+          </span>
+          <span className="rating-pill-sub tabular">{againSub}</span>
         </button>
 
         <button
           type="button"
-          className="swipe-action-btn flip"
+          className="swipe-action-btn hard rating-pill"
+          onClick={() => commitRating('hard')}
+          title="模糊 (2)"
+        >
+          <span className="rating-pill-main">
+            <HelpCircle size={14} />
+            <span>模糊</span>
+          </span>
+          <span className="rating-pill-sub tabular">{hardSub}</span>
+        </button>
+
+        <button
+          type="button"
+          className="swipe-action-btn flip flip-compact"
           onClick={() => setFlipped((f) => !f)}
+          title="翻转卡片 (Space)"
         >
           <RotateCw size={14} />
-          <span>{flipped ? '看题干' : '翻看答案'}</span>
+          <span>{flipped ? '题干' : '答案'}</span>
         </button>
 
         <button
           type="button"
-          className="swipe-action-btn master"
-          onClick={() => commitSwipe('right')}
+          className="swipe-action-btn master rating-pill"
+          onClick={() => commitRating('good')}
+          title="已掌握 (3 / →)"
         >
-          <Check size={15} strokeWidth={2.5} />
-          <span>已掌握</span>
+          <span className="rating-pill-main">
+            <Check size={15} strokeWidth={2.5} />
+            <span>牢记</span>
+          </span>
+          <span className="rating-pill-sub tabular">{goodSub}</span>
         </button>
       </div>
     </div>
   );
 };
-

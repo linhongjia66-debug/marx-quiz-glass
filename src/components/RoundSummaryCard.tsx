@@ -60,14 +60,29 @@ export const RoundSummaryCard: React.FC<RoundSummaryCardProps> = ({
   const starredSet = useMemo(() => new Set(starredIds), [starredIds]);
 
   const stats = useMemo(() => {
-    const doneItems: Array<{ question: Question; isGood: boolean; selected?: string; at: number }> = [];
+    const seen = new Set<string>();
+    const uniqueQuestions: Question[] = [];
     for (const q of questions) {
+      if (seen.has(q.id)) continue;
+      seen.add(q.id);
+      uniqueQuestions.push(q);
+    }
+
+    const doneItems: Array<{
+      question: Question;
+      isGood: boolean;
+      isHard: boolean;
+      selected?: string;
+      at: number;
+    }> = [];
+    for (const q of uniqueQuestions) {
       const res = session.results[q.id];
       if (!res) continue;
       const isGood = res.outcome === 'correct' || res.outcome === 'mastered';
-      doneItems.push({ question: q, isGood, selected: res.selected, at: res.at });
+      const isHard = res.outcome === 'hard';
+      doneItems.push({ question: q, isGood, isHard, selected: res.selected, at: res.at });
     }
-    const totalInRound = questions.length;
+    const totalInRound = uniqueQuestions.length;
     const doneCount = doneItems.length;
     const goodCount = doneItems.filter((x) => x.isGood).length;
     const badItems = doneItems.filter((x) => !x.isGood);
@@ -274,15 +289,16 @@ export const RoundSummaryCard: React.FC<RoundSummaryCardProps> = ({
               const isStarred = starredSet.has(q.id);
               const note = notes[q.id];
               return (
-                <div key={q.id} className={`summary-item ${item.isGood ? 'ok' : 'err'}`}>
+                <div key={q.id} className={`summary-item ${item.isGood ? 'ok' : item.isHard ? 'warn' : 'err'}`}>
                   <div className="summary-item-top">
                     <div className="summary-item-badges">
-                      <span className={`summary-dot-icon ${item.isGood ? 'ok' : 'err'}`}>
+                      <span className={`summary-dot-icon ${item.isGood ? 'ok' : item.isHard ? 'warn' : 'err'}`}>
                         {item.isGood ? <Check size={11} strokeWidth={3} /> : <X size={11} strokeWidth={3} />}
                       </span>
                       <span className="tabular" style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>
                         #{String(q.origSeq).padStart(3, '0')} · {q.chapter} · {q.typeLabel}
                       </span>
+                      {item.isHard && <span className="badge-relearn">模糊</span>}
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <button

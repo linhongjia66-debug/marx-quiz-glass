@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Brain,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -17,6 +18,7 @@ interface BottomDockProps {
   scope: ScopeFilter;
   orderMode: OrderMode;
   wrongCount: number;
+  smartDueCount: number;
   roundDoneCount: number;
   isLastQuestion: boolean;
   isStarred: boolean;
@@ -30,6 +32,7 @@ interface BottomDockProps {
   onFinishRound: () => void;
   onToggleStar: () => void;
   onToggleNote: () => void;
+  onToggleSmartScope: () => void;
   onToggleWrongScope: () => void;
   onToggleOrder: () => void;
 }
@@ -39,6 +42,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   scope,
   orderMode,
   wrongCount,
+  smartDueCount,
   roundDoneCount,
   isLastQuestion,
   isStarred,
@@ -52,6 +56,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   onFinishRound,
   onToggleStar,
   onToggleNote,
+  onToggleSmartScope,
   onToggleWrongScope,
   onToggleOrder,
 }) => {
@@ -112,11 +117,22 @@ export const BottomDock: React.FC<BottomDockProps> = ({
 
         <button
           type="button"
+          className={`dock-btn ${scope === 'smart' ? 'active' : ''}`}
+          onClick={onToggleSmartScope}
+          title="智能记忆队列（仿不背单词遗忘曲线 + 本轮回炉巩固）"
+        >
+          <Brain size={14} />
+          <span className="dock-label-desktop">记忆</span>
+          {smartDueCount > 0 && <span className="dock-badge smart tabular">{smartDueCount}</span>}
+        </button>
+
+        <button
+          type="button"
           className={`dock-btn ${scope === 'wrong' ? 'active' : ''}`}
           onClick={onToggleWrongScope}
           title="切换错题本"
         >
-          <span>错题</span>
+          <span className="dock-label-compact">错题</span>
           <span className="dock-badge tabular">{wrongCount}</span>
         </button>
 
@@ -159,7 +175,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
 
       <div className="shortcut-hint">
         {studyMode === 'flashcard'
-          ? '闪卡手势：点击或按 Space 翻转 · 左滑 / ← 加入错题再复习 · 右滑 / → 标为已掌握'
+          ? '闪卡快捷键：Space 翻转 · 1 / ← 没记住 · 2 模糊 · 3 / → 牢记（也支持左右滑动）'
           : studyMode === 'memorize'
             ? '背题模式：← → 切题 · S 收藏 · N 展开/收起笔记'
             : '快捷键：1-4 / A-D 选答案 · ← → 切题 · S 收藏 · N 记笔记'}
