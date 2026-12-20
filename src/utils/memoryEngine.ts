@@ -191,13 +191,16 @@ export function previewNextReviewLabel(
 
 /**
  * Computes overall memory distribution for a bank (or filtered list).
+ * Any missed card (level === 0) or legacy wrong card without memory state counts immediately as due.
  */
 export function computeMemoryOverview(
   questions: Question[],
   memoryMap: Record<string, MemoryState> | undefined,
-  now: number
+  now: number,
+  wrongIds?: string[]
 ): MemoryOverviewStats {
   const map = memoryMap || {};
+  const wrongSet = wrongIds ? new Set(wrongIds) : null;
   let unseen = 0;
   let due = 0;
   let learning = 0;
@@ -207,10 +210,14 @@ export function computeMemoryOverview(
   for (const q of questions) {
     const st = map[q.id];
     if (!st) {
-      unseen += 1;
+      if (wrongSet?.has(q.id)) {
+        due += 1;
+      } else {
+        unseen += 1;
+      }
       continue;
     }
-    if (st.dueAt <= now) {
+    if (st.level === 0 || st.dueAt <= now) {
       due += 1;
     } else {
       if (st.level >= 4) mastered += 1;
@@ -233,7 +240,7 @@ export function computeMemoryOverview(
 
 /**
  * Builds a 不背单词-style smart review queue:
- * - All due cards sorted by lowest retrievability (most faded / most lapses first)
+ * - All due cards (including newly missed level === 0 and legacy wrong cards) sorted by lowest retrievability
  * - Up to `dailyNewLimit` unseen cards
  * - Gently interleaves due (3) and new (1) cards for balanced cognitive load
  */
@@ -241,26 +248,34 @@ export function buildSmartQueue(
   questions: Question[],
   memoryMap: Record<string, MemoryState> | undefined,
   dailyNewLimit: number,
-  now: number
+  now: number,
+  wrongIds?: string[]
 ): SmartQueueEntry[] {
   const map = memoryMap || {};
-  const dueList: Array<{ q: Question; retention: number; lapses: number }> = [];
+  const wrongSet = wrongIds ? new Set(wrongIds) : null;
+  const dueList: Array<{ q: Question; retention: number; lapses: number; isReset: boolean }> = [];
   const newList: Question[] = [];
 
   for (const q of questions) {
     const st = map[q.id];
     if (!st) {
-      newList.push(q);
-    } else if (st.dueAt <= now) {
+      if (wrongSet?.has(q.id)) {
+        dueList.push({ q, retention: 0, lapses: 1, isReset: true });
+      } else {
+        newList.push(q);
+      }
+    } else if (st.level === 0 || st.dueAt <= now) {
       dueList.push({
         q,
-        retention: calcRetrievability(st, now),
+        retention: st.level === 0 ? 0 : calcRetrievability(st, now),
         lapses: st.lapses,
+        isReset: st.level === 0,
       });
     }
   }
 
   dueList.sort((a, b) => {
+    if (a.isReset !== b.isReset) return a.isReset ? -1 : 1;
     if (Math.abs(a.retention - b.retention) > 0.01) return a.retention - b.retention;
     return b.lapses - a.lapses;
   });

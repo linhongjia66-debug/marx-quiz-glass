@@ -160,8 +160,8 @@ export function App() {
   );
 
   const memoryOverview = useMemo(
-    () => computeMemoryOverview(activeBank.questions, progress.memory, clockNow),
-    [activeBank.questions, progress.memory, clockNow]
+    () => computeMemoryOverview(activeBank.questions, progress.memory, clockNow, progress.wrongIds),
+    [activeBank.questions, progress.memory, progress.wrongIds, clockNow]
   );
 
   const activeSessionKey: 'practice' | 'flashcard' =
@@ -175,8 +175,21 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.dataset.theme = settings.theme;
     document.body.dataset.theme = settings.theme;
-  }, [settings.theme]);
+    const isModalOpen = navOpen || settingsOpen;
+    const themeColorMap: Record<string, { base: string; modal: string }> = {
+      slate: { base: '#e4eaf1', modal: '#acb4c0' },
+      pearl: { base: '#f0f2f5', modal: '#b4b9c2' },
+      graphite: { base: '#0e1014', modal: '#060709' },
+      obsidian: { base: '#07080a', modal: '#030405' },
+    };
+    const palette = themeColorMap[settings.theme] || themeColorMap.slate;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', isModalOpen ? palette.modal : palette.base);
+    }
+  }, [settings.theme, navOpen, settingsOpen]);
 
   useEffect(() => {
     const id = window.setInterval(() => setClockNow(Date.now()), 60_000);
@@ -328,7 +341,13 @@ export function App() {
         opts.type,
         opts.search
       );
-      let entries = buildSmartQueue(candidates, opts.prog.memory, opts.dailyNewLimit, opts.now);
+      let entries = buildSmartQueue(
+        candidates,
+        opts.prog.memory,
+        opts.dailyNewLimit,
+        opts.now,
+        opts.prog.wrongIds
+      );
       if (opts.order === 'random' && entries.length > 1) {
         entries = seededShuffle(entries, opts.seed);
       }
@@ -1369,6 +1388,7 @@ export function App() {
         bank={activeBank}
         progress={progress}
         memoryOverview={memoryOverview}
+        dailyNewLimit={settings.dailyNewLimit}
         clockNow={clockNow}
         scope={scope}
         chapterFilter={chapterFilter}
@@ -1385,7 +1405,7 @@ export function App() {
           setRoundRetryIds(null);
           setChapterFilter(ch);
           if (scope === 'smart') {
-            rebuildSmartQueueFor({
+            const entries = rebuildSmartQueueFor({
               bank: activeBank,
               prog: progress,
               chapter: ch,
@@ -1397,6 +1417,9 @@ export function App() {
               now,
             });
             resetQueueSession(0);
+            showToast(
+              `已进入 ${ch} · 智能记忆（本轮 ${entries.length} 题，限 ${settings.dailyNewLimit} 新题）`
+            );
             return;
           }
           const willBeDefaultSeq =
@@ -1406,6 +1429,7 @@ export function App() {
             !searchQuery &&
             orderMode === 'sequential';
           resetQueueSession(willBeDefaultSeq ? findInitialIndex(activeBank, progress) : 0);
+          showToast(`已切换到 ${ch}`);
         }}
         onChangeType={(t) => {
           const now = Date.now();

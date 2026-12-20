@@ -8,6 +8,7 @@ interface NavigatorSheetProps {
   bank: QuestionBank;
   progress: BankProgress;
   memoryOverview: MemoryOverviewStats;
+  dailyNewLimit: number;
   clockNow: number;
   scope: ScopeFilter;
   chapterFilter: string;
@@ -38,6 +39,7 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
   bank,
   progress,
   memoryOverview,
+  dailyNewLimit,
   clockNow,
   scope,
   chapterFilter,
@@ -84,6 +86,21 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
 
   const starredSet = useMemo(() => new Set(progress.starredIds), [progress.starredIds]);
   const wrongSet = useMemo(() => new Set(progress.wrongIds), [progress.wrongIds]);
+
+  // Questions matching current chapter + scope (ignoring smart cap) so type counts reflect selected chapter
+  const typeCountBase = useMemo(() => {
+    return bank.questions.filter((q) => {
+      if (chapterFilter !== '全部章节' && q.chapter !== chapterFilter) return false;
+      if (scope === 'wrong' && !wrongSet.has(q.id)) return false;
+      if (scope === 'starred' && !starredSet.has(q.id)) return false;
+      return true;
+    });
+  }, [bank.questions, chapterFilter, scope, starredSet, wrongSet]);
+
+  const chapterTypeMatchedTotal = useMemo(() => {
+    if (typeFilter === 'all') return typeCountBase.length;
+    return typeCountBase.filter((q) => q.type === typeFilter).length;
+  }, [typeCountBase, typeFilter]);
 
   if (!open) return null;
 
@@ -210,19 +227,22 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
           {/* Question Type Filter */}
           <div>
             <div className="sheet-section-label">
-              <span>题型筛选</span>
+              <span>
+                题型筛选{chapterFilter !== '全部章节' ? ` · ${chapterFilter}` : ''}
+              </span>
             </div>
             <div className="chip-row">
               {availableTypes.map((t) => {
                 const cnt =
                   t === 'all'
-                    ? bank.questions.length
-                    : bank.questions.filter((q) => q.type === t).length;
+                    ? typeCountBase.length
+                    : typeCountBase.filter((q) => q.type === t).length;
                 return (
                   <button
                     key={t}
                     type="button"
                     className={`chip ${typeFilter === t ? 'active' : ''}`}
+                    style={cnt === 0 && typeFilter !== t ? { opacity: 0.45 } : undefined}
                     onClick={() => onChangeType(t)}
                   >
                     <span>{TYPE_LABELS[t]} ({cnt})</span>
@@ -235,11 +255,14 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
           {/* Chapters */}
           <div>
             <div className="sheet-section-label">
-              <span>章节目录</span>
+              <span>章节目录（点击直接进入）</span>
               {chapterFilter !== '全部章节' && (
                 <button
                   type="button"
-                  onClick={() => onChangeChapter('全部章节')}
+                  onClick={() => {
+                    onChangeChapter('全部章节');
+                    onClose();
+                  }}
                   style={{ border: 'none', background: 'transparent', color: 'var(--ink)', fontSize: 11.5, cursor: 'pointer', fontWeight: 600 }}
                 >
                   查看全书
@@ -249,8 +272,11 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
             <div className="chapter-grid">
               <button
                 type="button"
-                className={`chapter-cell ${chapterFilter === '全部章节' ? 'active' : ''}`}
-                onClick={() => onChangeChapter('全部章节')}
+                className={`chapter-cell chapter-cell-full ${chapterFilter === '全部章节' ? 'active' : ''}`}
+                onClick={() => {
+                  onChangeChapter('全部章节');
+                  onClose();
+                }}
               >
                 <div style={{ minWidth: 0 }}>
                   <div className="chapter-cell-name">全部章节</div>
@@ -268,7 +294,10 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
                     key={ch.name}
                     type="button"
                     className={`chapter-cell ${chapterFilter === ch.name ? 'active' : ''}`}
-                    onClick={() => onChangeChapter(ch.name)}
+                    onClick={() => {
+                      onChangeChapter(ch.name);
+                      onClose();
+                    }}
                   >
                     <div style={{ minWidth: 0 }}>
                       <div className="chapter-cell-name">{ch.name}</div>
@@ -286,8 +315,23 @@ export const NavigatorSheet: React.FC<NavigatorSheetProps> = ({
           {/* Question Number Matrix */}
           <div>
             <div className="sheet-section-label">
-              <span>{scope === 'smart' ? '本轮智能记忆队列' : '当前筛选题号矩阵'}</span>
-              <span className="tabular">共 {filteredQuestions.length} 题</span>
+              <span>
+                {scope === 'smart'
+                  ? `本轮智能记忆队列（限 ${dailyNewLimit} 新题/轮）`
+                  : '当前筛选题号矩阵'}
+              </span>
+              <span className="tabular" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                {scope === 'smart' && chapterTypeMatchedTotal > filteredQuestions.length && (
+                  <button
+                    type="button"
+                    className="matrix-switch-btn"
+                    onClick={() => onChangeScope('all')}
+                  >
+                    看全部 {chapterTypeMatchedTotal} 题
+                  </button>
+                )}
+                <span>共 {filteredQuestions.length} 题</span>
+              </span>
             </div>
             {filteredQuestions.length === 0 ? (
               <div style={{ fontSize: 12.5, color: 'var(--ink-muted)', padding: '12px 0' }}>

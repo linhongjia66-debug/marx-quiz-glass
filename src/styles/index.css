@@ -18,6 +18,26 @@ body,
   min-height: 100dvh;
 }
 
+html,
+body {
+  background-color: #e4eaf1;
+}
+
+html[data-theme='pearl'],
+body[data-theme='pearl'] {
+  background-color: #f0f2f5;
+}
+
+html[data-theme='graphite'],
+body[data-theme='graphite'] {
+  background-color: #0e1014;
+}
+
+html[data-theme='obsidian'],
+body[data-theme='obsidian'] {
+  background-color: #07080a;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
     'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
@@ -1197,7 +1217,7 @@ body[data-theme='obsidian'] {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 10px;
+  padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
   animation: fadeIn 180ms ease;
 }
 
@@ -1280,6 +1300,23 @@ body[data-theme='obsidian'] {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+}
+
+.matrix-switch-btn {
+  border: 1px solid var(--opt-border);
+  background: var(--opt-bg);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.matrix-switch-btn:hover {
+  background: var(--opt-hover);
 }
 
 .chip-row {
@@ -1344,6 +1381,10 @@ body[data-theme='obsidian'] {
   justify-content: space-between;
   gap: 8px;
   transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.chapter-cell-full {
+  grid-column: 1 / -1;
 }
 
 .chapter-cell:hover {
