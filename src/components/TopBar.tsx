@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, ChevronDown, Eye, Layers, LayoutGrid, SlidersHorizontal } from 'lucide-react';
+import { BookOpen, ChevronDown, Eye, History, Layers, LayoutGrid, SlidersHorizontal } from 'lucide-react';
 import type { StudyMode } from '../types';
 import { GlassSurface } from './GlassSurface';
 
@@ -9,9 +9,11 @@ interface TopBarProps {
   currentIndex: number;
   totalCount: number;
   studyMode: StudyMode;
+  roundLogsCount: number;
   refractionEnabled: boolean;
   onChangeMode: (mode: StudyMode) => void;
   onOpenNavigator: () => void;
+  onOpenLogs: () => void;
   onOpenSettings: () => void;
 }
 
@@ -21,9 +23,11 @@ export const TopBar: React.FC<TopBarProps> = ({
   currentIndex,
   totalCount,
   studyMode,
+  roundLogsCount,
   refractionEnabled,
   onChangeMode,
   onOpenNavigator,
+  onOpenLogs,
   onOpenSettings,
 }) => {
   return (
@@ -92,6 +96,17 @@ export const TopBar: React.FC<TopBarProps> = ({
           refractionEnabled={refractionEnabled}
           className="icon-capsule"
         >
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onOpenLogs}
+            title={`刷题日志（共 ${roundLogsCount} 轮）`}
+            aria-label="查看刷题日志"
+            style={{ position: 'relative' }}
+          >
+            <History size={15} />
+            {roundLogsCount > 0 && <span className="icon-btn-dot" />}
+          </button>
           <button
             type="button"
             className="icon-btn"

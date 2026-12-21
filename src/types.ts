@@ -70,6 +70,8 @@ export interface BankProgress {
   notes: Record<string, string>;
   memory?: Record<string, MemoryState>;
   lastQuestionId?: string;
+  roundLogs?: RoundLogEntry[];
+  activeRounds?: ActiveRoundsState | null;
 }
 
 export interface AppSettings {
@@ -104,6 +106,34 @@ export interface RoundResultItem {
 export interface RoundSession {
   startedAt: number;
   finishedAt?: number;
+  archivedLogId?: string;
   results: Record<string, RoundResultItem>;
+}
+
+export interface ActiveRoundsState {
+  queueKey: string;
+  sessions: Record<'practice' | 'flashcard', RoundSession>;
+}
+
+export interface RoundLogWrongItem {
+  questionId: string;
+  selected?: string;
+  outcome?: RoundOutcome;
+}
+
+export interface RoundLogEntry {
+  id: string;
+  roundNumber: number;
+  title: string;
+  studyMode: 'practice' | 'flashcard';
+  startedAt: number;
+  finishedAt: number;
+  elapsedMs: number;
+  totalInRound: number;
+  doneCount: number;
+  goodCount: number;
+  wrongCount: number;
+  accuracy: number;
+  wrongItems: RoundLogWrongItem[];
 }
 

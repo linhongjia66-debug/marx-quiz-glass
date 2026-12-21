@@ -26,6 +26,8 @@ export function createEmptyProgress(): BankProgress {
     masteredIds: [],
     notes: {},
     memory: {},
+    roundLogs: [],
+    activeRounds: null,
   };
 }
 

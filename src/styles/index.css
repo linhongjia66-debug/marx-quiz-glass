@@ -2253,3 +2253,178 @@ body[data-theme='obsidian'] {
 }
 
 
+
+/* ==========================================================================
+   Round History Logs Modal
+   ========================================================================== */
+
+.icon-btn-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.72;
+}
+
+.log-trend-box {
+  border-radius: 18px;
+  padding: 13px 15px;
+  background: var(--opt-bg);
+  border: 1px solid var(--opt-border);
+}
+
+.log-trend-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 82px;
+  padding-top: 4px;
+}
+
+.log-trend-col {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.log-trend-val {
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.log-trend-track {
+  width: 100%;
+  max-width: 24px;
+  height: 46px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.log-trend-fill {
+  width: 100%;
+  border-radius: 8px;
+  transition: height 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.log-trend-label {
+  font-size: 10.5px;
+  color: var(--ink-sub);
+  font-weight: 500;
+}
+
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.log-card {
+  border-radius: 18px;
+  background: var(--opt-bg);
+  border: 1px solid var(--opt-border);
+  overflow: hidden;
+}
+
+.log-card-head {
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.log-card-head:hover {
+  background: var(--opt-hover);
+}
+
+.log-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.log-card-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.log-card-meta {
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.log-acc-pill {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.log-acc-pill.ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.log-acc-pill.err {
+  background: var(--err-bg);
+  color: var(--err);
+}
+
+.log-card-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--opt-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.log-wrong-list {
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.log-wrong-item {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--opt-bg);
+  border: 1px solid var(--opt-border);
+}
+
+.log-wrong-stem {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.log-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+}

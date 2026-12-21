@@ -9,6 +9,7 @@ import type {
   QuestionBank,
   QuestionType,
   RecallRating,
+  RoundLogEntry,
   RoundSession,
   ScopeFilter,
   StudyMode,
@@ -41,12 +42,14 @@ import { TopBar } from './components/TopBar';
 import { QuestionCard } from './components/QuestionCard';
 import { FlashcardStage } from './components/FlashcardStage';
 import { RoundSummaryCard } from './components/RoundSummaryCard';
+import { RoundLogsModal } from './components/RoundLogsModal';
 import { BottomDock } from './components/BottomDock';
 import { NavigatorSheet } from './components/NavigatorSheet';
 import { BankAndSettingsModal } from './components/BankAndSettingsModal';
 import { GlassSurface } from './components/GlassSurface';
 
 const BUILTIN_MARX_BANK = marxBankRaw as QuestionBank;
+const MAX_LOGS_PER_BANK = 200;
 
 const TYPE_SHORT_LABEL: Record<QuestionType, string> = {
   single: '单选',
@@ -125,12 +128,21 @@ export function App() {
   const [shuffleSeed, setShuffleSeed] = useState<number>(() => Date.now());
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Per-mode round review state so switching modes preserves progress
+  // Per-mode round review state (restored across page reloads for default queue)
   const [roundSessions, setRoundSessions] = useState<Record<'practice' | 'flashcard', RoundSession>>(
-    () => createFreshRoundMap()
+    () => {
+      const bankId = loadActiveBankId(BUILTIN_MARX_BANK.id);
+      const saved = loadAllProgress()[bankId]?.activeRounds;
+      const defaultKey = `${bankId}|all|全部章节|all|sequential||`;
+      if (saved && saved.queueKey === defaultKey && saved.sessions) {
+        return saved.sessions;
+      }
+      return createFreshRoundMap();
+    }
   );
   const [showSummary, setShowSummary] = useState<boolean>(false);
   const [roundRetryIds, setRoundRetryIds] = useState<string[] | null>(null);
+  const [logsOpen, setLogsOpen] = useState<boolean>(false);
 
   const [currentIdx, setCurrentIdx] = useState<number>(() => {
     const initBanks = [BUILTIN_MARX_BANK, ...loadCustomBanks()];
@@ -159,6 +171,11 @@ export function App() {
     [progressByBank, activeBank.id]
   );
 
+  const roundLogs = useMemo<RoundLogEntry[]>(
+    () => progress.roundLogs || [],
+    [progress.roundLogs]
+  );
+
   const memoryOverview = useMemo(
     () => computeMemoryOverview(activeBank.questions, progress.memory, clockNow, progress.wrongIds),
     [activeBank.questions, progress.memory, progress.wrongIds, clockNow]
@@ -177,7 +194,7 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = settings.theme;
     document.body.dataset.theme = settings.theme;
-    const isModalOpen = navOpen || settingsOpen;
+    const isModalOpen = navOpen || settingsOpen || logsOpen;
     const themeColorMap: Record<string, { base: string; modal: string }> = {
       slate: { base: '#e4eaf1', modal: '#acb4c0' },
       pearl: { base: '#f0f2f5', modal: '#b4b9c2' },
@@ -189,7 +206,7 @@ export function App() {
     if (meta) {
       meta.setAttribute('content', isModalOpen ? palette.modal : palette.base);
     }
-  }, [settings.theme, navOpen, settingsOpen]);
+  }, [settings.theme, navOpen, settingsOpen, logsOpen]);
 
   useEffect(() => {
     const id = window.setInterval(() => setClockNow(Date.now()), 60_000);
@@ -414,17 +431,143 @@ export function App() {
     return parts.join(' · ');
   }, [activeBank.shortName, chapterFilter, roundRetryIds, scope, searchQuery, typeFilter]);
 
+  const queueKey = useMemo(
+    () =>
+      [
+        activeBank.id,
+        scope,
+        chapterFilter,
+        typeFilter,
+        orderMode,
+        searchQuery.trim(),
+        roundRetryIds ? roundRetryIds.join(',') : '',
+      ].join('|'),
+    [activeBank.id, scope, chapterFilter, typeFilter, orderMode, searchQuery, roundRetryIds]
+  );
+
+  // Persist active round sessions so refreshing mid-round keeps progress intact
+  useEffect(() => {
+    const hasPractice = Object.keys(roundSessions.practice.results).length > 0;
+    const hasFlashcard = Object.keys(roundSessions.flashcard.results).length > 0;
+    updateCurrentProgress((prev) => {
+      if (!hasPractice && !hasFlashcard) {
+        if (!prev.activeRounds) return prev;
+        return { ...prev, activeRounds: null };
+      }
+      return {
+        ...prev,
+        activeRounds: { queueKey, sessions: roundSessions },
+      };
+    });
+  }, [queueKey, roundSessions, updateCurrentProgress]);
+
+  const archiveRoundToLogs = useCallback(
+    (sessionSnapshot: RoundSession, mode: 'practice' | 'flashcard'): RoundSession => {
+      const seen = new Set<string>();
+      const uniqueQs: Question[] = [];
+      for (const q of filteredQuestions) {
+        if (seen.has(q.id)) continue;
+        seen.add(q.id);
+        uniqueQs.push(q);
+      }
+
+      const now = sessionSnapshot.finishedAt || Date.now();
+      let doneCount = 0;
+      let goodCount = 0;
+      const wrongItems: Array<{ questionId: string; selected?: string; outcome?: RoundSession['results'][string]['outcome'] }> = [];
+
+      for (const q of uniqueQs) {
+        const res = sessionSnapshot.results[q.id];
+        if (!res) continue;
+        doneCount += 1;
+        const isGood = res.outcome === 'correct' || res.outcome === 'mastered';
+        if (isGood) {
+          goodCount += 1;
+        } else {
+          wrongItems.push({ questionId: q.id, selected: res.selected, outcome: res.outcome });
+        }
+      }
+
+      if (doneCount === 0) return sessionSnapshot;
+
+      const logId =
+        sessionSnapshot.archivedLogId ||
+        `log-${now}-${Math.random().toString(36).slice(2, 7)}`;
+      const updatedSession: RoundSession = {
+        ...sessionSnapshot,
+        finishedAt: now,
+        archivedLogId: logId,
+      };
+      const accuracy = Math.round((goodCount / doneCount) * 100);
+      const elapsedMs = Math.max(1000, now - sessionSnapshot.startedAt);
+
+      updateCurrentProgress((prev) => {
+        const prevLogs = prev.roundLogs || [];
+        const existingIdx = prevLogs.findIndex((l) => l.id === logId);
+        let nextLogs: RoundLogEntry[];
+
+        if (existingIdx >= 0) {
+          const existing = prevLogs[existingIdx];
+          const updatedEntry: RoundLogEntry = {
+            ...existing,
+            finishedAt: now,
+            elapsedMs,
+            totalInRound: uniqueQs.length,
+            doneCount,
+            goodCount,
+            wrongCount: wrongItems.length,
+            accuracy,
+            wrongItems,
+          };
+          nextLogs = [...prevLogs];
+          nextLogs[existingIdx] = updatedEntry;
+        } else {
+          const nextRoundNumber =
+            prevLogs.reduce((max, item) => Math.max(max, item.roundNumber), 0) + 1;
+          const newEntry: RoundLogEntry = {
+            id: logId,
+            roundNumber: nextRoundNumber,
+            title: roundTitle,
+            studyMode: mode,
+            startedAt: sessionSnapshot.startedAt,
+            finishedAt: now,
+            elapsedMs,
+            totalInRound: uniqueQs.length,
+            doneCount,
+            goodCount,
+            wrongCount: wrongItems.length,
+            accuracy,
+            wrongItems,
+          };
+          nextLogs = [newEntry, ...prevLogs].slice(0, MAX_LOGS_PER_BANK);
+        }
+
+        return {
+          ...prev,
+          roundLogs: nextLogs,
+        };
+      });
+
+      return updatedSession;
+    },
+    [filteredQuestions, roundTitle, updateCurrentProgress]
+  );
+
   const openRoundSummary = useCallback(() => {
     if (autoNextTimerRef.current) window.clearTimeout(autoNextTimerRef.current);
     setNoteOpen(false);
     const now = Date.now();
     setClockNow(now);
+    const archived = archiveRoundToLogs(
+      { ...roundSessions[activeSessionKey], finishedAt: now },
+      activeSessionKey
+    );
     setRoundSessions((prev) => ({
       ...prev,
-      [activeSessionKey]: { ...prev[activeSessionKey], finishedAt: now },
+      [activeSessionKey]: archived,
     }));
     setShowSummary(true);
-  }, [activeSessionKey]);
+  }, [activeSessionKey, archiveRoundToLogs, roundSessions]);
 
   const goToIndex = useCallback(
     (idx: number) => {
@@ -464,13 +607,11 @@ export function App() {
         setSmartSlotAnswers((prev) => ({ ...prev, [slotKey]: ansRec }));
       }
 
-      if (!ungraded) {
-        setRoundSessions((prev) => ({
-          ...prev,
-          practice: {
-            ...prev.practice,
+      const nextPracticeSession: RoundSession | null = !ungraded
+        ? {
+            ...roundSessions.practice,
             results: {
-              ...prev.practice.results,
+              ...roundSessions.practice.results,
               [qid]: {
                 questionId: qid,
                 outcome: correct ? 'correct' : 'wrong',
@@ -478,7 +619,13 @@ export function App() {
                 at: now,
               },
             },
-          },
+          }
+        : null;
+
+      if (nextPracticeSession) {
+        setRoundSessions((prev) => ({
+          ...prev,
+          practice: nextPracticeSession,
         }));
       }
 
@@ -527,9 +674,12 @@ export function App() {
         autoNextTimerRef.current = window.setTimeout(() => {
           setNoteOpen(false);
           if (isFinal) {
+            const archived = nextPracticeSession
+              ? archiveRoundToLogs({ ...nextPracticeSession, finishedAt: Date.now() }, 'practice')
+              : null;
             setRoundSessions((prev) => ({
               ...prev,
-              practice: { ...prev.practice, finishedAt: Date.now() },
+              practice: archived || { ...prev.practice, finishedAt: Date.now() },
             }));
             setShowSummary(true);
           } else {
@@ -540,11 +690,13 @@ export function App() {
       }
     },
     [
+      archiveRoundToLogs,
       currentQuestion,
       currentSmartEntry,
       filteredQuestions,
       inSmartSession,
       persistSequentialBreakpoint,
+      roundSessions.practice,
       safeIndex,
       settings.autoNextOnCorrect,
       settings.memoryPace,
@@ -692,16 +844,22 @@ export function App() {
       const isFinalCard = safeIndex >= nextTotal - 1;
       const outcome = rating === 'good' ? 'mastered' : rating === 'hard' ? 'hard' : 'review';
 
+      const nextFlashcardSession: RoundSession = {
+        ...roundSessions.flashcard,
+        finishedAt: isFinalCard ? now : roundSessions.flashcard.finishedAt,
+        results: {
+          ...roundSessions.flashcard.results,
+          [qid]: { questionId: qid, outcome, at: now },
+        },
+      };
+
+      const finalFlashcardSession = isFinalCard
+        ? archiveRoundToLogs(nextFlashcardSession, 'flashcard')
+        : nextFlashcardSession;
+
       setRoundSessions((prev) => ({
         ...prev,
-        flashcard: {
-          ...prev.flashcard,
-          finishedAt: isFinalCard ? now : prev.flashcard.finishedAt,
-          results: {
-            ...prev.flashcard.results,
-            [qid]: { questionId: qid, outcome, at: now },
-          },
-        },
+        flashcard: finalFlashcardSession,
       }));
 
       updateCurrentProgress((prev) => {
@@ -749,11 +907,13 @@ export function App() {
       }
     },
     [
+      archiveRoundToLogs,
       currentQuestion,
       filteredQuestions,
       inSmartSession,
       persistSequentialBreakpoint,
       progress.memory,
+      roundSessions.flashcard,
       safeIndex,
       settings.memoryPace,
       settings.removeWrongOnCorrect,
@@ -764,8 +924,9 @@ export function App() {
   );
 
   const handleRetryRoundWrong = useCallback(
-    (wrongIds: string[]) => {
+    (wrongIds: string[], targetMode?: 'practice' | 'flashcard') => {
       if (wrongIds.length === 0) return;
+      if (targetMode) setStudyMode(targetMode);
       updateCurrentProgress((prev) => {
         const nextAnswers = { ...prev.answers };
         for (const id of wrongIds) delete nextAnswers[id];
@@ -778,6 +939,22 @@ export function App() {
     },
     [resetQueueSession, showToast, updateCurrentProgress]
   );
+
+  const handleDeleteLog = useCallback(
+    (logId: string) => {
+      updateCurrentProgress((prev) => ({
+        ...prev,
+        roundLogs: (prev.roundLogs || []).filter((l) => l.id !== logId),
+      }));
+      showToast('已删除该条刷题日志');
+    },
+    [showToast, updateCurrentProgress]
+  );
+
+  const handleClearLogs = useCallback(() => {
+    updateCurrentProgress((prev) => ({ ...prev, roundLogs: [] }));
+    showToast('已清空当前题库的刷题日志');
+  }, [showToast, updateCurrentProgress]);
 
   const handleRestartRound = useCallback(() => {
     const now = Date.now();
@@ -911,20 +1088,21 @@ export function App() {
 
   // Close open modals on Escape
   useEffect(() => {
-    if (!navOpen && !settingsOpen) return;
+    if (!navOpen && !settingsOpen && !logsOpen) return;
     const onEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (settingsOpen) setSettingsOpen(false);
+        else if (logsOpen) setLogsOpen(false);
         else if (navOpen) setNavOpen(false);
       }
     };
     window.addEventListener('keydown', onEsc);
     return () => window.removeEventListener('keydown', onEsc);
-  }, [navOpen, settingsOpen]);
+  }, [navOpen, settingsOpen, logsOpen]);
 
   // Global keyboard shortcuts
   useEffect(() => {
-    if (navOpen || settingsOpen || showSummary) return;
+    if (navOpen || settingsOpen || logsOpen || showSummary) return;
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
@@ -981,6 +1159,7 @@ export function App() {
     handleSelectAnswer,
     handleToggleStar,
     isLastQuestion,
+    logsOpen,
     navOpen,
     openRoundSummary,
     roundDoneCount,
@@ -1176,6 +1355,12 @@ export function App() {
     showToast('已清空当前题库的答题记录、错题本与记忆曲线');
   };
 
+  const archivedRoundNumber = useMemo(() => {
+    if (!roundSession.archivedLogId) return null;
+    const found = roundLogs.find((l) => l.id === roundSession.archivedLogId);
+    return found ? found.roundNumber : null;
+  }, [roundLogs, roundSession.archivedLogId]);
+
   const isDarkTheme = settings.theme === 'graphite' || settings.theme === 'obsidian';
   const beamFill = isDarkTheme ? 'url(#appBeamDark)' : 'url(#appBeamLight)';
 
@@ -1221,6 +1406,7 @@ export function App() {
           currentIndex={safeIndex}
           totalCount={filteredQuestions.length}
           studyMode={studyMode}
+          roundLogsCount={roundLogs.length}
           refractionEnabled={settings.refractionEnabled}
           onChangeMode={(m) => {
             if (autoNextTimerRef.current) window.clearTimeout(autoNextTimerRef.current);
@@ -1229,6 +1415,7 @@ export function App() {
             setNoteOpen(false);
           }}
           onOpenNavigator={() => setNavOpen(true)}
+          onOpenLogs={() => setLogsOpen(true)}
           onOpenSettings={() => setSettingsOpen(true)}
         />
 
@@ -1239,15 +1426,17 @@ export function App() {
               studyMode={studyMode}
               questions={filteredQuestions}
               session={roundSession}
+              archivedRoundNumber={archivedRoundNumber}
               starredIds={progress.starredIds}
               notes={progress.notes}
               nextChapterName={nextChapterName}
               shuffleOptions={settings.shuffleOptions}
               refractionEnabled={settings.refractionEnabled}
-              onRetryRoundWrong={handleRetryRoundWrong}
+              onRetryRoundWrong={(ids) => handleRetryRoundWrong(ids)}
               onRestartRound={handleRestartRound}
               onNextChapter={handleNextChapter}
               onContinueBack={() => setShowSummary(false)}
+              onOpenLogs={() => setLogsOpen(true)}
               onJumpToQuestion={handleJumpFromSummary}
               onToggleStar={handleToggleStarById}
             />
@@ -1319,7 +1508,7 @@ export function App() {
               isRelearn={Boolean(currentSmartEntry?.relearn)}
               inSmartScope={inSmartSession}
               shuffleOptions={settings.shuffleOptions}
-              shortcutsEnabled={!navOpen && !settingsOpen && !showSummary}
+              shortcutsEnabled={!navOpen && !settingsOpen && !logsOpen && !showSummary}
               refractionEnabled={settings.refractionEnabled}
               noteText={progress.notes[currentQuestion.id] || ''}
               noteOpen={noteOpen}
@@ -1492,6 +1681,16 @@ export function App() {
           setShowSummary(false);
           goToIndex(idx);
         }}
+      />
+
+      <RoundLogsModal
+        open={logsOpen}
+        bank={activeBank}
+        logs={roundLogs}
+        onClose={() => setLogsOpen(false)}
+        onRetryWrongFromLog={(ids, mode) => handleRetryRoundWrong(ids, mode)}
+        onDeleteLog={handleDeleteLog}
+        onClearLogs={handleClearLogs}
       />
 
       {/* Bank Importer & Settings Modal */}

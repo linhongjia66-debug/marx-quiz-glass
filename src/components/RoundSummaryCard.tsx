@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Check,
   Clock,
+  History,
   RotateCcw,
   Sparkles,
   Star,
@@ -18,6 +19,7 @@ interface RoundSummaryCardProps {
   studyMode: StudyMode;
   questions: Question[];
   session: RoundSession;
+  archivedRoundNumber?: number | null;
   starredIds: string[];
   notes: Record<string, string>;
   nextChapterName: string | null;
@@ -27,6 +29,7 @@ interface RoundSummaryCardProps {
   onRestartRound: () => void;
   onNextChapter: () => void;
   onContinueBack: () => void;
+  onOpenLogs: () => void;
   onJumpToQuestion: (questionId: string) => void;
   onToggleStar: (questionId: string) => void;
 }
@@ -44,6 +47,7 @@ export const RoundSummaryCard: React.FC<RoundSummaryCardProps> = ({
   studyMode,
   questions,
   session,
+  archivedRoundNumber,
   starredIds,
   notes,
   nextChapterName,
@@ -53,6 +57,7 @@ export const RoundSummaryCard: React.FC<RoundSummaryCardProps> = ({
   onRestartRound,
   onNextChapter,
   onContinueBack,
+  onOpenLogs,
   onJumpToQuestion,
   onToggleStar,
 }) => {
@@ -200,6 +205,30 @@ export const RoundSummaryCard: React.FC<RoundSummaryCardProps> = ({
               <Clock size={12} />
               用时 {formatDuration(stats.elapsedMs)}
             </span>
+            {archivedRoundNumber && (
+              <>
+                <span>·</span>
+                <button
+                  type="button"
+                  onClick={onOpenLogs}
+                  style={{
+                    border: 'none',
+                    background: 'transparent',
+                    padding: 0,
+                    color: 'var(--ink)',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                  }}
+                >
+                  <History size={12} />
+                  <span>已存第 {archivedRoundNumber} 轮日志</span>
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>
