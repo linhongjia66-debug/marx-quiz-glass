@@ -358,6 +358,12 @@ export const RoundLogsModal: React.FC<RoundLogsModalProps> = ({
                                         <span>{formatAnswerBrief(q, q.answer)}</span>
                                       </div>
                                     </div>
+                                    {q.aiRef && (
+                                      <div className="summary-item-ref" style={{ marginTop: 6 }}>
+                                        <strong>解析：</strong>
+                                        {q.aiRef}
+                                      </div>
+                                    )}
                                   </div>
                                 );
                               })}

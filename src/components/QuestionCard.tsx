@@ -249,8 +249,16 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           {revealed && question.aiRef && (
             <div className="ref-box">
               <div className="ref-box-title">
-                <span>{question.missingAnswer ? '参考解析' : 'AI 参考辨析'}</span>
-                <span className="ref-box-sub">· 请以教材与老师口径为准</span>
+                <span>
+                  {question.missingAnswer
+                    ? '解析（原文档未给答案）'
+                    : question.type === 'disc'
+                      ? '辨析解析'
+                      : '题目解析'}
+                </span>
+                {question.missingAnswer && (
+                  <span className="ref-box-sub">· 请以教材与老师口径为准</span>
+                )}
               </div>
               <div>{question.aiRef}</div>
             </div>

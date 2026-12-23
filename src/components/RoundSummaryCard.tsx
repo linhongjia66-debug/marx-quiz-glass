@@ -372,7 +372,7 @@ export const RoundSummaryCard: React.FC<RoundSummaryCardProps> = ({
 
                   {q.aiRef && (
                     <div className="summary-item-ref">
-                      <strong>参考辨析：</strong>
+                      <strong>{q.type === 'disc' ? '辨析解析：' : '解析：'}</strong>
                       {q.aiRef}
                     </div>
                   )}

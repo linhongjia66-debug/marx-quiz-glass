@@ -314,8 +314,16 @@ export const FlashcardStage: React.FC<FlashcardStageProps> = ({
                 {question.aiRef && (
                   <div className="ref-box" style={{ marginBottom: 12 }}>
                     <div className="ref-box-title">
-                      <span>{question.missingAnswer ? '参考说明' : 'AI 参考辨析'}</span>
-                      <span className="ref-box-sub">· 以老师口径为准</span>
+                      <span>
+                        {question.missingAnswer
+                          ? '解析（原文档未给答案）'
+                          : question.type === 'disc'
+                            ? '辨析解析'
+                            : '题目解析'}
+                      </span>
+                      {question.missingAnswer && (
+                        <span className="ref-box-sub">· 请以老师口径为准</span>
+                      )}
                     </div>
                     <div>{question.aiRef}</div>
                   </div>
